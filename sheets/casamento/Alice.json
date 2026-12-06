@@ -1,0 +1,249 @@
+{
+  "sistema": "ordem",
+  "nome": "Alice",
+  "cor": "#8e44ad",
+  "jogador": "",
+  "origem": "T.I.",
+  "classe": "Especialista (Custom)",
+  "deslocamento": "9m",
+  "protecao": "",
+  "resistencias": "",
+  "nex": 10,
+  "atributos": {
+    "agi": 2,
+    "for": 1,
+    "int": 3,
+    "pre": 2,
+    "vig": 1
+  },
+  "pv": {
+    "max": 21,
+    "atual": 21,
+    "bonus": 0
+  },
+  "pe": {
+    "max": 10,
+    "atual": 10,
+    "bonus": 0
+  },
+  "san": {
+    "max": 20,
+    "atual": 20,
+    "bonus": 0
+  },
+  "defesa": {
+    "equipamento": 0,
+    "outros": 0
+  },
+  "pericias": {
+    "acrobacia": {
+      "treino": 0,
+      "outros": 0
+    },
+    "adestramento": {
+      "treino": 0,
+      "outros": 0
+    },
+    "artes": {
+      "treino": 0,
+      "outros": 0
+    },
+    "atletismo": {
+      "treino": 0,
+      "outros": 0
+    },
+    "atualidades": {
+      "treino": 5,
+      "outros": 0
+    },
+    "ciencias": {
+      "treino": 5,
+      "outros": 0
+    },
+    "crime": {
+      "treino": 0,
+      "outros": 0
+    },
+    "diplomacia": {
+      "treino": 5,
+      "outros": 0
+    },
+    "enganacao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "fortitude": {
+      "treino": 0,
+      "outros": 0
+    },
+    "furtividade": {
+      "treino": 0,
+      "outros": 0
+    },
+    "iniciativa": {
+      "treino": 5,
+      "outros": 0
+    },
+    "intimidacao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "intuicao": {
+      "treino": 5,
+      "outros": 0
+    },
+    "investigacao": {
+      "treino": 5,
+      "outros": 0
+    },
+    "luta": {
+      "treino": 0,
+      "outros": 0
+    },
+    "medicina": {
+      "treino": 0,
+      "outros": 0
+    },
+    "ocultismo": {
+      "treino": 5,
+      "outros": 0
+    },
+    "percepcao": {
+      "treino": 5,
+      "outros": 2
+    },
+    "pilotagem": {
+      "treino": 0,
+      "outros": 0
+    },
+    "pontaria": {
+      "treino": 0,
+      "outros": 0
+    },
+    "profissao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "reflexos": {
+      "treino": 5,
+      "outros": 0
+    },
+    "religiao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "sobrevivencia": {
+      "treino": 0,
+      "outros": 0
+    },
+    "tatica": {
+      "treino": 5,
+      "outros": 0
+    },
+    "tecnologia": {
+      "treino": 5,
+      "outros": 0
+    },
+    "vontade": {
+      "treino": 5,
+      "outros": 0
+    }
+  },
+  "profissao_nome": "",
+  "origem_pericias": [
+    "investigacao",
+    "tecnologia"
+  ],
+  "ataques": [
+    {
+      "nome": "Desarmado",
+      "dano": "1d3+1",
+      "especial": "20, corpo-a-corpo, leve.",
+      "teste": "Luta"
+    },
+    {
+      "nome": "Lanterna Tática",
+      "dano": "-",
+      "especial": "Com uma ação de movimento, mira a luz da lanterna nos olhos de um ser em alcance curto. Ele fica ofuscado por 1 rodada, mas imune à lanterna pelo resto da cena.",
+      "teste": "-"
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "Motor de Busca",
+      "custo": "2",
+      "pagina": "21",
+      "descricao": "A critério do mestre, sempre que tiver acesso a internet, você pode gastar 2 PE\npara substituir um teste de perícia qualquer por um teste de Tecnologia."
+    },
+    {
+      "nome": "Eclético",
+      "custo": "2",
+      "pagina": "28",
+      "descricao": "Quando faz um teste de uma perícia, você pode gastar 2 PE para receber os benefícios de ser treinado nesta perícia."
+    },
+    {
+      "nome": "Perito",
+      "custo": "2",
+      "pagina": "28",
+      "descricao": "Quando faz um teste de Investigação ou Percepção, você pode gastar 2 PE para somar +1d6 no resultado do teste."
+    },
+    {
+      "nome": "Uma Barrinha",
+      "custo": "2",
+      "pagina": "-",
+      "descricao": "Por algum motivo, seu celular ainda pega um sinal fraco. Com uma ação completa e 2 PE, pode pesquisar algo: faz um teste de Tecnologia (DT 15). Se passar, escolhe uma:\n\t- Pesquisa rápida: você ou um aliado que esteja ouvindo recebe +5 no próximo teste de uma\n\t  perícia de Intelecto nesta cena;\n\t- Pergunta ao Google: faz uma pergunta ao mestre sobre algo que poderia estar na internet. \n\t  A resposta é verdadeira, mas pode ser incompleta.\n\nSe falhar, o sinal cai e você só pode tentar de novo na próxima cena. Ligações e mensagens nunca completam."
+    }
+  ],
+  "inventario": {
+    "pontos_prestigio": 0,
+    "itens": [
+      {
+        "nome": "Óculos (vestimenta de +2 de Percepção)",
+        "categoria": "I",
+        "espacos": 1,
+        "descricao": "Uma peça de vestuário que fornece +2 em Percepção."
+      },
+      {
+        "nome": "Telefone com bateria (lanterna tática)",
+        "categoria": "I",
+        "espacos": 1,
+        "descricao": "Ilumina um cone de 9m. Além disso, você pode gastar uma ação de movimento para mirar a luz nos olhos de um ser em alcance curto. Ele fica ofuscado por 1 rodada, mas imune à lanterna pelo resto da cena."
+      },
+      {
+        "nome": "Mochila com itens pessoais (Equipamento de sobrevivência)",
+        "categoria": "0",
+        "espacos": 2,
+        "descricao": "Uma mochila com mudas de roupa, comida, carregador e outros itens úteis para sobreviver fora de casa. Fornece +5 em testes de Sobrevivência para acampar e permite que você faça esses testes sem treinamento."
+      }
+    ],
+    "carga_max": 5,
+    "patente": "Recruta",
+    "limite_credito": "Baixo",
+    "limite_itens": {
+      "I": 2,
+      "II": 0,
+      "III": 0,
+      "IV": 0
+    }
+  },
+  "descricao": {
+    "aparencia": "",
+    "personalidade": "",
+    "historico": "",
+    "objetivo": ""
+  },
+  "pe_rodada": 2,
+  "dt_rituais": 14,
+  "rituais": [],
+  "estados": {
+    "morrendo": false,
+    "enlouquecendo": false,
+    "pv_zerado": false,
+    "san_zerada": false,
+    "turnos_morrendo": 0,
+    "turnos_enlouquecendo": 0
+  },
+  "condicoes": [],
+  "trilha": "",
+  "afinidade": ""
+}

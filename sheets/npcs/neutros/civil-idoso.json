@@ -1,0 +1,74 @@
+{
+  "sistema": "ordem",
+  "tipo": "ameaca",
+  "nome": "Civil Idoso",
+  "cor": "#6b6b6b",
+  "vd": "—",
+  "descritores": "Pessoa, não combatente",
+  "tamanho": "Médio",
+  "testes": {
+    "percepcao": "1d20",
+    "iniciativa": "1d20",
+    "fortitude": "1d20",
+    "reflexos": "1d20",
+    "vontade": "2d20+5"
+  },
+  "defesa": 10,
+  "pv": {
+    "max": 4,
+    "atual": 4
+  },
+  "atributos": {
+    "agi": 1,
+    "for": 1,
+    "int": 2,
+    "pre": 2,
+    "vig": 1
+  },
+  "pericias": "Atualidades 2d20+5, Religião 2d20+5",
+  "deslocamento": "6m",
+  "acoes": [
+    {
+      "tipo": "Padrão",
+      "nome": "Agredir",
+      "teste": "1d20",
+      "dano": "1d4 impacto",
+      "descricao": "Bengala ou objeto improvisado (corpo a corpo)."
+    },
+    {
+      "tipo": "Movimento",
+      "nome": "Andar",
+      "teste": "",
+      "dano": "",
+      "descricao": "Não consegue correr: para se afastar de um perigo depende de ajuda ou de cobertura próxima."
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "Memória do lugar",
+      "descricao": "Uma vez por cena, se os agentes conquistarem a confiança dele (atitude amistosa), conta uma história antiga ou boato do lugar que vale como pista. Pode estar misturada com superstição: o mestre decide o que é verdade."
+    },
+    {
+      "nome": "Saúde frágil",
+      "descricao": "Se ficar machucado, fica fraco até receber cuidados (Medicina DT 15)."
+    },
+    {
+      "nome": "Reação ao paranormal",
+      "descricao": "Ao ver uma criatura com Presença Perturbadora, faz um teste de Vontade contra a DT dela (2d20+5: viu muita coisa na vida). Passou: fica abalado até o fim da cena. Falhou: fica apavorado. Como não consegue correr, costuma se esconder ou se trancar no cômodo mais próximo. Civis não têm Sanidade: o efeito é só a condição de medo."
+    }
+  ],
+  "descricao": {
+    "aparencia": "Uma pessoa de idade: o dono da venda, a vizinha que mora ali há 50 anos, o avô de alguém. Fisicamente frágil, mas difícil de assustar e cheio de histórias do lugar.",
+    "personalidade": "",
+    "historico": "",
+    "objetivo": ""
+  },
+  "sentidos": "",
+  "resistencias": "",
+  "vulnerabilidades": "",
+  "presenca": {
+    "dt": 0,
+    "dano": "",
+    "imune": ""
+  }
+}

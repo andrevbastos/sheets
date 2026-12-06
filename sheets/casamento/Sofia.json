@@ -1,0 +1,243 @@
+{
+  "sistema": "ordem",
+  "nome": "Sofia",
+  "cor": "#8e44ad",
+  "jogador": "",
+  "origem": "Artista",
+  "classe": "Especialista",
+  "deslocamento": "9m",
+  "protecao": "",
+  "resistencias": "",
+  "nex": 10,
+  "atributos": {
+    "agi": 2,
+    "for": 1,
+    "int": 1,
+    "pre": 3,
+    "vig": 2
+  },
+  "pv": {
+    "max": 23,
+    "atual": 23,
+    "bonus": 0
+  },
+  "pe": {
+    "max": 12,
+    "atual": 12,
+    "bonus": 0
+  },
+  "san": {
+    "max": 20,
+    "atual": 20,
+    "bonus": 0
+  },
+  "defesa": {
+    "equipamento": 0,
+    "outros": 0
+  },
+  "pericias": {
+    "acrobacia": {
+      "treino": 5,
+      "outros": 2
+    },
+    "adestramento": {
+      "treino": 0,
+      "outros": 0
+    },
+    "artes": {
+      "treino": 5,
+      "outros": 0
+    },
+    "atletismo": {
+      "treino": 5,
+      "outros": 0
+    },
+    "atualidades": {
+      "treino": 0,
+      "outros": 0
+    },
+    "ciencias": {
+      "treino": 0,
+      "outros": 0
+    },
+    "crime": {
+      "treino": 0,
+      "outros": 0
+    },
+    "diplomacia": {
+      "treino": 0,
+      "outros": 0
+    },
+    "enganacao": {
+      "treino": 5,
+      "outros": 0
+    },
+    "fortitude": {
+      "treino": 0,
+      "outros": 0
+    },
+    "furtividade": {
+      "treino": 5,
+      "outros": 0
+    },
+    "iniciativa": {
+      "treino": 5,
+      "outros": 0
+    },
+    "intimidacao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "intuicao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "investigacao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "luta": {
+      "treino": 5,
+      "outros": 0
+    },
+    "medicina": {
+      "treino": 0,
+      "outros": 0
+    },
+    "ocultismo": {
+      "treino": 0,
+      "outros": 0
+    },
+    "percepcao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "pilotagem": {
+      "treino": 0,
+      "outros": 0
+    },
+    "pontaria": {
+      "treino": 0,
+      "outros": 0
+    },
+    "profissao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "reflexos": {
+      "treino": 5,
+      "outros": 0
+    },
+    "religiao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "sobrevivencia": {
+      "treino": 0,
+      "outros": 0
+    },
+    "tatica": {
+      "treino": 5,
+      "outros": 0
+    },
+    "tecnologia": {
+      "treino": 0,
+      "outros": 0
+    },
+    "vontade": {
+      "treino": 5,
+      "outros": 0
+    }
+  },
+  "profissao_nome": "",
+  "origem_pericias": [
+    "artes",
+    "enganacao"
+  ],
+  "ataques": [
+    {
+      "nome": "Desarmado",
+      "dano": "1d3+1",
+      "especial": "20, corpo-a-corpo, leve.",
+      "teste": "Luta"
+    },
+    {
+      "nome": "Spray de pimenta",
+      "dano": "0",
+      "especial": "-, adjacente, o alvo fica cego por 1d4 rodadas (Fortitude DT 14 evita). 2/2 usos.",
+      "teste": "Reflexos"
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "Magnum Opus",
+      "custo": "0",
+      "pagina": "17",
+      "descricao": "Você é famoso por uma de suas obras. Uma vez por missão, pode determinar que uma pessoa envolvida em uma cena de interação o reconheça. Você recebe +5 em testes de Presença e de perícias baseadas em Presença contra aquela pessoa. A critério do mestre, pode receber esse bônus em outras situações nas quais seria reconhecido."
+    },
+    {
+      "nome": "Ataque Furtivo",
+      "custo": "1",
+      "pagina": "30",
+      "descricao": "Você sabe atingir os pontos vitais de um inimigo distraído. Uma vez por rodada, quando atinge um alvo desprevenido com um ataque corpo a corpo ou em alcance curto, ou um alvo que você esteja flanqueando, você pode gastar 1 PE para causar +1d6 pontos de dano do mesmo tipo da arma."
+    },
+    {
+      "nome": "Eclético",
+      "custo": "2",
+      "pagina": "28",
+      "descricao": "Quando faz um teste de uma perícia, você pode gastar 2 PE para receber os benefícios de ser treinado nesta perícia."
+    },
+    {
+      "nome": "Perito",
+      "custo": "2",
+      "pagina": "28",
+      "descricao": "Quando faz um teste de Furtividade ou Acrobacia, você pode gastar 2 PE para somar +1d6 no resultado do teste."
+    }
+  ],
+  "inventario": {
+    "pontos_prestigio": 0,
+    "itens": [
+      {
+        "nome": "Joelheiras (vestimenta de +2 de Acrobacia)",
+        "categoria": "I",
+        "espacos": 1,
+        "descricao": "Uma peça de vestuário que fornece +2 em Acrobacia."
+      },
+      {
+        "nome": "Spray de pimenta",
+        "categoria": "I",
+        "espacos": 1,
+        "descricao": "Este spray dispara um composto químico que causa dor e lacrimação. Você pode gastar uma ação padrão para atingir um ser adjacente. O ser fica cego por 1d4 rodadas (Fortitude DT 14 evita). A carga do spray dura dois usos."
+      }
+    ],
+    "carga_max": 5,
+    "patente": "Recruta",
+    "limite_credito": "Baixo",
+    "limite_itens": {
+      "I": 2,
+      "II": 0,
+      "III": 0,
+      "IV": 0
+    }
+  },
+  "descricao": {
+    "aparencia": "",
+    "personalidade": "",
+    "historico": "",
+    "objetivo": ""
+  },
+  "pe_rodada": 2,
+  "dt_rituais": 15,
+  "rituais": [],
+  "estados": {
+    "morrendo": false,
+    "enlouquecendo": false,
+    "pv_zerado": false,
+    "san_zerada": false,
+    "turnos_morrendo": 0,
+    "turnos_enlouquecendo": 0
+  },
+  "condicoes": [],
+  "trilha": "infiltrador",
+  "afinidade": ""
+}

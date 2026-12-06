@@ -1,0 +1,237 @@
+{
+  "sistema": "ordem",
+  "nome": "Gabriel",
+  "cor": "#8e44ad",
+  "jogador": "",
+  "origem": "Atleta",
+  "classe": "Combatente",
+  "deslocamento": "9m",
+  "protecao": "Leve",
+  "resistencias": "+5 em Sobrevivência para acampar e se orientar",
+  "nex": 10,
+  "atributos": {
+    "agi": 3,
+    "for": 3,
+    "int": 1,
+    "pre": 0,
+    "vig": 2
+  },
+  "pv": {
+    "max": 28,
+    "atual": 28,
+    "bonus": 0
+  },
+  "pe": {
+    "max": 4,
+    "atual": 4,
+    "bonus": 0
+  },
+  "san": {
+    "max": 15,
+    "atual": 15,
+    "bonus": 0
+  },
+  "defesa": {
+    "equipamento": 5,
+    "outros": 0
+  },
+  "pericias": {
+    "acrobacia": {
+      "treino": 5,
+      "outros": 0
+    },
+    "adestramento": {
+      "treino": 0,
+      "outros": 0
+    },
+    "artes": {
+      "treino": 0,
+      "outros": 0
+    },
+    "atletismo": {
+      "treino": 5,
+      "outros": 2
+    },
+    "atualidades": {
+      "treino": 0,
+      "outros": 0
+    },
+    "ciencias": {
+      "treino": 0,
+      "outros": 0
+    },
+    "crime": {
+      "treino": 0,
+      "outros": 0
+    },
+    "diplomacia": {
+      "treino": 0,
+      "outros": 0
+    },
+    "enganacao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "fortitude": {
+      "treino": 0,
+      "outros": 0
+    },
+    "furtividade": {
+      "treino": 0,
+      "outros": 0
+    },
+    "iniciativa": {
+      "treino": 5,
+      "outros": 5
+    },
+    "intimidacao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "intuicao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "investigacao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "luta": {
+      "treino": 5,
+      "outros": 0
+    },
+    "medicina": {
+      "treino": 0,
+      "outros": 0
+    },
+    "ocultismo": {
+      "treino": 0,
+      "outros": 0
+    },
+    "percepcao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "pilotagem": {
+      "treino": 0,
+      "outros": 0
+    },
+    "pontaria": {
+      "treino": 5,
+      "outros": 0
+    },
+    "profissao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "reflexos": {
+      "treino": 5,
+      "outros": 0
+    },
+    "religiao": {
+      "treino": 0,
+      "outros": 0
+    },
+    "sobrevivencia": {
+      "treino": 0,
+      "outros": 0
+    },
+    "tatica": {
+      "treino": 0,
+      "outros": 0
+    },
+    "tecnologia": {
+      "treino": 0,
+      "outros": 0
+    },
+    "vontade": {
+      "treino": 0,
+      "outros": 0
+    }
+  },
+  "profissao_nome": "",
+  "origem_pericias": [
+    "acrobacia",
+    "atletismo"
+  ],
+  "ataques": [
+    {
+      "nome": "Desarmado",
+      "dano": "1d3+3",
+      "especial": "20, corpo-a-corpo, leve.",
+      "teste": "Luta"
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "110%",
+      "custo": "2",
+      "pagina": "17",
+      "descricao": "Quando faz um teste de perícia usando Força ou Agilidade (exceto Luta e Pontaria) você pode gastar 2 PE para receber +5 nesse teste."
+    },
+    {
+      "nome": "Ataque Especial",
+      "custo": "2",
+      "pagina": "24",
+      "descricao": "Quando faz um ataque, você pode gastar 2 PE para receber +5 no teste de ataque ou na rolagem de dano."
+    },
+    {
+      "nome": "Iniciativa Aprimorada",
+      "custo": "0",
+      "pagina": "27",
+      "descricao": "Você recebe +5 em Iniciativa e uma ação de movimento adicional na primeira rodada."
+    }
+  ],
+  "inventario": {
+    "pontos_prestigio": 0,
+    "itens": [
+      {
+        "nome": "Capacete da moto (proteção leve)",
+        "categoria": "I",
+        "espacos": 2,
+        "descricao": "Concede +5 de Defesa."
+      },
+      {
+        "nome": "Luvas da moto (vestimenta de +2 de Atletismo)",
+        "categoria": "I",
+        "espacos": 1,
+        "descricao": "Uma peça de vestuário que fornece +2 de Atletismo."
+      },
+      {
+        "nome": "Mochila com itens pessoais (equipamento de sobrevivência)",
+        "categoria": "0",
+        "espacos": 2,
+        "descricao": "Uma mochila com mudas de roupa, comida, carregador e outros itens úteis para sobreviver fora de casa. Fornece +5 em testes de Sobrevivência para acampar e permite que você faça esses testes sem treinamento."
+      }
+    ],
+    "carga_max": 15,
+    "patente": "Recruta",
+    "limite_credito": "Baixo",
+    "limite_itens": {
+      "I": 2,
+      "II": 0,
+      "III": 0,
+      "IV": 0
+    }
+  },
+  "descricao": {
+    "aparencia": "",
+    "personalidade": "",
+    "historico": "",
+    "objetivo": ""
+  },
+  "pe_rodada": 2,
+  "dt_rituais": 12,
+  "rituais": [],
+  "estados": {
+    "morrendo": false,
+    "enlouquecendo": false,
+    "pv_zerado": false,
+    "san_zerada": false,
+    "turnos_morrendo": 0,
+    "turnos_enlouquecendo": 0
+  },
+  "condicoes": [],
+  "trilha": "operacoes",
+  "afinidade": ""
+}

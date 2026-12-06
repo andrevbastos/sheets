@@ -1,0 +1,109 @@
+{
+  "sistema": "ordem",
+  "tipo": "ameaca",
+  "nome": "A Mãe",
+  "cor": "#5a1a2a",
+  "vd": "60",
+  "descritores": "Morte, Criatura",
+  "tamanho": "Grande",
+  "presenca": {
+    "dt": 15,
+    "dano": "2d6 mental",
+    "imune": "NEX 25%+"
+  },
+  "sentidos": "",
+  "testes": {
+    "percepcao": "1d20+5",
+    "iniciativa": "2d20+5",
+    "fortitude": "2d20+5",
+    "reflexos": "2d20+5",
+    "vontade": "1d20+5"
+  },
+  "defesa": 18,
+  "pv": {
+    "max": 50,
+    "atual": 50
+  },
+  "resistencias": "Fase 1: corte, impacto e perfuração 5, Morte 10. Fase 2: balístico, impacto e perfuração 5, Sangue 10",
+  "vulnerabilidades": "Fase 1: vulnerável a Energia; \nFase 2: vulnerável a Morte",
+  "atributos": {
+    "agi": 2,
+    "for": 2,
+    "int": 0,
+    "pre": 1,
+    "vig": 2
+  },
+  "pericias": "Luta 2d20+10, Furtividade 2d20+5",
+  "deslocamento": "9m",
+  "habilidades": [
+    {
+      "nome": "Gestação",
+      "descricao": "Fase 1. A mancha vermelha das costas cresce: contador começa em 0 e sobe 1 no fim de cada turno dela. Opcional: se sofrer 10 ou mais de dano de Energia numa rodada, o contador não sobe."
+    },
+    {
+      "nome": "Fase 2: Viúva de Sangue",
+      "descricao": "Vira Sangue. PV 50 (25 machucado), Defesa 17, Fortitude 3d20+10, Reflexos 2d20+5, Vontade 1d20+5. FOR 3, VIG 3. Deslocamento 12m. Resistências e vulnerabilidade da fase 2 em Proteção/Resistências. Ataques marcados (fase 2)."
+    },
+    {
+      "nome": "Filhotes",
+      "descricao": "VD 5 cada. Pequenos, Defesa 14, PV 10, Fortitude O, Reflexos 2d20+5, Vontade O, deslocamento 9m (escalada). Alçapão (Morte, vulnerável a Energia): Mordida 2d20+5, 1d6+2 perfuração; ao acertar, o alvo fica caído (Reflexos DT 13 evita). Viúva (Sangue, vulnerável a Morte): Mordida 2d20+5, 1d4+2 perfuração; ao acertar, +1d6 de Sangue no início do próximo turno do alvo (Fortitude DT 13 evita)."
+    }
+  ],
+  "acoes": [
+    {
+      "tipo": "Padrão",
+      "nome": "Mordida (fase 1)",
+      "teste": "Luta",
+      "dano": "2d6+4",
+      "descricao": "Perfuração + 1d6 Morte. Ação padrão."
+    },
+    {
+      "tipo": "Padrão",
+      "nome": "Mordida (fase 2)",
+      "teste": "Luta 3d20+10",
+      "dano": "2d6+5",
+      "descricao": "Perfuração. Ação padrão. Na fase 2 a Força sobe para 3."
+    },
+    {
+      "tipo": "Padrão",
+      "nome": "Pata (fase 2)",
+      "teste": "Luta 3d20+10",
+      "dano": "1d8+3",
+      "descricao": "Corte. Ação livre, só enquanto machucada (Frenesi)."
+    },
+    {
+      "tipo": "Movimento",
+      "nome": "Teia de Lodo",
+      "teste": "",
+      "dano": "",
+      "descricao": "Fase 1. Área quadrada de 3m em alcance curto. Quem estiver na área ou entrar nela fica agarrado (Reflexos DT 15 evita). Para escapar: Atletismo DT 15 ou causar 10 de dano de corte à teia."
+    },
+    {
+      "tipo": "Reação",
+      "nome": "Eclosão",
+      "teste": "",
+      "dano": "",
+      "descricao": "Quando a Gestação chega a 3 ou os PV chegam a 0. O abdômen explode: quem estiver em alcance curto sofre 3d6 de Sangue (Reflexos DT 15 reduz à metade). Surgem 4 filhotes (2 Alçapão, 2 Viúva). Ela vira a fase 2 no mesmo espaço e iniciativa, com PV de volta a 50. Se eclodiu por chegar a 0 PV, a fase 2 começa com 25 PV e só saem 2 filhotes. Todos testam a Presença Perturbadora de novo."
+    },
+    {
+      "tipo": "Livre",
+      "nome": "Frenesi",
+      "teste": "",
+      "dano": "",
+      "descricao": "Fase 2, só enquanto machucada: um ataque extra de Pata."
+    },
+    {
+      "tipo": "Movimento",
+      "nome": "Devorar Cria",
+      "teste": "",
+      "dano": "",
+      "descricao": "Fase 2. Uma vez por rodada, come um filhote adjacente e recupera 2d10 PV."
+    }
+  ],
+  "descricao": {
+    "aparencia": "Fase 1: aranha enorme coberta de Lodo preto, com uma mancha vermelha que cresce nas costas. Fase 2: a casca racha e sobra um corpo vermelho de Sangue, inchado e cheio de placas.",
+    "personalidade": "Protetora da ninhada e paciente até a eclosão; depois, faminta e frenética.",
+    "historico": "VD 60 com filhotes e fase 2. Antiga Viúva. Base: Aracnasita (p. 208–209), reduzida para 5 agentes NEX 10%. A casca de Lodo da Morte guarda uma ninhada de Sangue.",
+    "objetivo": "Proteger a ninhada até eclodir; depois, alimentar-se e alimentá-la."
+  }
+}

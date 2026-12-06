@@ -1,0 +1,74 @@
+{
+  "sistema": "ordem",
+  "tipo": "ameaca",
+  "nome": "Civil Adulto",
+  "cor": "#6b6b6b",
+  "vd": "—",
+  "descritores": "Pessoa, não combatente",
+  "tamanho": "Médio",
+  "testes": {
+    "percepcao": "1d20",
+    "iniciativa": "1d20",
+    "fortitude": "1d20",
+    "reflexos": "1d20",
+    "vontade": "1d20"
+  },
+  "defesa": 11,
+  "pv": {
+    "max": 6,
+    "atual": 6
+  },
+  "atributos": {
+    "agi": 1,
+    "for": 1,
+    "int": 1,
+    "pre": 1,
+    "vig": 1
+  },
+  "pericias": "Profissão 1d20+5",
+  "deslocamento": "9m",
+  "acoes": [
+    {
+      "tipo": "Padrão",
+      "nome": "Agredir",
+      "teste": "1d20",
+      "dano": "1d3+1 impacto",
+      "descricao": "Soco ou objeto improvisado (corpo a corpo)."
+    },
+    {
+      "tipo": "Movimento",
+      "nome": "Correr para se Proteger",
+      "teste": "",
+      "dano": "",
+      "descricao": "Move-se e fica atrás de cobertura, se houver uma no alcance do deslocamento."
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "Reação ao paranormal",
+      "descricao": "Ao ver uma criatura com Presença Perturbadora, faz um teste de Vontade contra a DT dela. Passou: fica abalado até o fim da cena. Falhou: fica apavorado até perder a criatura de vista. Civis não têm Sanidade: o efeito é só a condição de medo."
+    },
+    {
+      "nome": "Fala e confiança",
+      "descricao": "Começa indiferente aos agentes. Se ficar amistoso (Diplomacia), conta o que viu."
+    },
+    {
+      "nome": "Testemunha marcada (variação)",
+      "descricao": "Se já viu o paranormal antes da cena, começa abalado e tem +5 em Vontade contra Presença Perturbadora."
+    }
+  ],
+  "descricao": {
+    "aparencia": "Uma pessoa comum: vizinho, atendente, motorista, testemunha.",
+    "personalidade": "",
+    "historico": "Serve para qualquer adulto sem treino de combate. Para dar uma profissão, troque a perícia de Profissão (ex.: Medicina para enfermeira, Pilotagem para taxista, Tecnologia para técnico de TI).",
+    "objetivo": ""
+  },
+  "sentidos": "",
+  "resistencias": "",
+  "vulnerabilidades": "",
+  "presenca": {
+    "dt": 0,
+    "dano": "",
+    "imune": ""
+  }
+}

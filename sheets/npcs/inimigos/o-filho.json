@@ -1,0 +1,63 @@
+{
+  "sistema": "ordem",
+  "tipo": "ameaca",
+  "nome": "O Filho",
+  "cor": "#a31515",
+  "vd": "20",
+  "descritores": "Sangue, Criatura",
+  "tamanho": "Médio",
+  "presenca": {
+    "dt": 15,
+    "dano": "2d6 mental",
+    "imune": "NEX 25%+"
+  },
+  "sentidos": "Percepção às cegas (é cego)",
+  "testes": {
+    "percepcao": "1d20+10",
+    "iniciativa": "2d20+5",
+    "fortitude": "2d20+5",
+    "reflexos": "2d20+5",
+    "vontade": "1d20+5"
+  },
+  "defesa": 17,
+  "pv": {
+    "max": 45,
+    "atual": 45
+  },
+  "resistencias": "Balístico, impacto e perfuração 5, Sangue 10",
+  "vulnerabilidades": "Morte",
+  "atributos": {
+    "agi": 2,
+    "for": 2,
+    "int": 0,
+    "pre": 1,
+    "vig": 2
+  },
+  "pericias": "Luta 2d20+5, Tática 2d20↓+10",
+  "deslocamento": "9m",
+  "habilidades": [
+    {
+      "nome": "Sentido do Ar",
+      "descricao": "É cego e acha os alvos pelo movimento do ar na pele. Ignora escuridão e camuflagem, mas um personagem que passe o turno parado (sem se mover nem atacar) recebe +5 em Furtividade contra ele. (p. 202)"
+    },
+    {
+      "nome": "Frenesi Bestial",
+      "descricao": "Combate com O Pai: não tem tática. Ataca sempre o ser vivo mais próximo."
+    }
+  ],
+  "acoes": [
+    {
+      "tipo": "Padrão",
+      "nome": "Garras (x2)",
+      "teste": "Luta 2d20+5",
+      "dano": "1d6+5",
+      "descricao": "Corte. Ação padrão: dois ataques."
+    }
+  ],
+  "descricao": {
+    "aparencia": "Um corpo coberto de pele vermelha e gosmenta, sem olhos, com dentes pontudos e unhas que viraram garras.",
+    "personalidade": "Fera sem raciocínio, movida só pela fome de carne.",
+    "historico": "Cadáver de alguém que morreu de forma brutal, tomado pelo Sangue. Ficha do livro (p. 202, VD 20) mantida nos números: já está na faixa de um grupo NEX 10%. Adicionados Sentido do Ar (regra) e Frenesi Bestial para o combate junto com o Escutado.",
+    "objetivo": "Devorar quem estiver por perto."
+  }
+}

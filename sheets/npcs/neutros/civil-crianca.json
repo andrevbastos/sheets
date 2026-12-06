@@ -1,0 +1,70 @@
+{
+  "sistema": "ordem",
+  "tipo": "ameaca",
+  "nome": "Civil Criança",
+  "cor": "#6b6b6b",
+  "vd": "—",
+  "descritores": "Pessoa, não combatente",
+  "tamanho": "Pequeno",
+  "testes": {
+    "percepcao": "1d20+5",
+    "iniciativa": "1d20",
+    "fortitude": "1d20",
+    "reflexos": "1d20",
+    "vontade": "1d20"
+  },
+  "defesa": 12,
+  "pv": {
+    "max": 3,
+    "atual": 3
+  },
+  "atributos": {
+    "agi": 2,
+    "for": 0,
+    "int": 1,
+    "pre": 1,
+    "vig": 1
+  },
+  "pericias": "Furtividade 2d20+2",
+  "deslocamento": "6m",
+  "acoes": [
+    {
+      "tipo": "Movimento",
+      "nome": "Esconder-se",
+      "teste": "",
+      "dano": "",
+      "descricao": "Move-se e faz um teste de Furtividade para se esconder (cabe embaixo de mesas, em armários, atrás de carros)."
+    },
+    {
+      "tipo": "Livre",
+      "nome": "Gritar (1x por cena)",
+      "teste": "",
+      "dano": "",
+      "descricao": "Todos em alcance longo ouvem e sabem onde ela está, inclusive as criaturas."
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "Olhos de criança",
+      "descricao": "+5 em Percepção para notar coisas paranormais (marcas, sons, uma sombra que não devia estar ali). Pode ser quem dá uma pista que os adultos não deram."
+    },
+    {
+      "nome": "Reação ao paranormal",
+      "descricao": "Ao ver uma criatura com Presença Perturbadora, faz um teste de Vontade contra a DT dela. Passou: fica abalada até o fim da cena. Falhou: fica apavorada. Em vez de fugir, pode ficar parada e escondida no lugar (a critério do mestre); nesse caso só sai se um agente adjacente gastar uma ação padrão para acalmá-la (Diplomacia DT 15). Civis não têm Sanidade: o efeito é só a condição de medo."
+    }
+  ],
+  "descricao": {
+    "aparencia": "Uma criança de uns 6 a 12 anos. É frágil e não luta, mas é rápida para se esconder e costuma notar coisas que os adultos ignoram.",
+    "personalidade": "",
+    "historico": "Furtividade já com o +2 de Pequeno.",
+    "objetivo": "Notas do mestre: use com cuidado; uma criança em perigo muda o tom da cena e o que os jogadores priorizam. Fala com agentes que pareçam gentis: Diplomacia tem +5 se o agente se abaixar ou oferecer algo; Intimidação tem –5 e a faz parar de falar."
+  },
+  "sentidos": "",
+  "resistencias": "",
+  "vulnerabilidades": "",
+  "presenca": {
+    "dt": 0,
+    "dano": "",
+    "imune": ""
+  }
+}

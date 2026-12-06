@@ -1,0 +1,112 @@
+{
+  "sistema": "ordem",
+  "tipo": "ameaca",
+  "nome": "Mulher Afogada",
+  "cor": "#8b1a1a",
+  "vd": "75",
+  "descritores": "Sangue, Criatura",
+  "tamanho": "Grande",
+  "presenca": {
+    "dt": 20,
+    "dano": "3d6 mental",
+    "imune": "NEX 35%+"
+  },
+  "sentidos": "Percepção às cegas",
+  "testes": {
+    "percepcao": "2d20+5",
+    "iniciativa": "3d20+5",
+    "fortitude": "3d20+5",
+    "reflexos": "3d20+10",
+    "vontade": "2d20+5"
+  },
+  "defesa": 20,
+  "pv": {
+    "max": 120,
+    "atual": 120
+  },
+  "resistencias": "Forma física: balístico, impacto e perfuração 5, Sangue 10. Forma líquida: balístico, corte, impacto, perfuração e Sangue 20",
+  "vulnerabilidades": "Morte",
+  "atributos": {
+    "agi": 3,
+    "for": 3,
+    "int": 2,
+    "pre": 2,
+    "vig": 3
+  },
+  "pericias": "Atletismo 3d20+5, Furtividade 3d20+10, Luta 3d20+10, Pontaria 3d20+5",
+  "deslocamento": "9m",
+  "habilidades": [
+    {
+      "nome": "Enigma de Medo",
+      "descricao": "Atacá-la nos canos não resolve: ela foge e se recupera. Para forçar a forma física e prendê-la, os agentes precisam (1) descobrir quem foi a mulher afogada, (2) bloquear as saídas de água do local, (3) fechar o registro e (4) abrir todas as torneiras ao mesmo tempo. Daí ela se manifesta em forma física e não consegue mais fugir pelos canos até o fim da cena. (p. 198)"
+    },
+    {
+      "nome": "Forma de Sangue",
+      "descricao": "Começa nesta forma: líquido de Sangue que anda por canos, frestas e orifícios (24m). Resistências da forma líquida (ver Proteção). No início de cada turno dentro dos canos, recupera 10 PV. Pode surgir em qualquer saída de água (torneira, chuveiro, privada, ralo). Só pode usar Afogar em Sangue, Arrancar Sangue, Invadir Órgãos e Jato de Sangue. Perde esta forma quando o Enigma de Medo é resolvido. (p. 199)"
+    }
+  ],
+  "acoes": [
+    {
+      "tipo": "Padrão",
+      "nome": "Garras (x2)",
+      "teste": "Luta 3d20+10",
+      "dano": "1d8+4",
+      "descricao": "Corte. Ação padrão: dois ataques. Só na forma física."
+    },
+    {
+      "tipo": "Padrão",
+      "nome": "Mordida",
+      "teste": "Luta 3d20+10",
+      "dano": "2d8+5",
+      "descricao": "Perfuração. Ação padrão, no lugar das garras. Só na forma física."
+    },
+    {
+      "tipo": "Padrão",
+      "nome": "Jato de Sangue",
+      "teste": "Pontaria 3d20+5",
+      "dano": "2d8+3",
+      "descricao": "Sangue. Ação padrão, alcance curto."
+    },
+    {
+      "tipo": "Padrão",
+      "nome": "Afogar em Sangue",
+      "teste": "",
+      "dano": "",
+      "descricao": "Forma de Sangue. Entra pelo nariz e pela boca de um personagem em alcance curto, que fica asfixiado. No início de cada turno dele, a vítima faz Fortitude DT 15: se passar, encerra a condição e cospe a criatura para um espaço adjacente. (p. 199)"
+    },
+    {
+      "tipo": "Reação",
+      "nome": "Arrancar Sangue",
+      "teste": "",
+      "dano": "",
+      "descricao": "Forma de Sangue. Quando é expelida de uma vítima de Afogar em Sangue, leva parte do sangue dela: 3d6 de dano de Sangue e a vítima fica fraca. (p. 199)"
+    },
+    {
+      "tipo": "Movimento",
+      "nome": "Invadir Órgãos",
+      "teste": "",
+      "dano": "",
+      "descricao": "Forma de Sangue. A vítima de Afogar em Sangue sofre 3d6 de dano de Sangue e fica enjoada. (p. 199)"
+    },
+    {
+      "tipo": "Movimento",
+      "nome": "Sugar Sangue",
+      "teste": "",
+      "dano": "",
+      "descricao": "Devora o corpo de um personagem ou civil adjacente que tenha morrido nesta cena e recupera 20 PV. (p. 199)"
+    },
+    {
+      "tipo": "Completa",
+      "nome": "Transbordar (1x por cena)",
+      "teste": "",
+      "dano": "",
+      "descricao": "Adaptação: só na forma física e machucada (60 PV ou menos). Todos os canos do cômodo estouram. Quem estiver em alcance curto sofre 3d6 de dano de Sangue e fica caído (Reflexos DT 18 reduz à metade e evita a queda). O chão fica alagado até o fim da cena (terreno difícil)."
+    }
+  ],
+  "descricao": {
+    "aparencia": "Uma mulher encharcada, de pele inchada e arroxeada, cabelo grudado no rosto e boca cheia de dentes. Nos canos, é só água avermelhada escorrendo das torneiras.",
+    "personalidade": "Paciente e cruel. Espera a vítima chegar perto da água e puxa para dentro dos canos, onde devora devagar.",
+    "historico": "VD 75 chefe final. Lenda urbana usada para assustar crianças que deixavam a torneira aberta. Surge a partir de mulheres que morreram afogadas de forma brutal. Adaptada da ficha do livro (p. 198–199, VD 140) para 5 agentes NEX 10%: números reduzidos à metade, ataques de 3 para 2 por rodada, DTs ajustadas e a habilidade Transbordar adicionada como clímax.",
+    "objetivo": "Continuar se alimentando de quem chega perto da água. Para a campanha: defina quem foi a mulher afogada, já que a resposta é parte do Enigma de Medo."
+  }
+}

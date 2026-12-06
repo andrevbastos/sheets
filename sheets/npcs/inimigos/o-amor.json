@@ -1,0 +1,113 @@
+{
+  "sistema": "ordem",
+  "tipo": "ameaca",
+  "nome": "O Amor",
+  "cor": "#b0102a",
+  "vd": "75",
+  "descritores": "Sangue, Criatura",
+  "tamanho": "Grande",
+  "presenca": {
+    "dt": 20,
+    "dano": "",
+    "imune": ""
+  },
+  "sentidos": "",
+  "testes": {
+    "percepcao": "2d20+5",
+    "iniciativa": "3d20+5",
+    "fortitude": "3d20+5",
+    "reflexos": "3d20+10",
+    "vontade": "2d20+5"
+  },
+  "defesa": 20,
+  "pv": {
+    "max": 120,
+    "atual": 120
+  },
+  "resistencias": "Diástole: balístico, corte, impacto e perfuração 20",
+  "vulnerabilidades": "",
+  "atributos": {
+    "agi": 3,
+    "for": 3,
+    "int": 2,
+    "pre": 2,
+    "vig": 3
+  },
+  "pericias": "Luta 3d20+10, Pontaria 3d20+5",
+  "deslocamento": "0/12m",
+  "habilidades": [
+    {
+      "nome": "Ritmo Cardíaco",
+      "descricao": "No início de cada turno, troca de forma: Sístole (física) e Diástole (líquida), nessa ordem. Começa em Sístole. Narre o ritmo: batimento alto e seco na Sístole, som de algo escorrendo na Diástole."
+    },
+    {
+      "nome": "Arritmia",
+      "descricao": "Quando ficar machucado (60 PV ou menos), o ritmo se perde: no início de cada turno, role 1d6. 1–3 Sístole, 4–6 Diástole."
+    },
+    {
+      "nome": "Sístole (forma física)",
+      "descricao": "O coração se contrai, duro e exposto. Deslocamento 0 (preso pelas artérias). Usa Artérias, Jato de Sangue, Sugar Sangue e Infarto."
+    },
+    {
+      "nome": "Diástole (forma líquida)",
+      "descricao": "O coração se desfaz numa onda de sangue: deslocamento 12m e resistências altas (ver Proteção). O chão em alcance curto vira terreno difícil até a próxima Sístole. Usa Afogar em Sangue, Arrancar Sangue e Invadir Órgãos. Na Sístole seguinte, se refaz no lugar original; quem estiver asfixiado é solto e sofre Arrancar Sangue."
+    }
+  ],
+  "acoes": [
+    {
+      "tipo": "Padrão",
+      "nome": "Artérias (x2)",
+      "teste": "Luta",
+      "dano": "1d8+4",
+      "descricao": "Impacto, alcance 3m. Ação padrão: dois ataques. Só na Sístole."
+    },
+    {
+      "tipo": "Padrão",
+      "nome": "Jato de Sangue",
+      "teste": "Pontaria",
+      "dano": "2d8+3",
+      "descricao": "Sangue, alcance curto. Ação padrão. Só na Sístole."
+    },
+    {
+      "tipo": "Movimento",
+      "nome": "Sugar Sangue",
+      "teste": "",
+      "dano": "",
+      "descricao": "Sístole. As artérias puxam o corpo de um personagem ou civil que morreu nesta cena, e ele recupera 20 PV."
+    },
+    {
+      "tipo": "Padrão",
+      "nome": "Afogar em Sangue",
+      "teste": "",
+      "dano": "",
+      "descricao": "Diástole. Entra pela boca e pelo nariz de um personagem em alcance curto, que fica asfixiado. No início de cada turno dele, a vítima faz Fortitude DT 12: se passar, encerra a condição e cospe O Amor para um espaço adjacente. (p. 199)"
+    },
+    {
+      "tipo": "Reação",
+      "nome": "Arrancar Sangue",
+      "teste": "",
+      "dano": "",
+      "descricao": "Quando é expelido de uma vítima de Afogar em Sangue (ou ela é solta na Sístole), leva parte do sangue dela: 3d6 de dano de Sangue e a vítima fica fraca. (p. 199)"
+    },
+    {
+      "tipo": "Movimento",
+      "nome": "Invadir Órgãos",
+      "teste": "",
+      "dano": "",
+      "descricao": "Diástole. A vítima de Afogar em Sangue sofre 3d6 de dano de Sangue e fica enjoada. (p. 199)"
+    },
+    {
+      "tipo": "Completa",
+      "nome": "Infarto (1x por cena)",
+      "teste": "",
+      "dano": "",
+      "descricao": "Sístole, só machucado. As artérias estouram: quem estiver em alcance curto sofre 3d6 de dano de Sangue e fica caído (Reflexos DT 15 reduz à metade e evita a queda)."
+    }
+  ],
+  "descricao": {
+    "aparencia": "Um coração enorme, preso ao chão e às paredes por artérias grossas que pulsam. Na Diástole, se desfaz numa onda de sangue que cobre o chão.",
+    "personalidade": "Possessivo. Quer tudo e todos dentro de si.",
+    "historico": "VD 75 chefe final. Chefe final da campanha. Ficha baseada na Mulher Afogada (p. 198–199) adaptada para 5 agentes NEX 10%: mesmos números da adaptação (120 PV, Defesa 20), sem Enigma de Medo e sem canos; a troca de forma vem do Ritmo Cardíaco.",
+    "objetivo": "Manter a família unida, para sempre."
+  }
+}

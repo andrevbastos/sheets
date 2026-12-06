@@ -1,0 +1,73 @@
+{
+  "sistema": "ordem",
+  "tipo": "ameaca",
+  "nome": "O Pai",
+  "cor": "#2e3b4e",
+  "vd": "30",
+  "descritores": "",
+  "tamanho": "Médio",
+  "presenca": {
+    "dt": 15,
+    "dano": "2d6 mental",
+    "imune": ""
+  },
+  "sentidos": "",
+  "testes": {
+    "percepcao": "2d20+5",
+    "iniciativa": "3d20+5",
+    "fortitude": "2d20+5",
+    "reflexos": "3d20+5",
+    "vontade": "2d20"
+  },
+  "defesa": 18,
+  "pv": {
+    "max": 60,
+    "atual": 60
+  },
+  "resistencias": "",
+  "vulnerabilidades": "",
+  "atributos": {
+    "agi": 3,
+    "for": 2,
+    "int": 1,
+    "pre": 2,
+    "vig": 2
+  },
+  "pericias": "Investigação 1d20+5, Luta 2d20+10, Pontaria 3d20+5",
+  "deslocamento": "12m",
+  "habilidades": [
+    {
+      "nome": "Multiplicação Melódica",
+      "descricao": "No início do turno dele, se tiver sofrido menos que 10 de dano, surge uma cópia com 1 de vida em alcance curto. As cópias também se multiplicam no turno delas enquanto a música toca. O Pai e as cópias vão atrás de quem estiver tocando a melodia. (p. 216)"
+    }
+  ],
+  "acoes": [
+    {
+      "tipo": "Padrão",
+      "nome": "Mordida (x2)",
+      "teste": "Luta",
+      "dano": "1d6+3",
+      "descricao": "Perfuração. Ação padrão: dois ataques."
+    },
+    {
+      "tipo": "Padrão",
+      "nome": "Cabeça Arremessada",
+      "teste": "Pontaria",
+      "dano": "1d10+3",
+      "descricao": "Impacto. Ação padrão, alcance curto. A cabeça volta ao corpo no fim do turno."
+    },
+    {
+      "tipo": "Movimento",
+      "nome": "Vomitar Lodo",
+      "teste": "",
+      "dano": "",
+      "descricao": "Uma vez, na primeira rodada após surgir, cada cópia vomita Lodo em um ser em alcance curto: 2d6 de dano de Morte e fica lento até o fim da cena (Reflexos DT 15 reduz à metade e evita a condição). (p. 216)"
+    }
+  ],
+  "descricao": {
+    "aparencia": "Corpo humano magro e retorcido que anda de quatro, de barriga para cima. A cabeça se solta do corpo e deixa um rastro de Lodo vomitado.",
+    "personalidade": "Atraído por qualquer música. Ao ouvir a Melodia Espiral, fica furioso e tenta destruir a fonte do som.",
+    "historico": "Alguém que ouviu inteira a Melodia Espiral, uma música paranormal proibida. Adaptado do livro (p. 215–216, VD 160) para 5 agentes NEX 10%: PV 60, ataques e DTs reduzidos, melodia por 2 rodadas em vez de 4 e cópias com 1 PV.",
+    "objetivo": "Calar a Melodia Espiral, e quem a tocar."
+  }
+}

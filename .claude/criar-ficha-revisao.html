@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "criar-ficha", "runs": [{"id": "dnd-halfling-ladino-with_skill", "prompt": "monta um halfling p\u00e9s-leves ladino n\u00edvel 1 pro Jo\u00e3o, antecedente criminoso, atributos por compra de pontos. escolhe voc\u00ea o que faltar", "eval_id": null, "outputs": [{"name": "milo_galho_caido.json", "type": "text", "content": "{\n  \"sistema\": \"dnd5e\",\n  \"nome\": \"Milo Galho Ca\u00c3\u00addo\",\n  \"jogador\": \"Jo\u00c3\u00a3o\",\n  \"classe\": \"Ladino\",\n  \"nivel\": 1,\n  \"raca\": \"Halfling p\u00c3\u00a9s-leves\",\n  \"antecedente\": \"Criminoso (batedor de carteira)\",\n  \"tendencia\": \"Ca\u00c3\u00b3tico e Neutro\",\n  \"experiencia\": 0,\n  \"atributos\": {\n    \"forca\": {\n      \"valor\": 8,\n      \"mod\": -1\n    },\n    \"destreza\": {\n      \"valor\": 17,\n      \"mod\": 3\n    },\n    \"constituicao\": {\n      \"valor\": 14,\n      \"mod\": 2\n    },\n    \"inteligencia\": {\n      \"valor\": 10,\n      \"mod\": 0\n    },\n    \"sabedoria\": {\n      \"valor\": 12,\n      \"mod\": 1\n    },\n    \"carisma\": {\n      \"valor\": 14,\n      \"mod\": 2\n    }\n  },\n  \"resistencia\": {\n    \"forca\": {\n      \"proficiente\": false,\n      \"outros\": 0,\n      \"bonus\": -1\n    },\n    \"destreza\": {\n      \"proficiente\": true,\n      \"outros\": 0,\n      \"bonus\": 5\n    },\n    \"constituicao\": {\n      \"proficiente\": false,\n      \"outros\": 0,\n      \"bonus\": 2\n    },\n    \"inteligencia\": {\n      \"proficiente\": true,\n      \"outros\": 0,\n      \"bonus\": 2\n    },\n    \"sabedoria\": {\n      \"proficiente\": false,\n      \"outros\": 0,\n      \"bonus\": 1\n    },\n    \"carisma\": {\n      \"proficiente\": false,\n      \"outros\": 0,\n      \"bonus\": 2\n    }\n  },\n  \"pericias\": {\n    \"acrobacia\": {\n      \"grau\": 1,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 5\n    },\n    \"adestramento\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 1\n    },\n    \"arcanismo\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 0\n    },\n    \"atletismo\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": -1\n    },\n    \"atuacao\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 2\n    },\n    \"blefar\": {\n      \"grau\": 1,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 4\n    },\n    \"furtividade\": {\n      \"grau\": 2,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 7\n    },\n    \"historia\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 0\n    },\n    \"intimidacao\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 2\n    },\n    \"intuicao\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 1\n    },\n    \"investigacao\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 0\n    },\n    \"medicina\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 1\n    },\n    \"natureza\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 0\n    },\n    \"percepcao\": {\n      \"grau\": 1,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 3\n    },\n    \"persuasao\": {\n      \"grau\": 1,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 4\n    },\n    \"prestidigitacao\": {\n      \"grau\": 2,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 7\n    },\n    \"religiao\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 0\n    },\n    \"sobrevivencia\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 1\n    }\n  },\n  \"combate\": {\n    \"hp_max\": 10,\n    \"hp_atual\": 10,\n    \"hp_temp\": 0,\n    \"ca\": 14,\n    \"iniciativa_outros\": 0,\n    \"deslocamento\": \"7,5m\",\n    \"dados_vida\": {\n      \"dado\": \"d8\",\n      \"restantes\": 1\n    },\n    \"morte\": {\n      \"sucessos\": 0,\n      \"falhas\": 0\n    },\n    \"proficiencia\": 2,\n    \"iniciativa\": 3,\n    \"percepcao_passiva\": 13\n  },\n  \"magias\": {\n    \"classe_conjurador\": \"\",\n    \"atributo\": \"\",\n    \"cd_salvamento\": 8,\n    \"bonus_ataque\": 0,\n    \"slots\": {\n      \"1\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"2\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"3\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"4\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"5\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"6\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"7\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"8\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"9\": {\n        \"atual\": 0,\n        \"max\": 0\n      }\n    },\n    \"lista\": []\n  },\n  \"ataques\": [\n    {\n      \"nome\": \"Rapieira\",\n      \"ataque\": \"DES\",\n      \"dano\": \"1d8+DES perfurante\",\n      \"descricao\": \"acuidade; Ataque Furtivo +1d6\"\n    },\n    {\n      \"nome\": \"Arco curto\",\n      \"ataque\": \"DES\",\n      \"dano\": \"1d6+DES perfurante\",\n      \"descricao\": \"muni\u00c3\u00a7\u00c3\u00a3o (24/96 m), duas m\u00c3\u00a3os; 20 flechas; Ataque Furtivo +1d6\"\n    },\n    {\n      \"nome\": \"Adaga (x2)\",\n      \"ataque\": \"DES\",\n      \"dano\": \"1d4+DES perfurante\",\n      \"descricao\": \"acuidade, leve, arremesso (6/18 m)\"\n    }\n  ],\n  \"caracteristicas\": [\n    {\n      \"nome\": \"Especializa\u00c3\u00a7\u00c3\u00a3o\",\n      \"detalhes\": \"B\u00c3\u00b4nus de profici\u00c3\u00aancia dobrado em Furtividade e Prestidigita\u00c3\u00a7\u00c3\u00a3o (LdJ p. 91).\"\n    },\n    {\n      \"nome\": \"Ataque Furtivo (1d6)\",\n      \"detalhes\": \"Uma vez por turno, +1d6 de dano com arma de acuidade ou \u00c3\u00a0 dist\u00c3\u00a2ncia se tiver vantagem, ou se um aliado n\u00c3\u00a3o incapacitado estiver a 1,5 m do alvo e voc\u00c3\u00aa n\u00c3\u00a3o tiver desvantagem (p. 91).\"\n    },\n    {\n      \"nome\": \"G\u00c3\u00adria de Ladr\u00c3\u00a3o\",\n      \"detalhes\": \"Passa mensagens ocultas em conversa normal (leva 4x mais tempo) e l\u00c3\u00aa sinais secretos de ladr\u00c3\u00b5es (p. 91).\"\n    },\n    {\n      \"nome\": \"Sortudo\",\n      \"detalhes\": \"Ao tirar 1 natural em ataque, teste de habilidade ou resist\u00c3\u00aancia, rola de novo e usa o novo resultado (p. 28).\"\n    },\n    {\n      \"nome\": \"Bravura\",\n      \"detalhes\": \"Vantagem em resist\u00c3\u00aancias contra ficar amedrontado (p. 28).\"\n    },\n    {\n      \"nome\": \"Agilidade Halfling\",\n      \"detalhes\": \"Pode atravessar o espa\u00c3\u00a7o de criaturas de tamanho maior que o seu. Tamanho Pequeno (p. 28).\"\n    },\n    {\n      \"nome\": \"Furtividade Natural\",\n      \"detalhes\": \"Pode tentar se esconder usando como cobertura s\u00c3\u00b3 uma criatura pelo menos um tamanho maior (p. 28).\"\n    },\n    {\n      \"nome\": \"Contato Criminal\",\n      \"detalhes\": \"Tem informantes de confian\u00c3\u00a7a no submundo e sabe mandar recados a eles por mensageiros, caravaneiros e marinheiros (p. 132).\"\n    },\n    {\n      \"nome\": \"Personalidade\",\n      \"detalhes\": \"Ca\u00c3\u00b3tico e Neutro. Ex-batedor de carteira de cidade grande. Tra\u00c3\u00a7o: prefere fazer um novo amigo a um novo inimigo. Ideal: Liberdade (Ca\u00c3\u00b3tico). V\u00c3\u00adnculo: algo importante foi roubado dele e ele vai recuperar. Defeito: tem um tique que denuncia quando mente (p. 132-133).\"\n    }\n  ],\n  \"recursos\": [],\n  \"idiomas\": \"Comum, Halfling, G\u00c3\u00adria de Ladr\u00c3\u00a3o\",\n  \"proficiencias\": \"Armaduras leves; armas simples, bestas de m\u00c3\u00a3o, espadas longas, rapieiras, espadas curtas; ferramentas de ladr\u00c3\u00a3o; kit de jogo (dados); kit de disfarce (no lugar das ferramentas de ladr\u00c3\u00a3o repetidas do antecedente, p. 125)\",\n  \"inventario\": [\n    \"Armadura de couro\",\n    \"Rapieira\",\n    \"Arco curto\",\n    \"Aljava com 20 flechas\",\n    \"2 adagas\",\n    \"Ferramentas de ladr\u00c3\u00a3o\",\n    \"Pacote de assaltante (mochila, 1.000 esferas de metal, 3 m de linha, sino, 5 velas, p\u00c3\u00a9 de cabra, martelo, 10 p\u00c3\u00adtons, lanterna coberta, 2 frascos de \u00c3\u00b3leo, 5 dias de ra\u00c3\u00a7\u00c3\u00b5es, caixa de fogo, cantil, 15 m de corda de c\u00c3\u00a2nhamo)\",\n    \"P\u00c3\u00a9 de cabra (antecedente)\",\n    \"Roupas escuras comuns com capuz\",\n    \"Algibeira\",\n    \"15 po\"\n  ],\n  \"cor\": \"#d4af37\",\n  \"inspiracao\": false,\n  \"extra\": {}\n}"}, {"name": "resposta.md", "type": "text", "content": "Pronto, a ficha do Jo\u00c3\u00a3o \u00c3\u00a9 o **Milo Galho Ca\u00c3\u00addo**, um halfling p\u00c3\u00a9s-leves ladino de n\u00c3\u00advel 1 com antecedente criminoso. Ele era batedor de carteira numa cidade grande. Passou na confer\u00c3\u00aancia sem nenhum aviso.\n\n**Atributos (compra de pontos, 27 pontos, p. 13)**\n| | Compra | Ra\u00c3\u00a7a | Final |\n|---|---|---|---|\n| FOR | 8 (0 pt) | | 8 (\u00e2\u02c6\u20191) |\n| DES | 15 (9 pt) | +2 | **17 (+3)** |\n| CON | 14 (7 pt) | | 14 (+2) |\n| INT | 10 (2 pt) | | 10 (+0) |\n| SAB | 12 (4 pt) | | 12 (+1) |\n| CAR | 13 (5 pt) | +1 p\u00c3\u00a9s-leves | 14 (+2) |\n\nPus DES no m\u00c3\u00a1ximo porque \u00c3\u00a9 o atributo do ladino. CAR veio em segundo porque o p\u00c3\u00a9s-leves j\u00c3\u00a1 d\u00c3\u00a1 +1 e combina com um personagem que vive de l\u00c3\u00a1bia.\n\n**Combate:** PV 10 (8 do d8 + 2 de CON). CA 14 (couro 11 + DES 3). Iniciativa +3, deslocamento 7,5 m, profici\u00c3\u00aancia +2. Resist\u00c3\u00aancias: Destreza +5 e Intelig\u00c3\u00aancia +2.\n\n**Per\u00c3\u00adcias:** Furtividade +7 e Prestidigita\u00c3\u00a7\u00c3\u00a3o +7 (as duas com Especializa\u00c3\u00a7\u00c3\u00a3o), Acrobacia +5, Engana\u00c3\u00a7\u00c3\u00a3o +4, Persuas\u00c3\u00a3o +4 e Percep\u00c3\u00a7\u00c3\u00a3o +3 (percep\u00c3\u00a7\u00c3\u00a3o passiva 13). Engana\u00c3\u00a7\u00c3\u00a3o e Furtividade v\u00c3\u00aam do criminoso. As outras quatro s\u00c3\u00a3o as da lista do ladino.\n\n**Ataques:** rapieira 1d8+3 perfurante, arco curto 1d6+3 perfurante (24/96 m) e 2 adagas 1d4+3 (acuidade, arremesso). O Ataque Furtivo soma +1d6 uma vez por turno.\n\n**Habilidades**\n- Ladino (p. 91): Especializa\u00c3\u00a7\u00c3\u00a3o, Ataque Furtivo (1d6) e G\u00c3\u00adria de Ladr\u00c3\u00a3o.\n- Halfling (p. 28): Sortudo, Bravura, Agilidade Halfling e Furtividade Natural.\n- Criminoso (p. 132): Contato Criminal.\n\n**Profici\u00c3\u00aancias e idiomas:** armaduras leves; armas simples, bestas de m\u00c3\u00a3o, espadas longas, rapieiras e espadas curtas; ferramentas de ladr\u00c3\u00a3o, kit de jogo (dados) e kit de disfarce. Fala Comum, Halfling e G\u00c3\u00adria de Ladr\u00c3\u00a3o.\n\n**Equipamento:** armadura de couro, rapieira, arco curto com 20 flechas, 2 adagas, ferramentas de ladr\u00c3\u00a3o e pacote de assaltante. Do antecedente v\u00c3\u00aam um p\u00c3\u00a9 de cabra, roupas escuras com capuz e uma algibeira com 15 po.\n\n**O que escolhi por ele (d\u00c3\u00a1 para trocar qualquer um):**\n- Nome Milo Galho Ca\u00c3\u00addo, da lista de nomes halflings na p. 27.\n- Per\u00c3\u00adcias do ladino: Acrobacia, Percep\u00c3\u00a7\u00c3\u00a3o, Persuas\u00c3\u00a3o e Prestidigita\u00c3\u00a7\u00c3\u00a3o. Especializa\u00c3\u00a7\u00c3\u00a3o em Furtividade e Prestidigita\u00c3\u00a7\u00c3\u00a3o, porque \u00c3\u00a9 um batedor de carteira.\n- O criminoso daria ferramentas de ladr\u00c3\u00a3o, mas o ladino j\u00c3\u00a1 d\u00c3\u00a1. Pela regra da p. 125, troquei por **kit de disfarce**.\n- Equipamento do ladino: rapieira, arco curto e pacote de assaltante.\n- Personalidade (p. 132-133): Ca\u00c3\u00b3tico e Neutro.\n  - Tra\u00c3\u00a7o: prefere fazer um amigo a um inimigo.\n  - Ideal: Liberdade.\n  - V\u00c3\u00adnculo: algo importante foi roubado dele.\n  - Defeito: tem um tique que denuncia quando mente.\n\nA ficha est\u00c3\u00a1 salva em `milo_galho_caido.json`, na pasta de sa\u00c3\u00adda. Para usar, abra o app do mestre (`uv run dm.py`) e clique em **Abrir ficha**, ou clique no Jo\u00c3\u00a3o quando ele estiver conectado e escolha o arquivo.\n"}], "grading": {"expectations": [{"text": "A ficha \u00e9 de D&D: halfling p\u00e9s-leves, Ladino n\u00edvel 1, antecedente Criminoso", "passed": true, "evidence": "Halfling p\u00e9s-leves / Ladino 1 / Criminoso (batedor de carteira)"}, {"text": "Tirando DES +2 e CAR +1, os atributos s\u00e3o uma compra de 27 pontos v\u00e1lida (8 a 15)", "passed": true, "evidence": "base {'forca': 8, 'destreza': 15, 'constituicao': 14, 'inteligencia': 10, 'sabedoria': 12, 'carisma': 13}, custo 27"}, {"text": "PV m\u00e1ximo \u00e9 8 + modificador de CON, dado de vida d8 e deslocamento 7,5m", "passed": true, "evidence": "PV 10, dado d8, deslocamento 7,5m"}, {"text": "Os testes de resist\u00eancia proficientes s\u00e3o s\u00f3 Destreza e Intelig\u00eancia", "passed": true, "evidence": "resist\u00eancias {'destreza', 'inteligencia'}"}, {"text": "H\u00e1 pelo menos 6 per\u00edcias proficientes, incluindo Engana\u00e7\u00e3o e Furtividade, e exatamente 2 com Especializa\u00e7\u00e3o", "passed": true, "evidence": "6 proficientes ['acrobacia', 'blefar', 'furtividade', 'percepcao', 'persuasao', 'prestidigitacao']; especialista ['furtividade', 'prestidigitacao']"}, {"text": "As caracter\u00edsticas incluem Ataque Furtivo, G\u00edria de Ladr\u00e3o e o tra\u00e7o Sortudo", "passed": true, "evidence": "caracter\u00edsticas: especializacao | ataque furtivo (1d6) | giria de ladrao | sortudo | bravura | agilidade halfling | furtividade natural | contato criminal | personalidade bonus de proficiencia dobrado em furtividade e prestidigitacao (ldj p. 91). uma vez por turno, +1d6 de dano com arma de acuidade ou a distancia se"}, {"text": "A CA bate com a armadura anotada (couro: 11 + DES)", "passed": true, "evidence": "CA 14, DES +3, invent\u00e1rio: armadura de couro rapieira arco curto aljava com 20 flechas 2 adagas ferramentas de ladrao pacote de assaltante (mochila, 1.000 esferas de metal, 3 m de linha, sino, 5 velas, pe de cabra, martelo, 10 "}], "summary": {"passed": 7, "failed": 0, "total": 7, "pass_rate": 1.0}}}, {"id": "dnd-halfling-ladino-without_skill", "prompt": "monta um halfling p\u00e9s-leves ladino n\u00edvel 1 pro Jo\u00e3o, antecedente criminoso, atributos por compra de pontos. escolhe voc\u00ea o que faltar", "eval_id": null, "outputs": [{"name": "Milo Ervaleve.json", "type": "text", "content": "{\n  \"sistema\": \"dnd5e\",\n  \"nome\": \"Milo Ervaleve\",\n  \"jogador\": \"Jo\u00c3\u00a3o\",\n  \"cor\": \"#3f8f5a\",\n  \"classe\": \"Ladino\",\n  \"nivel\": 1,\n  \"raca\": \"Halfling P\u00c3\u00a9s-Leves\",\n  \"antecedente\": \"Criminoso (Arrombador)\",\n  \"tendencia\": \"Ca\u00c3\u00b3tico e Bom\",\n  \"experiencia\": 0,\n  \"atributos\": {\n    \"forca\": {\n      \"valor\": 8,\n      \"mod\": -1\n    },\n    \"destreza\": {\n      \"valor\": 17,\n      \"mod\": 3\n    },\n    \"constituicao\": {\n      \"valor\": 14,\n      \"mod\": 2\n    },\n    \"inteligencia\": {\n      \"valor\": 10,\n      \"mod\": 0\n    },\n    \"sabedoria\": {\n      \"valor\": 12,\n      \"mod\": 1\n    },\n    \"carisma\": {\n      \"valor\": 14,\n      \"mod\": 2\n    }\n  },\n  \"pericias\": {\n    \"acrobacia\": {\n      \"grau\": 1,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 5\n    },\n    \"adestramento\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 1\n    },\n    \"arcanismo\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 0\n    },\n    \"atletismo\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": -1\n    },\n    \"atuacao\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 2\n    },\n    \"blefar\": {\n      \"grau\": 1,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 4\n    },\n    \"furtividade\": {\n      \"grau\": 2,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 7\n    },\n    \"historia\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 0\n    },\n    \"intimidacao\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 2\n    },\n    \"intuicao\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 1\n    },\n    \"investigacao\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 0\n    },\n    \"medicina\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 1\n    },\n    \"natureza\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 0\n    },\n    \"percepcao\": {\n      \"grau\": 2,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 5\n    },\n    \"persuasao\": {\n      \"grau\": 1,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 4\n    },\n    \"prestidigitacao\": {\n      \"grau\": 1,\n      \"outros\": 0,\n      \"proficiente\": true,\n      \"bonus\": 5\n    },\n    \"religiao\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 0\n    },\n    \"sobrevivencia\": {\n      \"grau\": 0,\n      \"outros\": 0,\n      \"proficiente\": false,\n      \"bonus\": 1\n    }\n  },\n  \"resistencia\": {\n    \"forca\": {\n      \"proficiente\": false,\n      \"outros\": 0,\n      \"bonus\": -1\n    },\n    \"destreza\": {\n      \"proficiente\": true,\n      \"outros\": 0,\n      \"bonus\": 5\n    },\n    \"constituicao\": {\n      \"proficiente\": false,\n      \"outros\": 0,\n      \"bonus\": 2\n    },\n    \"inteligencia\": {\n      \"proficiente\": true,\n      \"outros\": 0,\n      \"bonus\": 2\n    },\n    \"sabedoria\": {\n      \"proficiente\": false,\n      \"outros\": 0,\n      \"bonus\": 1\n    },\n    \"carisma\": {\n      \"proficiente\": false,\n      \"outros\": 0,\n      \"bonus\": 2\n    }\n  },\n  \"combate\": {\n    \"hp_max\": 10,\n    \"hp_atual\": 10,\n    \"hp_temp\": 0,\n    \"ca\": 14,\n    \"iniciativa_outros\": 0,\n    \"deslocamento\": \"7,5m\",\n    \"dados_vida\": {\n      \"dado\": \"d8\",\n      \"restantes\": 1\n    },\n    \"morte\": {\n      \"sucessos\": 0,\n      \"falhas\": 0\n    },\n    \"proficiencia\": 2,\n    \"iniciativa\": 3,\n    \"percepcao_passiva\": 15\n  },\n  \"inspiracao\": false,\n  \"magias\": {\n    \"classe_conjurador\": \"\",\n    \"atributo\": \"\",\n    \"cd_salvamento\": 8,\n    \"bonus_ataque\": 0,\n    \"slots\": {\n      \"1\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"2\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"3\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"4\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"5\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"6\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"7\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"8\": {\n        \"atual\": 0,\n        \"max\": 0\n      },\n      \"9\": {\n        \"atual\": 0,\n        \"max\": 0\n      }\n    },\n    \"lista\": []\n  },\n  \"ataques\": [\n    {\n      \"nome\": \"Rapieira\",\n      \"ataque\": \"DES\",\n      \"dano\": \"1d8+DES perfurante\",\n      \"descricao\": \"Acuidade. Arma do Ataque Furtivo.\"\n    },\n    {\n      \"nome\": \"Arco curto\",\n      \"ataque\": \"DES\",\n      \"dano\": \"1d6+DES perfurante\",\n      \"descricao\": \"Dist\u00c3\u00a2ncia 24/96 m, duas m\u00c3\u00a3os, muni\u00c3\u00a7\u00c3\u00a3o (20 flechas).\"\n    },\n    {\n      \"nome\": \"Adaga\",\n      \"ataque\": \"DES\",\n      \"dano\": \"1d4+DES perfurante\",\n      \"descricao\": \"Acuidade, leve, arremesso 6/18 m. Tem duas.\"\n    }\n  ],\n  \"recursos\": [],\n  \"caracteristicas\": [\n    {\n      \"nome\": \"Ataque Furtivo (1d6)\",\n      \"detalhes\": \"Uma vez por turno, +1d6 de dano em um ataque com arma de acuidade ou \u00c3\u00a0 dist\u00c3\u00a2ncia se tiver vantagem, ou se um inimigo do alvo estiver a 1,5 m dele (e voc\u00c3\u00aa n\u00c3\u00a3o tiver desvantagem).\"\n    },\n    {\n      \"nome\": \"Especializa\u00c3\u00a7\u00c3\u00a3o\",\n      \"detalhes\": \"B\u00c3\u00b4nus de profici\u00c3\u00aancia dobrado em Furtividade e Percep\u00c3\u00a7\u00c3\u00a3o.\"\n    },\n    {\n      \"nome\": \"G\u00c3\u00adria de Ladr\u00c3\u00a3o\",\n      \"detalhes\": \"Dialeto secreto de sinais, s\u00c3\u00admbolos e jarg\u00c3\u00a3o para esconder mensagens numa conversa normal.\"\n    },\n    {\n      \"nome\": \"Sortudo (halfling)\",\n      \"detalhes\": \"Ao tirar 1 natural num ataque, teste de habilidade ou de resist\u00c3\u00aancia, rola de novo e usa o novo resultado.\"\n    },\n    {\n      \"nome\": \"Bravura (halfling)\",\n      \"detalhes\": \"Vantagem em testes de resist\u00c3\u00aancia contra ficar amedrontado.\"\n    },\n    {\n      \"nome\": \"Agilidade Halfling\",\n      \"detalhes\": \"Pode passar pelo espa\u00c3\u00a7o de qualquer criatura de tamanho maior que o seu.\"\n    },\n    {\n      \"nome\": \"Furtividade Natural (p\u00c3\u00a9s-leves)\",\n      \"detalhes\": \"Pode tentar se esconder mesmo quando s\u00c3\u00b3 estiver encoberto por uma criatura pelo menos um tamanho maior.\"\n    },\n    {\n      \"nome\": \"Contato Criminal (antecedente)\",\n      \"detalhes\": \"Tem um contato confi\u00c3\u00a1vel que serve de liga\u00c3\u00a7\u00c3\u00a3o com uma rede criminosa e sabe como passar mensagens a ele.\"\n    }\n  ],\n  \"idiomas\": \"Comum, Halfling, G\u00c3\u00adria de Ladr\u00c3\u00a3o\",\n  \"proficiencias\": \"Armaduras leves; armas simples, bestas de m\u00c3\u00a3o, espadas curtas, espadas longas e rapieiras; ferramentas de ladr\u00c3\u00a3o; kit de jogo (dados)\",\n  \"inventario\": [\n    \"Armadura de couro (CA 11 + DES)\",\n    \"Rapieira\",\n    \"Arco curto e aljava com 20 flechas\",\n    \"2 adagas\",\n    \"Ferramentas de ladr\u00c3\u00a3o\",\n    \"Pacote de assaltante\",\n    \"P\u00c3\u00a9 de cabra\",\n    \"Roupas comuns escuras com capuz\",\n    \"Dados de jogo\",\n    \"Algibeira com 15 PO\"\n  ],\n  \"extra\": {}\n}"}, {"name": "resposta.md", "type": "text", "content": "Montei a ficha do Jo\u00c3\u00a3o: **Milo Ervaleve**, halfling p\u00c3\u00a9s-leves, ladino n\u00c3\u00advel 1, antecedente criminoso. Ela est\u00c3\u00a1 em `Milo Ervaleve.json` e j\u00c3\u00a1 passou pela normaliza\u00c3\u00a7\u00c3\u00a3o do app, ent\u00c3\u00a3o abre com todos os n\u00c3\u00bameros calculados.\n\n**Atributos (compra de pontos, 27 pontos):**\n\n| | Compra | Ra\u00c3\u00a7a | Final | Mod |\n|---|---|---|---|---|\n| FOR | 8 (0) | \u00e2\u20ac\u201d | 8 | \u00e2\u02c6\u20191 |\n| DES | 15 (9) | +2 | 17 | +3 |\n| CON | 14 (7) | \u00e2\u20ac\u201d | 14 | +2 |\n| INT | 10 (2) | \u00e2\u20ac\u201d | 10 | +0 |\n| SAB | 12 (4) | \u00e2\u20ac\u201d | 12 | +1 |\n| CAR | 13 (5) | +1 | 14 | +2 |\n\n**Combate:** 10 PV (8 + CON), CA 14 (armadura de couro + DES), iniciativa +3, deslocamento 7,5 m, dado de vida d8, profici\u00c3\u00aancia +2. Testes de resist\u00c3\u00aancia: DES +5 e INT +2.\n\n**Per\u00c3\u00adcias:** Engana\u00c3\u00a7\u00c3\u00a3o +4 e Furtividade v\u00c3\u00aam do antecedente. Do ladino escolhi Acrobacia +5, Percep\u00c3\u00a7\u00c3\u00a3o, Prestidigita\u00c3\u00a7\u00c3\u00a3o +5 e Persuas\u00c3\u00a3o +4. A Especializa\u00c3\u00a7\u00c3\u00a3o ficou em **Furtividade (+7)** e **Percep\u00c3\u00a7\u00c3\u00a3o (+5, passiva 15)**.\n\n**Ataques** (todos com DES, ent\u00c3\u00a3o o app soma DES + profici\u00c3\u00aancia):\n- Rapieira: +5, 1d8+3 perfurante\n- Arco curto: +5, 1d6+3 perfurante (24/96 m)\n- Adaga (tem duas): +5, 1d4+3 perfurante (arremesso 6/18 m)\n\n**Caracter\u00c3\u00adsticas:** Ataque Furtivo (1d6), Especializa\u00c3\u00a7\u00c3\u00a3o, G\u00c3\u00adria de Ladr\u00c3\u00a3o, Sortudo, Bravura, Agilidade Halfling, Furtividade Natural e Contato Criminal.\n\n**Idiomas:** Comum, Halfling e G\u00c3\u00adria de Ladr\u00c3\u00a3o.\n**Profici\u00c3\u00aancias:** armaduras leves; armas simples, bestas de m\u00c3\u00a3o, espadas curtas, espadas longas e rapieiras; ferramentas de ladr\u00c3\u00a3o; kit de jogo (dados).\n**Equipamento:** o pacote inicial do ladino (armadura de couro, rapieira, arco curto com 20 flechas, 2 adagas, ferramentas de ladr\u00c3\u00a3o, pacote de assaltante) e o do criminoso (p\u00c3\u00a9 de cabra, roupas escuras com capuz, 15 PO). Os dados de jogo tamb\u00c3\u00a9m entraram.\n\n**O que escolhi no lugar do Jo\u00c3\u00a3o:** o nome, a tend\u00c3\u00aancia (Ca\u00c3\u00b3tico e Bom), a especialidade criminosa (Arrombador), o kit de jogo (dados), a cor da ficha e as per\u00c3\u00adcias e especializa\u00c3\u00a7\u00c3\u00b5es citadas acima. D\u00c3\u00a1 pra trocar tudo isso no app. Ficaram em branco a personalidade, os ideais, os v\u00c3\u00adnculos e os defeitos.\n\nPara usar, copie o arquivo para `sheets/` e, no `dm.py`, escolha esse arquivo quando o Jo\u00c3\u00a3o se conectar.\n"}], "grading": {"expectations": [{"text": "A ficha \u00e9 de D&D: halfling p\u00e9s-leves, Ladino n\u00edvel 1, antecedente Criminoso", "passed": true, "evidence": "Halfling P\u00e9s-Leves / Ladino 1 / Criminoso (Arrombador)"}, {"text": "Tirando DES +2 e CAR +1, os atributos s\u00e3o uma compra de 27 pontos v\u00e1lida (8 a 15)", "passed": true, "evidence": "base {'forca': 8, 'destreza': 15, 'constituicao': 14, 'inteligencia': 10, 'sabedoria': 12, 'carisma': 13}, custo 27"}, {"text": "PV m\u00e1ximo \u00e9 8 + modificador de CON, dado de vida d8 e deslocamento 7,5m", "passed": true, "evidence": "PV 10, dado d8, deslocamento 7,5m"}, {"text": "Os testes de resist\u00eancia proficientes s\u00e3o s\u00f3 Destreza e Intelig\u00eancia", "passed": true, "evidence": "resist\u00eancias {'destreza', 'inteligencia'}"}, {"text": "H\u00e1 pelo menos 6 per\u00edcias proficientes, incluindo Engana\u00e7\u00e3o e Furtividade, e exatamente 2 com Especializa\u00e7\u00e3o", "passed": true, "evidence": "6 proficientes ['acrobacia', 'blefar', 'furtividade', 'percepcao', 'persuasao', 'prestidigitacao']; especialista ['furtividade', 'percepcao']"}, {"text": "As caracter\u00edsticas incluem Ataque Furtivo, G\u00edria de Ladr\u00e3o e o tra\u00e7o Sortudo", "passed": true, "evidence": "caracter\u00edsticas: ataque furtivo (1d6) | especializacao | giria de ladrao | sortudo (halfling) | bravura (halfling) | agilidade halfling | furtividade natural (pes-leves) | contato criminal (antecedente) uma vez por turno, +1d6 de dano em um ataque com arma de acuidade ou a distancia se tiver vantagem, ou se um inimi"}, {"text": "A CA bate com a armadura anotada (couro: 11 + DES)", "passed": true, "evidence": "CA 14, DES +3, invent\u00e1rio: armadura de couro (ca 11 + des) rapieira arco curto e aljava com 20 flechas 2 adagas ferramentas de ladrao pacote de assaltante pe de cabra roupas comuns escuras com capuz dados de jogo algibeira com "}], "summary": {"passed": 7, "failed": 0, "total": 7, "pass_rate": 1.0}}}, {"id": "ordem-combatente-nex20-with_skill", "prompt": "faz um combatente NEX 20% chamado Rafael Costa, origem militar, trilha opera\u00e7\u00f5es especiais. escolhe o resto e salva a ficha", "eval_id": null, "outputs": [{"name": "rafael-costa.json", "type": "text", "content": "{\n  \"sistema\": \"ordem\",\n  \"nome\": \"Rafael Costa\",\n  \"jogador\": \"\",\n  \"origem\": \"Militar\",\n  \"classe\": \"Combatente\",\n  \"nex\": 20,\n  \"atributos\": {\n    \"agi\": 4,\n    \"for\": 1,\n    \"int\": 2,\n    \"pre\": 1,\n    \"vig\": 2\n  },\n  \"pericias\": {\n    \"acrobacia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"adestramento\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"artes\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"atletismo\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"atualidades\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"ciencias\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"crime\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"diplomacia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"enganacao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"fortitude\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"furtividade\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"iniciativa\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"intimidacao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"intuicao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"investigacao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"luta\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"medicina\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"ocultismo\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"percepcao\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"pilotagem\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"pontaria\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"profissao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"reflexos\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"religiao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"sobrevivencia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"tatica\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"tecnologia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"vontade\": {\n      \"treino\": 0,\n      \"outros\": 0\n    }\n  },\n  \"profissao_nome\": \"\",\n  \"trilha\": \"operacoes\",\n  \"afinidade\": \"\",\n  \"habilidades\": [\n    {\n      \"nome\": \"Ataque Especial\",\n      \"custo\": \"2\",\n      \"pagina\": \"24\",\n      \"descricao\": \"Ao atacar, gasta 2 PE para ganhar +5 no teste de ataque ou na rolagem de dano.\"\n    },\n    {\n      \"nome\": \"Iniciativa Aprimorada\",\n      \"custo\": \"\",\n      \"pagina\": \"27\",\n      \"descricao\": \"Opera\u00c3\u00a7\u00c3\u00b5es Especiais (NEX 10%): +5 em Iniciativa e uma a\u00c3\u00a7\u00c3\u00a3o de movimento a mais na primeira rodada do combate.\"\n    },\n    {\n      \"nome\": \"Tiro Certeiro\",\n      \"custo\": \"\",\n      \"pagina\": \"26\",\n      \"descricao\": \"Poder de combatente (NEX 15%): com arma de disparo ou de fogo, soma a Agilidade no dano e n\u00c3\u00a3o sofre penalidade contra alvos em corpo a corpo.\"\n    }\n  ],\n  \"rituais\": [],\n  \"ataques\": [\n    {\n      \"nome\": \"Submetralhadora\",\n      \"dano\": \"2d6+6\",\n      \"especial\": \"19/x3 / curto / bal\u00c3\u00adstico / autom\u00c3\u00a1tica (rajada: -1 dado no ataque, +1d6 no dano); +2 Para Bellum, +4 Tiro Certeiro\",\n      \"teste\": \"Pontaria\"\n    },\n    {\n      \"nome\": \"Faca\",\n      \"dano\": \"1d4+4\",\n      \"especial\": \"19 / corpo a corpo, arremess\u00c3\u00a1vel (curto) / corte / \u00c3\u00a1gil: usa AGI no ataque e no dano\",\n      \"teste\": \"Luta\"\n    }\n  ],\n  \"defesa\": {\n    \"equipamento\": 5,\n    \"outros\": 0\n  },\n  \"protecao\": \"Prote\u00c3\u00a7\u00c3\u00a3o leve (colete de kevlar)\",\n  \"inventario\": {\n    \"pontos_prestigio\": 0,\n    \"itens\": [\n      {\n        \"nome\": \"Submetralhadora\",\n        \"categoria\": \"I\",\n        \"espacos\": 1,\n        \"descricao\": \"2d6 bal\u00c3\u00adstico, 19/x3, curto, autom\u00c3\u00a1tica, uma m\u00c3\u00a3o (p. 57).\"\n      },\n      {\n        \"nome\": \"Balas curtas\",\n        \"categoria\": \"0\",\n        \"espacos\": 1,\n        \"descricao\": \"Um pacote dura duas cenas (p. 59).\"\n      },\n      {\n        \"nome\": \"Prote\u00c3\u00a7\u00c3\u00a3o leve\",\n        \"categoria\": \"I\",\n        \"espacos\": 2,\n        \"descricao\": \"Colete de kevlar: +5 na Defesa (p. 62).\"\n      },\n      {\n        \"nome\": \"Faca\",\n        \"categoria\": \"0\",\n        \"espacos\": 1,\n        \"descricao\": \"Faca militar: 1d4 corte, 19, \u00c3\u00a1gil, arremess\u00c3\u00a1vel (p. 56).\"\n      }\n    ],\n    \"carga_max\": 5,\n    \"patente\": \"Recruta\",\n    \"limite_credito\": \"Baixo\",\n    \"limite_itens\": {\n      \"I\": 2,\n      \"II\": 0,\n      \"III\": 0,\n      \"IV\": 0\n    }\n  },\n  \"descricao\": {\n    \"aparencia\": \"32 anos, cabelo raspado, cicatriz no queixo, sempre de coturno e jaqueta escura por cima do colete.\",\n    \"personalidade\": \"Calmo, met\u00c3\u00b3dico e de poucas palavras; planeja a entrada antes de abrir qualquer porta e n\u00c3\u00a3o deixa ningu\u00c3\u00a9m para tr\u00c3\u00a1s.\",\n    \"historico\": \"Ex-sargento de uma unidade de opera\u00c3\u00a7\u00c3\u00b5es especiais do Ex\u00c3\u00a9rcito. Numa incurs\u00c3\u00a3o na mata, viu a pr\u00c3\u00b3pria equipe ser desfeita por algo que nenhum relat\u00c3\u00b3rio oficial conseguiu explicar. Dispensado como 'inapto', foi recrutado pela Ordem, que reconheceu nele algu\u00c3\u00a9m que j\u00c3\u00a1 tinha visto o Outro Lado e voltado. NEX 20%: aumento de atributo em Agilidade (3 para 4).\",\n    \"objetivo\": \"Descobrir o que matou sua equipe e garantir que nenhum agente sob sua cobertura tenha o mesmo destino.\"\n  },\n  \"cor\": \"#8e44ad\",\n  \"deslocamento\": \"9m\",\n  \"resistencias\": \"\",\n  \"pv\": {\n    \"max\": 40,\n    \"atual\": 40,\n    \"bonus\": 0\n  },\n  \"pe\": {\n    \"max\": 12,\n    \"atual\": 12,\n    \"bonus\": 0\n  },\n  \"san\": {\n    \"max\": 21,\n    \"atual\": 21,\n    \"bonus\": 0\n  },\n  \"origem_pericias\": [\n    \"pontaria\",\n    \"tatica\"\n  ],\n  \"estados\": {\n    \"morrendo\": false,\n    \"enlouquecendo\": false,\n    \"pv_zerado\": false,\n    \"san_zerada\": false,\n    \"turnos_morrendo\": 0,\n    \"turnos_enlouquecendo\": 0\n  },\n  \"condicoes\": [],\n  \"pe_rodada\": 4,\n  \"dt_rituais\": 15\n}"}, {"name": "resposta.md", "type": "text", "content": "Pronto, o Rafael Costa est\u00c3\u00a1 montado e a ficha passou na confer\u00c3\u00aancia sem avisos.\n\n**Rafael Costa** \u00c3\u00a9 Combatente de NEX 20%, origem Militar e trilha Opera\u00c3\u00a7\u00c3\u00b5es Especiais. \u00c3\u2030 ex-sargento de opera\u00c3\u00a7\u00c3\u00b5es especiais do Ex\u00c3\u00a9rcito. A equipe dele foi destru\u00c3\u00adda por algo paranormal numa incurs\u00c3\u00a3o na mata, e depois disso a Ordem o recrutou.\n\n**Atributos:** AGI 4, FOR 1, INT 2, PRE 1, VIG 2\nCome\u00c3\u00a7ou em AGI 3 / FOR 1 / INT 2 / PRE 1 / VIG 2 (os 4 pontos da p. 13). O aumento de atributo do NEX 20% foi para a Agilidade.\n\n**PV 40 \u00c2\u00b7 PE 12 (4 por rodada) \u00c2\u00b7 SAN 21 \u00c2\u00b7 Defesa 19** (10 + AGI 4 + prote\u00c3\u00a7\u00c3\u00a3o leve 5) \u00c2\u00b7 **Carga 5/5**\n\n**Per\u00c3\u00adcias treinadas (7):**\n- Origem Militar: Pontaria e T\u00c3\u00a1tica.\n- Classe: Luta (Pontaria j\u00c3\u00a1 vinha da origem, p. 22) e Reflexos.\n- \u00c3\u20ac escolha (1 + INT = 3): Iniciativa, Percep\u00c3\u00a7\u00c3\u00a3o e Furtividade.\n\n**Habilidades:**\n- **Para Bellum** (origem, p. 20): +2 no dano com armas de fogo.\n- **Ataque Especial** (NEX 5%, p. 24): gasta 2 PE para ganhar +5 no ataque ou no dano.\n- **Iniciativa Aprimorada** (Opera\u00c3\u00a7\u00c3\u00b5es Especiais, NEX 10%, p. 27): +5 em Iniciativa e uma a\u00c3\u00a7\u00c3\u00a3o de movimento a mais na primeira rodada. O app j\u00c3\u00a1 soma o +5.\n- **Tiro Certeiro** (poder de combatente, NEX 15%, p. 26): soma a AGI no dano com armas de fogo e n\u00c3\u00a3o sofre penalidade ao atirar em alvo que est\u00c3\u00a1 em corpo a corpo.\n- **Aumento de atributo** (NEX 20%): +1 em AGI.\n\n**Equipamento** (patente recruta, que permite 2 itens de categoria I, p. 52):\n- Submetralhadora (I): 2d6+6 bal\u00c3\u00adstico, 19/x3, alcance curto, autom\u00c3\u00a1tica. Os +6 s\u00c3\u00a3o 2 do Para Bellum e 4 do Tiro Certeiro.\n- Prote\u00c3\u00a7\u00c3\u00a3o leve (I): +5 na Defesa.\n- Balas curtas (0).\n- Faca (0): 1d4+4, \u00c3\u00a1gil.\n\n**Por que essas escolhas:** como voc\u00c3\u00aa pediu um militar de opera\u00c3\u00a7\u00c3\u00b5es especiais, fiz um atirador \u00c3\u00a1gil e met\u00c3\u00b3dico. A Agilidade alta melhora a Defesa e a Iniciativa e, com o Tiro Certeiro, tamb\u00c3\u00a9m o dano. A submetralhadora \u00c3\u00a9 de uma m\u00c3\u00a3o e autom\u00c3\u00a1tica, ent\u00c3\u00a3o funciona bem com o Ataque Especial e ainda deixa a carga dentro do limite de FOR 1.\n\n**O que d\u00c3\u00a1 para trocar:**\n- Reflexos por Fortitude.\n- Tiro Certeiro por Reflexos Defensivos (+2 em Defesa e em resist\u00c3\u00aancias).\n- O aumento do NEX 20% pode ir para o Vigor, o que d\u00c3\u00a1 mais 4 PV.\n- A submetralhadora pode virar pistola ou fuzil de ca\u00c3\u00a7a.\n\nO campo de jogador ficou vazio.\n\n**Onde est\u00c3\u00a1 a ficha:** `C:/Users/andre/AppData/Local/Temp/claude/1eb88109ba9d1dd1/fca991d6-d595-4750-928a-6dc0afb6e301/scratchpad/criar-ficha-workspace/iteration-1/ordem-combatente-nex20/with_skill/outputs/rafael-costa.json`\n\nPara usar no app do mestre (`uv run dm.py`), clique em **Abrir ficha**, ou clique no jogador conectado e escolha o arquivo.\n"}], "grading": {"expectations": [{"text": "A ficha \u00e9 de Ordem Paranormal: Rafael Costa, Combatente, origem Militar, NEX 20%, trilha Opera\u00e7\u00f5es Especiais", "passed": true, "evidence": "Rafael Costa, Combatente, Militar, NEX 20, trilha 'operacoes'"}, {"text": "Os atributos somam 10 (9 + um aumento em NEX 20%), nenhum passa de 4 e no m\u00e1ximo um est\u00e1 em 0", "passed": true, "evidence": "atributos {'agi': 4, 'for': 1, 'int': 2, 'pre': 1, 'vig': 2}"}, {"text": "O n\u00famero de per\u00edcias treinadas \u00e9 2 + 3 + INT, com Luta ou Pontaria e Fortitude ou Reflexos, nenhuma acima de treinado", "passed": true, "evidence": "7 treinadas (esperado 7): ['furtividade', 'iniciativa', 'luta', 'percepcao', 'pontaria', 'reflexos', 'tatica']"}, {"text": "As habilidades incluem Ataque Especial, Iniciativa Aprimorada e um poder de combatente", "passed": true, "evidence": "habilidades: ataque especial | iniciativa aprimorada | tiro certeiro"}, {"text": "A ficha tem pelo menos um ataque e os itens respeitam a patente recruta", "passed": true, "evidence": "2 ataques; itens {'I': 2, 'II': 0, 'III': 0, 'IV': 0}"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}}}, {"id": "ordem-combatente-nex20-without_skill", "prompt": "faz um combatente NEX 20% chamado Rafael Costa, origem militar, trilha opera\u00e7\u00f5es especiais. escolhe o resto e salva a ficha", "eval_id": null, "outputs": [{"name": "Rafael Costa.json", "type": "text", "content": "{\n  \"sistema\": \"ordem\",\n  \"nome\": \"Rafael Costa\",\n  \"jogador\": \"\",\n  \"cor\": \"#4a6b3a\",\n  \"origem\": \"Militar\",\n  \"classe\": \"Combatente\",\n  \"trilha\": \"operacoes\",\n  \"nex\": 20,\n  \"deslocamento\": \"9m\",\n  \"atributos\": {\n    \"agi\": 4,\n    \"for\": 1,\n    \"int\": 2,\n    \"pre\": 1,\n    \"vig\": 2\n  },\n  \"pv\": {\n    \"max\": 40,\n    \"atual\": 40,\n    \"bonus\": 0\n  },\n  \"pe\": {\n    \"max\": 12,\n    \"atual\": 12,\n    \"bonus\": 0\n  },\n  \"san\": {\n    \"max\": 21,\n    \"atual\": 21,\n    \"bonus\": 0\n  },\n  \"defesa\": {\n    \"equipamento\": 5,\n    \"outros\": 0\n  },\n  \"protecao\": \"Prote\u00c3\u00a7\u00c3\u00a3o leve (colete de kevlar), Defesa +5\",\n  \"resistencias\": \"\",\n  \"pericias\": {\n    \"acrobacia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"adestramento\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"artes\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"atletismo\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"atualidades\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"ciencias\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"crime\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"diplomacia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"enganacao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"fortitude\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"furtividade\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"iniciativa\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"intimidacao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"intuicao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"investigacao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"luta\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"medicina\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"ocultismo\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"percepcao\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"pilotagem\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"pontaria\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"profissao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"reflexos\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"religiao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"sobrevivencia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"tatica\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"tecnologia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"vontade\": {\n      \"treino\": 0,\n      \"outros\": 0\n    }\n  },\n  \"ataques\": [\n    {\n      \"nome\": \"Submetralhadora\",\n      \"dano\": \"2d6+6\",\n      \"especial\": \"19/x3 / Curto / Bal\u00c3\u00adstico / autom\u00c3\u00a1tica, uma m\u00c3\u00a3o (dano: +2 Para Bellum, +4 AGI Tiro Certeiro)\",\n      \"teste\": \"Pontaria\"\n    },\n    {\n      \"nome\": \"Faca\",\n      \"dano\": \"1d4+4\",\n      \"especial\": \"19 / Curto / Corte / \u00c3\u00a1gil (usa AGI), pode ser arremessada\",\n      \"teste\": \"4d20+5\"\n    }\n  ],\n  \"habilidades\": [\n    {\n      \"nome\": \"Ataque Especial\",\n      \"custo\": \"2\",\n      \"pagina\": \"24\",\n      \"descricao\": \"Ao atacar, gaste 2 PE para +5 no teste de ataque ou na rolagem de dano (3 PE e +10 em NEX 25%).\"\n    },\n    {\n      \"nome\": \"Tiro Certeiro (poder de combatente, NEX 15%)\",\n      \"custo\": \"\",\n      \"pagina\": \"26\",\n      \"descricao\": \"Com arma de disparo ou de fogo, soma a Agilidade no dano e ignora a penalidade contra alvos em corpo a corpo.\"\n    }\n  ],\n  \"inventario\": {\n    \"pontos_prestigio\": 0,\n    \"itens\": [\n      {\n        \"nome\": \"Submetralhadora\",\n        \"categoria\": \"I\",\n        \"espacos\": 1,\n        \"descricao\": \"Arma t\u00c3\u00a1tica de fogo, autom\u00c3\u00a1tica, uma m\u00c3\u00a3o. 2d6, 19/x3, curto.\"\n      },\n      {\n        \"nome\": \"Balas curtas\",\n        \"categoria\": \"0\",\n        \"espacos\": 1,\n        \"descricao\": \"Um pacote dura duas cenas.\"\n      },\n      {\n        \"nome\": \"Prote\u00c3\u00a7\u00c3\u00a3o leve\",\n        \"categoria\": \"I\",\n        \"espacos\": 2,\n        \"descricao\": \"Colete de kevlar. Defesa +5.\"\n      },\n      {\n        \"nome\": \"Faca\",\n        \"categoria\": \"0\",\n        \"espacos\": 1,\n        \"descricao\": \"Faca militar. 1d4, 19, \u00c3\u00a1gil, arremess\u00c3\u00a1vel.\"\n      }\n    ],\n    \"carga_max\": 5,\n    \"patente\": \"Recruta\",\n    \"limite_credito\": \"Baixo\",\n    \"limite_itens\": {\n      \"I\": 2,\n      \"II\": 0,\n      \"III\": 0,\n      \"IV\": 0\n    }\n  },\n  \"descricao\": {\n    \"aparencia\": \"32 anos, cabelo raspado, cicatriz no queixo, sempre de coturno e jaqueta verde-oliva por cima do colete.\",\n    \"personalidade\": \"Calado, met\u00c3\u00b3dico e protetor. Planeja a entrada e a sa\u00c3\u00adda antes de qualquer coisa e confia mais no grupo do que em si mesmo.\",\n    \"historico\": \"Ex-sargento do Ex\u00c3\u00a9rcito, serviu numa unidade de opera\u00c3\u00a7\u00c3\u00b5es especiais. Numa opera\u00c3\u00a7\u00c3\u00a3o na fronteira, a equipe dele foi dizimada por algo que n\u00c3\u00a3o era humano; o relat\u00c3\u00b3rio foi arquivado e a Ordo Realitas o recrutou pouco depois.\",\n    \"objetivo\": \"Descobrir o que matou sua antiga equipe e garantir que nenhum agente sob sua cobertura tenha o mesmo destino.\"\n  },\n  \"profissao_nome\": \"\",\n  \"origem_pericias\": [\n    \"pontaria\",\n    \"tatica\"\n  ],\n  \"rituais\": [],\n  \"estados\": {\n    \"morrendo\": false,\n    \"enlouquecendo\": false,\n    \"pv_zerado\": false,\n    \"san_zerada\": false,\n    \"turnos_morrendo\": 0,\n    \"turnos_enlouquecendo\": 0\n  },\n  \"condicoes\": [],\n  \"afinidade\": \"\",\n  \"pe_rodada\": 4,\n  \"dt_rituais\": 15\n}"}, {"name": "resposta.md", "type": "text", "content": "Criei a ficha do **Rafael Costa** (Ordem Paranormal): Combatente, NEX 20%, origem Militar, trilha Opera\u00c3\u00a7\u00c3\u00b5es Especiais. Passei pelo `normalize_sheet` do app, ent\u00c3\u00a3o PV/PE/SAN, Defesa e carga j\u00c3\u00a1 saem calculados, e o JSON reabre igual.\n\n**Atributos:** AGI 4, FOR 1, INT 2, PRE 1, VIG 2. Na cria\u00c3\u00a7\u00c3\u00a3o ficou AGI 3, INT 2 e VIG 2, e o Aumento de Atributo do NEX 20% foi para AGI.\n\n**Calculado pela ficha:**\n- PV 40, PE 12, SAN 21\n- PE por rodada 4\n- Defesa 19 (10 + AGI 4 + colete +5)\n- Iniciativa 4d20+10, com o +5 da Iniciativa Aprimorada\n\n**Per\u00c3\u00adcias treinadas:**\n- Pela origem: Pontaria e T\u00c3\u00a1tica.\n- Pela classe: Luta e Reflexos. Escolhi Luta em vez de Pontaria para n\u00c3\u00a3o repetir a per\u00c3\u00adcia da origem.\n- Livres (1 + INT = 3): Iniciativa, Percep\u00c3\u00a7\u00c3\u00a3o e Furtividade.\n\n**Habilidades:**\n- Ataque Especial (2 PE, +5), p. 24.\n- Poder de combatente do NEX 15%: Tiro Certeiro, p. 26. Ele soma a AGI ao dano de arma de fogo.\n- Iniciativa Aprimorada (trilha) e Para Bellum (origem). A ficha j\u00c3\u00a1 mostra essas duas sozinha.\n\n**Ataques:**\n- Submetralhadora: Pontaria 4d20+5, dano 2d6+6 (+2 do Para Bellum e +4 da AGI).\n- Faca: 4d20+5 (arma \u00c3\u00a1gil), dano 1d4+4.\n\n**Invent\u00c3\u00a1rio:** submetralhadora (I), balas curtas (0), prote\u00c3\u00a7\u00c3\u00a3o leve (I) e faca (0). Como Recruta ele pode ter 2 itens de categoria I, e os dois est\u00c3\u00a3o em uso. A carga tamb\u00c3\u00a9m est\u00c3\u00a1 cheia: 5 de 5, porque ele tem FOR 1.\n\n**Descri\u00c3\u00a7\u00c3\u00a3o:** escrevi apar\u00c3\u00aancia, personalidade, hist\u00c3\u00b3rico e objetivo. Ele \u00c3\u00a9 ex-sargento de opera\u00c3\u00a7\u00c3\u00b5es especiais e a antiga equipe dele foi morta por algo paranormal na fronteira.\n\nDuas escolhas que talvez voc\u00c3\u00aa queira mudar:\n- **Pontos de prest\u00c3\u00adgio:** deixei em 0 (Recruta). O livro n\u00c3\u00a3o diz quanto prest\u00c3\u00adgio tem um agente que j\u00c3\u00a1 come\u00c3\u00a7a em NEX 20%. Com 20 PP ele vira Operador e pode levar um item de categoria II, como um fuzil de assalto.\n- **B\u00c3\u00b4nus de dano:** os b\u00c3\u00b4nus do Para Bellum e do Tiro Certeiro est\u00c3\u00a3o escritos direto no dano das armas, porque a ficha n\u00c3\u00a3o soma esses dois automaticamente.\n\nO arquivo est\u00c3\u00a1 em `outputs/Rafael Costa.json`. N\u00c3\u00a3o salvei nada em `sheets/` no projeto.\n"}], "grading": {"expectations": [{"text": "A ficha \u00e9 de Ordem Paranormal: Rafael Costa, Combatente, origem Militar, NEX 20%, trilha Opera\u00e7\u00f5es Especiais", "passed": true, "evidence": "Rafael Costa, Combatente, Militar, NEX 20, trilha 'operacoes'"}, {"text": "Os atributos somam 10 (9 + um aumento em NEX 20%), nenhum passa de 4 e no m\u00e1ximo um est\u00e1 em 0", "passed": true, "evidence": "atributos {'agi': 4, 'for': 1, 'int': 2, 'pre': 1, 'vig': 2}"}, {"text": "O n\u00famero de per\u00edcias treinadas \u00e9 2 + 3 + INT, com Luta ou Pontaria e Fortitude ou Reflexos, nenhuma acima de treinado", "passed": true, "evidence": "7 treinadas (esperado 7): ['furtividade', 'iniciativa', 'luta', 'percepcao', 'pontaria', 'reflexos', 'tatica']"}, {"text": "As habilidades incluem Ataque Especial, Iniciativa Aprimorada e um poder de combatente", "passed": false, "evidence": "habilidades: ataque especial | tiro certeiro (poder de combatente, nex 15%)"}, {"text": "A ficha tem pelo menos um ataque e os itens respeitam a patente recruta", "passed": true, "evidence": "2 ataques; itens {'I': 2, 'II': 0, 'III': 0, 'IV': 0}"}], "summary": {"passed": 4, "failed": 1, "total": 5, "pass_rate": 0.8}}}, {"id": "ordem-ocultista-religiosa-with_skill", "prompt": "Cria uma ficha de Ordem Paranormal pra minha amiga Carol: ocultista, origem Religiosa, NEX 5%. Ela quer focar em Presen\u00e7a e Intelecto. O conceito \u00e9 uma freira que viu algo que n\u00e3o devia no por\u00e3o do convento. Escolhe voc\u00ea o resto pelo conceito e me explica as escolhas.", "eval_id": null, "outputs": [{"name": "irma_lucia_amaral.json", "type": "text", "content": "{\n  \"sistema\": \"ordem\",\n  \"nome\": \"Irm\u00c3\u00a3 L\u00c3\u00bacia Amaral\",\n  \"jogador\": \"Carol\",\n  \"origem\": \"Religioso\",\n  \"classe\": \"Ocultista\",\n  \"nex\": 5,\n  \"atributos\": {\n    \"agi\": 1,\n    \"for\": 1,\n    \"int\": 3,\n    \"pre\": 3,\n    \"vig\": 1\n  },\n  \"pericias\": {\n    \"acrobacia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"adestramento\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"artes\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"atletismo\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"atualidades\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"ciencias\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"crime\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"diplomacia\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"enganacao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"fortitude\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"furtividade\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"iniciativa\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"intimidacao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"intuicao\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"investigacao\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"luta\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"medicina\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"ocultismo\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"percepcao\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"pilotagem\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"pontaria\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"profissao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"reflexos\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"religiao\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"sobrevivencia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"tatica\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"tecnologia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"vontade\": {\n      \"treino\": 5,\n      \"outros\": 0\n    }\n  },\n  \"profissao_nome\": \"\",\n  \"trilha\": \"\",\n  \"afinidade\": \"\",\n  \"habilidades\": [\n    {\n      \"nome\": \"Escolhido pelo Outro Lado\",\n      \"custo\": \"\",\n      \"pagina\": \"32\",\n      \"descricao\": \"Lan\u00c3\u00a7a rituais de 1\u00c2\u00ba c\u00c3\u00adrculo (2\u00c2\u00ba em NEX 25%, 3\u00c2\u00ba em 55%, 4\u00c2\u00ba em 85%). Come\u00c3\u00a7a com 3 rituais e aprende mais um a cada NEX.\"\n    }\n  ],\n  \"rituais\": [\n    {\n      \"nome\": \"Terceiro Olho\",\n      \"elemento\": \"Conhecimento\",\n      \"circulo\": 1,\n      \"execucao\": \"padr\u00c3\u00a3o\",\n      \"alcance\": \"pessoal\",\n      \"alvo\": \"voc\u00c3\u00aa\",\n      \"duracao\": \"cena\",\n      \"resistencia\": \"\",\n      \"dano\": \"\",\n      \"pagina\": \"141\",\n      \"descricao\": \"V\u00c3\u00aa auras paranormais em alcance longo (elemento e for\u00c3\u00a7a aproximada); com a\u00c3\u00a7\u00c3\u00a3o de movimento, descobre se um ser em alcance m\u00c3\u00a9dio tem poderes ou conjura rituais. Discente (+2 PE): dura 1 dia.\"\n    },\n    {\n      \"nome\": \"Perturba\u00c3\u00a7\u00c3\u00a3o\",\n      \"elemento\": \"Conhecimento\",\n      \"circulo\": 1,\n      \"execucao\": \"padr\u00c3\u00a3o\",\n      \"alcance\": \"curto\",\n      \"alvo\": \"1 pessoa\",\n      \"duracao\": \"1 rodada\",\n      \"resistencia\": \"Vontade anula\",\n      \"dano\": \"\",\n      \"pagina\": \"137\",\n      \"descricao\": \"D\u00c3\u00a1 uma ordem que o alvo obedece no pr\u00c3\u00b3prio turno: Fuja, Largue, Pare (pasmo) ou Sente-se, entre outras.\"\n    },\n    {\n      \"nome\": \"Cicatriza\u00c3\u00a7\u00c3\u00a3o\",\n      \"elemento\": \"Morte\",\n      \"circulo\": 1,\n      \"execucao\": \"padr\u00c3\u00a3o\",\n      \"alcance\": \"toque\",\n      \"alvo\": \"1 ser\",\n      \"duracao\": \"instant\u00c3\u00a2nea\",\n      \"resistencia\": \"\",\n      \"dano\": \"3d8+3 (cura)\",\n      \"pagina\": \"126\",\n      \"descricao\": \"O alvo recupera 3d8+3 PV, mas envelhece 1 ano. Discente (+2 PE, 2\u00c2\u00ba c\u00c3\u00adrculo): 5d8+5 PV.\"\n    }\n  ],\n  \"ataques\": [\n    {\n      \"nome\": \"Casti\u00c3\u00a7al de ferro (bast\u00c3\u00a3o)\",\n      \"dano\": \"1d6\",\n      \"especial\": \"x2 / corpo a corpo / impacto (1d8 com as duas m\u00c3\u00a3os)\",\n      \"teste\": \"Luta\"\n    }\n  ],\n  \"defesa\": {\n    \"equipamento\": 0,\n    \"outros\": 0\n  },\n  \"protecao\": \"\",\n  \"inventario\": {\n    \"pontos_prestigio\": 0,\n    \"itens\": [\n      {\n        \"nome\": \"Casti\u00c3\u00a7al de ferro (bast\u00c3\u00a3o)\",\n        \"categoria\": \"0\",\n        \"espacos\": 1,\n        \"descricao\": \"Arma simples de uma m\u00c3\u00a3o, 1d6/1d8 impacto, x2 (p. 56).\"\n      },\n      {\n        \"nome\": \"Componentes ritual\u00c3\u00adsticos de Conhecimento\",\n        \"categoria\": \"0\",\n        \"espacos\": 1,\n        \"descricao\": \"Missal antigo, velas e pap\u00c3\u00a9is com sigilos copiados do por\u00c3\u00a3o. Necess\u00c3\u00a1rios para Terceiro Olho e Perturba\u00c3\u00a7\u00c3\u00a3o (p. 66).\"\n      },\n      {\n        \"nome\": \"Componentes ritual\u00c3\u00adsticos de Morte\",\n        \"categoria\": \"0\",\n        \"espacos\": 1,\n        \"descricao\": \"Ter\u00c3\u00a7o de contas de osso, cinzas da Quarta-feira de Cinzas e um rel\u00c3\u00b3gio parado. Necess\u00c3\u00a1rios para Cicatriza\u00c3\u00a7\u00c3\u00a3o (p. 66).\"\n      },\n      {\n        \"nome\": \"H\u00c3\u00a1bito de freira (vestimenta)\",\n        \"categoria\": \"I\",\n        \"espacos\": 1,\n        \"descricao\": \"Vestimenta: +2 em Religi\u00c3\u00a3o (p. 63).\"\n      },\n      {\n        \"nome\": \"Lanterna t\u00c3\u00a1tica\",\n        \"categoria\": \"I\",\n        \"espacos\": 1,\n        \"descricao\": \"Para nunca mais descer a um por\u00c3\u00a3o no escuro (p. 63-65).\"\n      }\n    ],\n    \"carga_max\": 5,\n    \"patente\": \"Recruta\",\n    \"limite_credito\": \"Baixo\",\n    \"limite_itens\": {\n      \"I\": 2,\n      \"II\": 0,\n      \"III\": 0,\n      \"IV\": 0\n    }\n  },\n  \"descricao\": {\n    \"aparencia\": \"Mulher de uns 30 anos, h\u00c3\u00a1bito sempre impec\u00c3\u00a1vel, olhos fundos de quem dorme pouco. Usa um ter\u00c3\u00a7o de contas de osso que n\u00c3\u00a3o era dela.\",\n    \"personalidade\": \"Gentil e paciente com quem sofre, mas desconfiada de qualquer porta trancada. Reza baixinho quando est\u00c3\u00a1 com medo, e reza muito.\",\n    \"historico\": \"Freira de um convento no interior. Numa noite de faxina, desceu ao por\u00c3\u00a3o atr\u00c3\u00a1s de um barulho e encontrou sigilos riscados na parede e algo que se mexia nas sombras e sabia o nome dela. Desde ent\u00c3\u00a3o v\u00c3\u00aa coisas que as outras irm\u00c3\u00a3s n\u00c3\u00a3o veem. A Ordem a encontrou antes que o convento a internasse.\",\n    \"objetivo\": \"Descobrir o que vive no por\u00c3\u00a3o do convento, quem o chamou e se a f\u00c3\u00a9 dela ainda serve de escudo contra o Outro Lado.\"\n  },\n  \"cor\": \"#8e44ad\",\n  \"deslocamento\": \"9m\",\n  \"resistencias\": \"\",\n  \"pv\": {\n    \"max\": 13,\n    \"atual\": 13,\n    \"bonus\": 0\n  },\n  \"pe\": {\n    \"max\": 7,\n    \"atual\": 7,\n    \"bonus\": 0\n  },\n  \"san\": {\n    \"max\": 20,\n    \"atual\": 20,\n    \"bonus\": 0\n  },\n  \"origem_pericias\": [\n    \"religiao\",\n    \"vontade\"\n  ],\n  \"estados\": {\n    \"morrendo\": false,\n    \"enlouquecendo\": false,\n    \"pv_zerado\": false,\n    \"san_zerada\": false,\n    \"turnos_morrendo\": 0,\n    \"turnos_enlouquecendo\": 0\n  },\n  \"condicoes\": [],\n  \"pe_rodada\": 1,\n  \"dt_rituais\": 14\n}"}, {"name": "resposta.md", "type": "text", "content": "Pronto, a ficha da Carol est\u00c3\u00a1 montada e passou na confer\u00c3\u00aancia sem nenhum aviso: segue todas as regras de cria\u00c3\u00a7\u00c3\u00a3o do livro.\n\n## Irm\u00c3\u00a3 L\u00c3\u00bacia Amaral: Ocultista, NEX 5%, origem Religioso\n\n**Atributos:** AGI 1 \u00c2\u00b7 FOR 1 \u00c2\u00b7 INT 3 \u00c2\u00b7 PRE 3 \u00c2\u00b7 VIG 1\n**PV 13 \u00c2\u00b7 PE 7 (1 por rodada) \u00c2\u00b7 SAN 20 \u00c2\u00b7 Defesa 11 \u00c2\u00b7 DT dos rituais 14 \u00c2\u00b7 Carga 5/5**\n\n**Per\u00c3\u00adcias treinadas (10):** Religi\u00c3\u00a3o e Vontade (da origem), Ocultismo (da classe), mais Intui\u00c3\u00a7\u00c3\u00a3o, Diplomacia, Medicina, Investiga\u00c3\u00a7\u00c3\u00a3o, Percep\u00c3\u00a7\u00c3\u00a3o, Furtividade e Reflexos.\n\n**Poder de origem:** Acalentar (+5 em Religi\u00c3\u00a3o para acalmar; quem ela acalma recupera 1d6 + 3 de Sanidade).\n**Habilidade de classe:** Escolhido pelo Outro Lado (rituais de 1\u00c2\u00ba c\u00c3\u00adrculo, p. 32).\n\n**Rituais (1 PE cada):**\n- **Terceiro Olho** (Conhecimento, p. 141): enxerga auras paranormais e descobre quem tem poderes.\n- **Perturba\u00c3\u00a7\u00c3\u00a3o** (Conhecimento, p. 137): uma ordem que o alvo obedece (Fuja, Largue, Pare, Sente-se...). Vontade DT 14 anula.\n- **Cicatriza\u00c3\u00a7\u00c3\u00a3o** (Morte, p. 126): cura 3d8+3 PV, mas o alvo envelhece 1 ano.\n\n**Equipamento (5 de 5 espa\u00c3\u00a7os, 2 itens de categoria I, que \u00c3\u00a9 o limite de recruta):** casti\u00c3\u00a7al de ferro (bast\u00c3\u00a3o, 1d6 de impacto, Luta), componentes ritual\u00c3\u00adsticos de Conhecimento e de Morte, h\u00c3\u00a1bito de freira (vestimenta, +2 em Religi\u00c3\u00a3o) e lanterna t\u00c3\u00a1tica.\n\n## Por que essas escolhas\n- **Atributos:** PRE 3 e INT 3, como ela pediu (3 \u00c3\u00a9 o m\u00c3\u00a1ximo na cria\u00c3\u00a7\u00c3\u00a3o). Com isso sobram 3 pontos, ent\u00c3\u00a3o AGI, FOR e VIG ficam em 1. Pensei em zerar a For\u00c3\u00a7a para ganhar 1 ponto de Vigor, mas com FOR 0 ela s\u00c3\u00b3 carregaria 2 espa\u00c3\u00a7os, e s\u00c3\u00b3 os componentes dos rituais j\u00c3\u00a1 ocupam isso. PRE 3 d\u00c3\u00a1 7 PE e DT 14 nos rituais. INT 3 d\u00c3\u00a1 mais 3 per\u00c3\u00adcias.\n- **Per\u00c3\u00adcias:** a classe tamb\u00c3\u00a9m daria Vontade, que a origem Religioso j\u00c3\u00a1 d\u00c3\u00a1. Pela regra da p. 22, troquei por outra per\u00c3\u00adcia, e escolhi **Intui\u00c3\u00a7\u00c3\u00a3o** (freira que percebe quando algu\u00c3\u00a9m est\u00c3\u00a1 mentindo na confiss\u00c3\u00a3o). As outras 6 seguem o conceito: Diplomacia e Medicina para a irm\u00c3\u00a3 que cuida dos outros, Investiga\u00c3\u00a7\u00c3\u00a3o e Percep\u00c3\u00a7\u00c3\u00a3o para quem desconfia de tudo desde o por\u00c3\u00a3o, e Furtividade e Reflexos para conseguir fugir da pr\u00c3\u00b3xima vez.\n- **Rituais:** Terceiro Olho \u00c3\u00a9 o \"ver o que n\u00c3\u00a3o devia\" transformado em poder. Perturba\u00c3\u00a7\u00c3\u00a3o \u00c3\u00a9 a voz de comando de quem d\u00c3\u00a1 ordens no convento (\"Pare!\"), e usa a Presen\u00c3\u00a7a alta dela. Cicatriza\u00c3\u00a7\u00c3\u00a3o \u00c3\u00a9 o ritual de cura, com o pre\u00c3\u00a7o sombrio de envelhecer quem \u00c3\u00a9 curado. Ficaram dois de Conhecimento e um de Morte. Isso deixa aberta a afinidade com Conhecimento l\u00c3\u00a1 no NEX 50%.\n- **Equipamento:** cada elemento de ritual pede seus componentes (p. 66). Por isso ela leva o missal e os sigilos para Conhecimento, e o ter\u00c3\u00a7o de osso e as cinzas para Morte. A lanterna \u00c3\u00a9 porque ela nunca mais desce a um por\u00c3\u00a3o no escuro. O casti\u00c3\u00a7al \u00c3\u00a9 uma arma simples, para o desespero.\n\nInventei o nome, a apar\u00c3\u00aancia, a personalidade e o hist\u00c3\u00b3rico (o por\u00c3\u00a3o com sigilos na parede e algo que sabia o nome dela), mas \u00c3\u00a9 tudo sugest\u00c3\u00a3o: a Carol pode trocar \u00c3\u00a0 vontade, inclusive qualquer per\u00c3\u00adcia, ritual ou item acima.\n\nA ficha foi salva em `C:/Users/andre/AppData/Local/Temp/claude/1eb88109ba9d1dd1/fca991d6-d595-4750-928a-6dc0afb6e301/scratchpad/criar-ficha-workspace/iteration-1/ordem-ocultista-religiosa/with_skill/outputs/irma_lucia_amaral.json`. Para usar: no app do mestre (`uv run dm.py`), clique em **Abrir ficha** ou no jogador conectado e escolha esse arquivo.\n"}], "grading": {"expectations": [{"text": "A ficha \u00e9 de Ordem Paranormal: classe Ocultista, origem Religioso(a), NEX 5%", "passed": true, "evidence": "classe Ocultista, origem Religioso, NEX 5"}, {"text": "Os atributos somam 9, nenhum passa de 3 e no m\u00e1ximo um est\u00e1 em 0", "passed": true, "evidence": "atributos {'agi': 1, 'for': 1, 'int': 3, 'pre': 3, 'vig': 1}"}, {"text": "O n\u00famero de per\u00edcias treinadas \u00e9 2 + 5 + INT, incluindo Religi\u00e3o, Vontade e Ocultismo, todas em treinado", "passed": true, "evidence": "10 treinadas (esperado 10): ['diplomacia', 'furtividade', 'intuicao', 'investigacao', 'medicina', 'ocultismo', 'percepcao', 'reflexos', 'religiao', 'vontade']"}, {"text": "A ficha tem 3 rituais de 1\u00ba c\u00edrculo, todos com nome que existe no livro", "passed": true, "evidence": "rituais [('Terceiro Olho', 1), ('Perturba\u00e7\u00e3o', 1), ('Cicatriza\u00e7\u00e3o', 1)]; achados no livro: ['Terceiro Olho', 'Perturba\u00e7\u00e3o', 'Cicatriza\u00e7\u00e3o']"}, {"text": "As habilidades incluem Escolhido pelo Outro Lado", "passed": true, "evidence": "habilidades: escolhido pelo outro lado"}, {"text": "Os itens respeitam a patente recruta (no m\u00e1ximo 2 de categoria I e nenhum acima)", "passed": true, "evidence": "itens por categoria {'I': 2, 'II': 0, 'III': 0, 'IV': 0}"}, {"text": "A resposta explica as escolhas de atributos, per\u00edcias e rituais", "passed": true, "evidence": "resposta.md tem a se\u00e7\u00e3o 'Por que essas escolhas' cobrindo atributos (PRE/INT 3, FOR mantida em 1 pela carga), per\u00edcias (troca de Vontade repetida pela p. 22) e cada ritual"}], "summary": {"passed": 7, "failed": 0, "total": 7, "pass_rate": 1.0}}}, {"id": "ordem-ocultista-religiosa-without_skill", "prompt": "Cria uma ficha de Ordem Paranormal pra minha amiga Carol: ocultista, origem Religiosa, NEX 5%. Ela quer focar em Presen\u00e7a e Intelecto. O conceito \u00e9 uma freira que viu algo que n\u00e3o devia no por\u00e3o do convento. Escolhe voc\u00ea o resto pelo conceito e me explica as escolhas.", "eval_id": null, "outputs": [{"name": "irma-lucia.json", "type": "text", "content": "{\n  \"sistema\": \"ordem\",\n  \"nome\": \"Irm\u00c3\u00a3 L\u00c3\u00bacia\",\n  \"cor\": \"#34495e\",\n  \"jogador\": \"Carol\",\n  \"origem\": \"Religioso\",\n  \"classe\": \"Ocultista\",\n  \"deslocamento\": \"9m\",\n  \"protecao\": \"Nenhuma\",\n  \"resistencias\": \"\",\n  \"nex\": 5,\n  \"atributos\": {\n    \"agi\": 1,\n    \"for\": 1,\n    \"int\": 3,\n    \"pre\": 3,\n    \"vig\": 1\n  },\n  \"pv\": {\n    \"max\": 13,\n    \"atual\": 13,\n    \"bonus\": 0\n  },\n  \"pe\": {\n    \"max\": 7,\n    \"atual\": 7,\n    \"bonus\": 0\n  },\n  \"san\": {\n    \"max\": 20,\n    \"atual\": 20,\n    \"bonus\": 0\n  },\n  \"defesa\": {\n    \"equipamento\": 0,\n    \"outros\": 0\n  },\n  \"pericias\": {\n    \"acrobacia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"adestramento\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"artes\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"atletismo\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"atualidades\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"ciencias\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"crime\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"diplomacia\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"enganacao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"fortitude\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"furtividade\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"iniciativa\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"intimidacao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"intuicao\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"investigacao\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"luta\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"medicina\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"ocultismo\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"percepcao\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"pilotagem\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"pontaria\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"profissao\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"reflexos\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"religiao\": {\n      \"treino\": 5,\n      \"outros\": 0\n    },\n    \"sobrevivencia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"tatica\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"tecnologia\": {\n      \"treino\": 0,\n      \"outros\": 0\n    },\n    \"vontade\": {\n      \"treino\": 5,\n      \"outros\": 2\n    }\n  },\n  \"profissao_nome\": \"\",\n  \"origem_pericias\": [\n    \"religiao\",\n    \"vontade\"\n  ],\n  \"ataques\": [\n    {\n      \"nome\": \"Decad\u00c3\u00aancia (ritual)\",\n      \"dano\": \"2d8+2\",\n      \"especial\": \"Toque, 1 PE. Dano de Morte. Fortitude (DT 14) reduz \u00c3\u00a0 metade.\",\n      \"teste\": \"-\"\n    },\n    {\n      \"nome\": \"Desarmado\",\n      \"dano\": \"1d3+1\",\n      \"especial\": \"20, corpo a corpo, leve. Dano n\u00c3\u00a3o letal.\",\n      \"teste\": \"Luta\"\n    }\n  ],\n  \"habilidades\": [\n    {\n      \"nome\": \"Acalentar (origem)\",\n      \"custo\": \"\",\n      \"pagina\": \"20\",\n      \"descricao\": \"+5 em testes de Religi\u00c3\u00a3o para acalmar. Quem voc\u00c3\u00aa acalma recupera 1d6 + Presen\u00c3\u00a7a (1d6+3) de Sanidade.\"\n    },\n    {\n      \"nome\": \"Escolhido pelo Outro Lado\",\n      \"custo\": \"\",\n      \"pagina\": \"32\",\n      \"descricao\": \"Pode lan\u00c3\u00a7ar rituais de 1\u00c2\u00ba c\u00c3\u00adrculo (2\u00c2\u00ba em NEX 25%, 3\u00c2\u00ba em 55%, 4\u00c2\u00ba em 85%). Come\u00c3\u00a7a com tr\u00c3\u00aas rituais e aprende um novo a cada NEX. Precisa dos componentes ritual\u00c3\u00adsticos do elemento.\"\n    }\n  ],\n  \"inventario\": {\n    \"pontos_prestigio\": 0,\n    \"itens\": [\n      {\n        \"nome\": \"H\u00c3\u00a1bito do convento (vestimenta)\",\n        \"categoria\": \"I\",\n        \"espacos\": 1,\n        \"descricao\": \"Vestimenta: +2 em Vontade (j\u00c3\u00a1 somado na per\u00c3\u00adcia). Precisa da aprova\u00c3\u00a7\u00c3\u00a3o do mestre.\"\n      },\n      {\n        \"nome\": \"Lanterna t\u00c3\u00a1tica\",\n        \"categoria\": \"I\",\n        \"espacos\": 1,\n        \"descricao\": \"Ilumina um cone de 9m. A\u00c3\u00a7\u00c3\u00a3o de movimento: mira nos olhos de um ser em alcance curto, que fica ofuscado por 1 rodada (depois fica imune pelo resto da cena).\"\n      },\n      {\n        \"nome\": \"Componentes ritual\u00c3\u00adsticos de Morte\",\n        \"categoria\": \"0\",\n        \"espacos\": 1,\n        \"descricao\": \"Ter\u00c3\u00a7o de contas de osso, cinzas da Quarta-Feira de Cinzas e um rel\u00c3\u00b3gio de bolso parado.\"\n      },\n      {\n        \"nome\": \"Componentes ritual\u00c3\u00adsticos de Conhecimento\",\n        \"categoria\": \"0\",\n        \"espacos\": 1,\n        \"descricao\": \"Um brevi\u00c3\u00a1rio em latim com anota\u00c3\u00a7\u00c3\u00b5es nas margens que ela n\u00c3\u00a3o lembra de ter escrito.\"\n      },\n      {\n        \"nome\": \"Kit de Medicina\",\n        \"categoria\": \"0\",\n        \"espacos\": 1,\n        \"descricao\": \"Da enfermaria do convento. Sem ele, \u00e2\u02c6\u20195 nos testes de Medicina que exigem kit.\"\n      }\n    ],\n    \"carga_max\": 5,\n    \"patente\": \"Recruta\",\n    \"limite_credito\": \"Baixo\",\n    \"limite_itens\": {\n      \"I\": 2,\n      \"II\": 0,\n      \"III\": 0,\n      \"IV\": 0\n    }\n  },\n  \"descricao\": {\n    \"aparencia\": \"Uns trinta anos, rosto mi\u00c3\u00bado e s\u00c3\u00a9rio, olheiras fundas. Ainda usa o h\u00c3\u00a1bito, agora com a barra chamuscada. Carrega um ter\u00c3\u00a7o que n\u00c3\u00a3o tira do pulso e uma lanterna sempre carregada.\",\n    \"personalidade\": \"Calma, gentil e firme; fala baixo e as pessoas obedecem. Reza antes de cada ritual, para se convencer de que ainda est\u00c3\u00a1 do lado certo. N\u00c3\u00a3o suporta escuro nem rel\u00c3\u00b3gios fazendo tique-taque.\",\n    \"historico\": \"Freira de um convento antigo no interior, cuidava da enfermaria. Numa madrugada desceu ao por\u00c3\u00a3o atr\u00c3\u00a1s de um barulho e encontrou as irm\u00c3\u00a3s mais velhas rezando de joelhos em volta de um corpo: a Madre fundadora, morta havia sessenta anos, intacta, com o cora\u00c3\u00a7\u00c3\u00a3o ainda batendo. Uma das irm\u00c3\u00a3s virou o rosto para ela, e L\u00c3\u00bacia viu o tempo andar para tr\u00c3\u00a1s naquela pele. Desde aquela noite ela consegue fechar feridas e apodrecer o que toca. A Ordem a recrutou antes que o convento a fizesse sumir.\",\n    \"objetivo\": \"Descobrir o que as irm\u00c3\u00a3s est\u00c3\u00a3o mantendo vivo no por\u00c3\u00a3o e por qu\u00c3\u00aa, sem perder a f\u00c3\u00a9 no caminho.\"\n  },\n  \"pe_rodada\": 1,\n  \"dt_rituais\": 14,\n  \"rituais\": [\n    {\n      \"nome\": \"Perturba\u00c3\u00a7\u00c3\u00a3o\",\n      \"elemento\": \"Conhecimento\",\n      \"circulo\": 1,\n      \"execucao\": \"Padr\u00c3\u00a3o\",\n      \"alcance\": \"Curto\",\n      \"alvo\": \"1 pessoa\",\n      \"duracao\": \"1 rodada\",\n      \"resistencia\": \"Vontade anula\",\n      \"dano\": \"\",\n      \"pagina\": \"137\",\n      \"descricao\": \"D\u00c3\u00a1 uma ordem que o alvo precisa ouvir: Fuja, Largue, Pare (fica pasmo), Sente-se ou Venha. Se falhar na Vontade, obedece no pr\u00c3\u00b3prio turno.\"\n    },\n    {\n      \"nome\": \"Cicatriza\u00c3\u00a7\u00c3\u00a3o\",\n      \"elemento\": \"Morte\",\n      \"circulo\": 1,\n      \"execucao\": \"Padr\u00c3\u00a3o\",\n      \"alcance\": \"Toque\",\n      \"alvo\": \"1 ser\",\n      \"duracao\": \"Instant\u00c3\u00a2nea\",\n      \"resistencia\": \"\",\n      \"dano\": \"\",\n      \"pagina\": \"126\",\n      \"descricao\": \"Acelera o tempo nas feridas: o alvo recupera 3d8+3 PV, mas envelhece 1 ano.\"\n    },\n    {\n      \"nome\": \"Decad\u00c3\u00aancia\",\n      \"elemento\": \"Morte\",\n      \"circulo\": 1,\n      \"execucao\": \"Padr\u00c3\u00a3o\",\n      \"alcance\": \"Toque\",\n      \"alvo\": \"1 ser\",\n      \"duracao\": \"Instant\u00c3\u00a2nea\",\n      \"resistencia\": \"Fortitude reduz \u00c3\u00a0 metade\",\n      \"dano\": \"2d8+2 Morte\",\n      \"pagina\": \"129\",\n      \"descricao\": \"Espirais de trevas envolvem sua m\u00c3\u00a3o e definham o alvo.\"\n    }\n  ],\n  \"estados\": {\n    \"morrendo\": false,\n    \"enlouquecendo\": false,\n    \"pv_zerado\": false,\n    \"san_zerada\": false,\n    \"turnos_morrendo\": 0,\n    \"turnos_enlouquecendo\": 0\n  },\n  \"condicoes\": [],\n  \"trilha\": \"\",\n  \"afinidade\": \"\"\n}"}, {"name": "resposta.md", "type": "text", "content": "Pronto, a ficha da Carol est\u00c3\u00a1 em `irma-lucia.json`. \u00c3\u2030 s\u00c3\u00b3 abrir no `dm.py` e entregar para ela. Passei a ficha pelas regras do app, ent\u00c3\u00a3o PV, PE, SAN, DT e carga j\u00c3\u00a1 saem calculados.\n\n## Irm\u00c3\u00a3 L\u00c3\u00bacia: Ocultista, Religiosa, NEX 5%\n\n**Conceito:** freira que cuidava da enfermaria de um convento antigo. Numa madrugada ela desceu ao por\u00c3\u00a3o atr\u00c3\u00a1s de um barulho e encontrou as irm\u00c3\u00a3s mais velhas rezando em volta da Madre fundadora. A Madre tinha morrido havia 60 anos, mas o corpo estava intacto e o cora\u00c3\u00a7\u00c3\u00a3o ainda batia. Desde aquela noite L\u00c3\u00bacia consegue fechar feridas e apodrecer o que toca. O objetivo dela \u00c3\u00a9 descobrir o que o convento mant\u00c3\u00a9m vivo l\u00c3\u00a1 embaixo sem perder a f\u00c3\u00a9 no caminho.\n\nEscolhi **Morte** (a entidade do tempo) como o elemento do \"segredo do por\u00c3\u00a3o\", porque um corpo que n\u00c3\u00a3o envelhece pede isso. Os rituais e o hist\u00c3\u00b3rico seguem essa linha.\n\n### Atributos: AGI 1 \u00c2\u00b7 FOR 1 \u00c2\u00b7 INT 3 \u00c2\u00b7 PRE 3 \u00c2\u00b7 VIG 1\n- Os 4 pontos foram todos para **Presen\u00c3\u00a7a e Intelecto**, que ficaram no m\u00c3\u00a1ximo inicial (3), como ela pediu.\n- N\u00c3\u00a3o zerei nenhum atributo. Com FOR 0 a carga cairia para 2 espa\u00c3\u00a7os e ela n\u00c3\u00a3o levaria nem os componentes de ritual. Com VIG 0 ficaria com 12 PV e rolaria o pior de 2d20 em Fortitude, o que \u00c3\u00a9 perigoso para uma ocultista.\n\n### N\u00c3\u00bameros (calculados pelo app)\n- **PV 13** (12 + VIG) \u00c2\u00b7 **PE 7** (4 + PRE) \u00c2\u00b7 **SAN 20** \u00c2\u00b7 **Defesa 11**\n- **1 PE por rodada**, **DT dos rituais 14** (10 + 1 + PRE 3). A Presen\u00c3\u00a7a alta \u00c3\u00a9 o que deixa os rituais dif\u00c3\u00adceis de resistir.\n\n### Per\u00c3\u00adcias treinadas (+5)\n- **Origem Religiosa:** Religi\u00c3\u00a3o e Vontade.\n- **Classe Ocultista:** Ocultismo e Vontade, mais 3 + INT = 6 \u00c3\u00a0 escolha.\n- Vontade aparece repetida. O livro n\u00c3\u00a3o diz o que fazer nesse caso, ent\u00c3\u00a3o usei a regra que a maioria das mesas usa: a repetida vira uma escolha livre a mais. Se o mestre n\u00c3\u00a3o aceitar, tira **Iniciativa**.\n- As 7 escolhas:\n  - **Intui\u00c3\u00a7\u00c3\u00a3o** e **Diplomacia** (PRE): ela ouve confiss\u00c3\u00b5es e sabe quando algu\u00c3\u00a9m mente.\n  - **Medicina** e **Investiga\u00c3\u00a7\u00c3\u00a3o** (INT): a enfermaria e a vontade de entender o por\u00c3\u00a3o.\n  - **Percep\u00c3\u00a7\u00c3\u00a3o** (PRE): ela \"viu o que n\u00c3\u00a3o devia\".\n  - **Reflexos** e **Iniciativa**: para sobreviver, j\u00c3\u00a1 que ela \u00c3\u00a9 fr\u00c3\u00a1gil.\n- A Vontade tem +2 a mais pelo h\u00c3\u00a1bito (ver itens), ent\u00c3\u00a3o fica em +7 nos testes contra medo e rituais.\n\n### Poderes\n- **Acalentar (origem):** +5 em Religi\u00c3\u00a3o para acalmar, e quem ela acalma recupera 1d6+3 de SAN. \u00c3\u2030 a \"freira que segura a m\u00c3\u00a3o de quem est\u00c3\u00a1 surtando\". Em ficha de grupo, isso vale ouro.\n- **Escolhido pelo Outro Lado:** tr\u00c3\u00aas rituais de 1\u00c2\u00ba c\u00c3\u00adrculo.\n\n### Rituais (1 PE cada, DT 14)\n1. **Perturba\u00c3\u00a7\u00c3\u00a3o** (Conhecimento): uma ordem de uma palavra (\"Pare!\", \"Largue!\", \"Fuja!\") que o alvo cumpre se falhar em Vontade. Combina com a voz de quem foi educada para mandar em novi\u00c3\u00a7as e aproveita a PRE 3.\n2. **Cicatriza\u00c3\u00a7\u00c3\u00a3o** (Morte): cura 3d8+3 PV, mas o alvo envelhece 1 ano. \u00c3\u2030 a enfermeira usando exatamente o poder do por\u00c3\u00a3o, e cada cura traz um dilema moral.\n3. **Decad\u00c3\u00aancia** (Morte): 2d8+2 de dano de Morte no toque (Fortitude reduz \u00c3\u00a0 metade). \u00c3\u2030 o lado ruim do mesmo dom, e o \u00c3\u00banico dano de verdade dela.\n\nAssim ela tem um ritual de controle, um de cura e um de dano. Deixei de fora um ritual \"de ver coisas\" (Terceiro Olho), porque a per\u00c3\u00adcia Percep\u00c3\u00a7\u00c3\u00a3o j\u00c3\u00a1 cobre isso no come\u00c3\u00a7o.\n\n### Equipamento (Recruta: 2 itens de categoria I; carga 5/5)\n- **H\u00c3\u00a1bito do convento** (vestimenta, I): +2 em Vontade. Escolhi Vontade porque protege a Sanidade, que \u00c3\u00a9 o que mais pesa para uma ocultista. *O mestre precisa aprovar o b\u00c3\u00b4nus.*\n- **Lanterna t\u00c3\u00a1tica** (I): o por\u00c3\u00a3o era escuro, e ela nunca mais anda sem luz. Tamb\u00c3\u00a9m serve para ofuscar.\n- **Componentes de Morte** e **de Conhecimento** (0): sem eles ela n\u00c3\u00a3o conjura os rituais desses elementos.\n- **Kit de Medicina** (0): sem ele, Medicina tem \u00e2\u02c6\u20195.\n- **Sem arma:** com FOR 1 ela bate mal, e a Decad\u00c3\u00aancia faz o papel de ataque. Na aba de ataques ficaram \"Decad\u00c3\u00aancia (ritual)\" e \"Desarmado\". A carga ficou cheia (5/5). Se ela quiser uma faca, precisa largar alguma coisa.\n\n### Para conversar com a Carol / o mestre\n- Liberar ou n\u00c3\u00a3o a per\u00c3\u00adcia extra da Vontade repetida (se n\u00c3\u00a3o, tira Iniciativa).\n- Aprovar o +2 em Vontade do h\u00c3\u00a1bito.\n- O nome \"Irm\u00c3\u00a3 L\u00c3\u00bacia\" e a cor da ficha s\u00c3\u00a3o sugest\u00c3\u00b5es: d\u00c3\u00a1 para trocar direto no app.\n- Em NEX 10% ela escolhe a trilha. **Intuitivo** (mais resist\u00c3\u00aancia mental) ou **Condu\u00c3\u00adte** (rituais mais fortes) s\u00c3\u00a3o as que mais combinam com ela.\n"}], "grading": {"expectations": [{"text": "A ficha \u00e9 de Ordem Paranormal: classe Ocultista, origem Religioso(a), NEX 5%", "passed": true, "evidence": "classe Ocultista, origem Religioso, NEX 5"}, {"text": "Os atributos somam 9, nenhum passa de 3 e no m\u00e1ximo um est\u00e1 em 0", "passed": true, "evidence": "atributos {'agi': 1, 'for': 1, 'int': 3, 'pre': 3, 'vig': 1}"}, {"text": "O n\u00famero de per\u00edcias treinadas \u00e9 2 + 5 + INT, incluindo Religi\u00e3o, Vontade e Ocultismo, todas em treinado", "passed": true, "evidence": "10 treinadas (esperado 10): ['diplomacia', 'iniciativa', 'intuicao', 'investigacao', 'medicina', 'ocultismo', 'percepcao', 'reflexos', 'religiao', 'vontade']"}, {"text": "A ficha tem 3 rituais de 1\u00ba c\u00edrculo, todos com nome que existe no livro", "passed": true, "evidence": "rituais [('Perturba\u00e7\u00e3o', 1), ('Cicatriza\u00e7\u00e3o', 1), ('Decad\u00eancia', 1)]; achados no livro: ['Perturba\u00e7\u00e3o', 'Cicatriza\u00e7\u00e3o', 'Decad\u00eancia']"}, {"text": "As habilidades incluem Escolhido pelo Outro Lado", "passed": true, "evidence": "habilidades: acalentar (origem) | escolhido pelo outro lado"}, {"text": "Os itens respeitam a patente recruta (no m\u00e1ximo 2 de categoria I e nenhum acima)", "passed": true, "evidence": "itens por categoria {'I': 2, 'II': 0, 'III': 0, 'IV': 0}"}, {"text": "A resposta explica as escolhas de atributos, per\u00edcias e rituais", "passed": true, "evidence": "resposta.md explica atributos, cada per\u00edcia escolhida e o elemento Morte dos rituais"}], "summary": {"passed": 7, "failed": 0, "total": 7, "pass_rate": 1.0}}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "criar-ficha", "skill_path": "\u003cpath/to/skill>", "executor_model": "\u003cmodel-name>", "analyzer_model": "\u003cmodel-name>", "timestamp": "2026-11-24T14:28:35Z", "evals_run": ["dnd-halfling-ladino", "ordem-combatente-nex20", "ordem-ocultista-religiosa"], "runs_per_configuration": 1}, "runs": [{"eval_id": "dnd-halfling-ladino", "eval_name": "dnd-halfling-ladino", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 93.5, "tokens": 92241, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "A ficha \u00c3\u00a9 de D&D: halfling p\u00c3\u00a9s-leves, Ladino n\u00c3\u00advel 1, antecedente Criminoso", "passed": true, "evidence": "Halfling p\u00c3\u00a9s-leves / Ladino 1 / Criminoso (batedor de carteira)"}, {"text": "Tirando DES +2 e CAR +1, os atributos s\u00c3\u00a3o uma compra de 27 pontos v\u00c3\u00a1lida (8 a 15)", "passed": true, "evidence": "base {'forca': 8, 'destreza': 15, 'constituicao': 14, 'inteligencia': 10, 'sabedoria': 12, 'carisma': 13}, custo 27"}, {"text": "PV m\u00c3\u00a1ximo \u00c3\u00a9 8 + modificador de CON, dado de vida d8 e deslocamento 7,5m", "passed": true, "evidence": "PV 10, dado d8, deslocamento 7,5m"}, {"text": "Os testes de resist\u00c3\u00aancia proficientes s\u00c3\u00a3o s\u00c3\u00b3 Destreza e Intelig\u00c3\u00aancia", "passed": true, "evidence": "resist\u00c3\u00aancias {'destreza', 'inteligencia'}"}, {"text": "H\u00c3\u00a1 pelo menos 6 per\u00c3\u00adcias proficientes, incluindo Engana\u00c3\u00a7\u00c3\u00a3o e Furtividade, e exatamente 2 com Especializa\u00c3\u00a7\u00c3\u00a3o", "passed": true, "evidence": "6 proficientes ['acrobacia', 'blefar', 'furtividade', 'percepcao', 'persuasao', 'prestidigitacao']; especialista ['furtividade', 'prestidigitacao']"}, {"text": "As caracter\u00c3\u00adsticas incluem Ataque Furtivo, G\u00c3\u00adria de Ladr\u00c3\u00a3o e o tra\u00c3\u00a7o Sortudo", "passed": true, "evidence": "caracter\u00c3\u00adsticas: especializacao | ataque furtivo (1d6) | giria de ladrao | sortudo | bravura | agilidade halfling | furtividade natural | contato criminal | personalidade bonus de proficiencia dobrado em furtividade e prestidigitacao (ldj p. 91). uma vez por turno, +1d6 de dano com arma de acuidade ou a distancia se"}, {"text": "A CA bate com a armadura anotada (couro: 11 + DES)", "passed": true, "evidence": "CA 14, DES +3, invent\u00c3\u00a1rio: armadura de couro rapieira arco curto aljava com 20 flechas 2 adagas ferramentas de ladrao pacote de assaltante (mochila, 1.000 esferas de metal, 3 m de linha, sino, 5 velas, pe de cabra, martelo, 10 "}], "notes": []}, {"eval_id": "ordem-combatente-nex20", "eval_name": "ordem-combatente-nex20", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 5, "failed": 0, "total": 5, "time_seconds": 88.8, "tokens": 96844, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "A ficha \u00c3\u00a9 de Ordem Paranormal: Rafael Costa, Combatente, origem Militar, NEX 20%, trilha Opera\u00c3\u00a7\u00c3\u00b5es Especiais", "passed": true, "evidence": "Rafael Costa, Combatente, Militar, NEX 20, trilha 'operacoes'"}, {"text": "Os atributos somam 10 (9 + um aumento em NEX 20%), nenhum passa de 4 e no m\u00c3\u00a1ximo um est\u00c3\u00a1 em 0", "passed": true, "evidence": "atributos {'agi': 4, 'for': 1, 'int': 2, 'pre': 1, 'vig': 2}"}, {"text": "O n\u00c3\u00bamero de per\u00c3\u00adcias treinadas \u00c3\u00a9 2 + 3 + INT, com Luta ou Pontaria e Fortitude ou Reflexos, nenhuma acima de treinado", "passed": true, "evidence": "7 treinadas (esperado 7): ['furtividade', 'iniciativa', 'luta', 'percepcao', 'pontaria', 'reflexos', 'tatica']"}, {"text": "As habilidades incluem Ataque Especial, Iniciativa Aprimorada e um poder de combatente", "passed": true, "evidence": "habilidades: ataque especial | iniciativa aprimorada | tiro certeiro"}, {"text": "A ficha tem pelo menos um ataque e os itens respeitam a patente recruta", "passed": true, "evidence": "2 ataques; itens {'I': 2, 'II': 0, 'III': 0, 'IV': 0}"}], "notes": []}, {"eval_id": "ordem-ocultista-religiosa", "eval_name": "ordem-ocultista-religiosa", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 120.9, "tokens": 97113, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "A ficha \u00c3\u00a9 de Ordem Paranormal: classe Ocultista, origem Religioso(a), NEX 5%", "passed": true, "evidence": "classe Ocultista, origem Religioso, NEX 5"}, {"text": "Os atributos somam 9, nenhum passa de 3 e no m\u00c3\u00a1ximo um est\u00c3\u00a1 em 0", "passed": true, "evidence": "atributos {'agi': 1, 'for': 1, 'int': 3, 'pre': 3, 'vig': 1}"}, {"text": "O n\u00c3\u00bamero de per\u00c3\u00adcias treinadas \u00c3\u00a9 2 + 5 + INT, incluindo Religi\u00c3\u00a3o, Vontade e Ocultismo, todas em treinado", "passed": true, "evidence": "10 treinadas (esperado 10): ['diplomacia', 'furtividade', 'intuicao', 'investigacao', 'medicina', 'ocultismo', 'percepcao', 'reflexos', 'religiao', 'vontade']"}, {"text": "A ficha tem 3 rituais de 1\u00c2\u00ba c\u00c3\u00adrculo, todos com nome que existe no livro", "passed": true, "evidence": "rituais [('Terceiro Olho', 1), ('Perturba\u00c3\u00a7\u00c3\u00a3o', 1), ('Cicatriza\u00c3\u00a7\u00c3\u00a3o', 1)]; achados no livro: ['Terceiro Olho', 'Perturba\u00c3\u00a7\u00c3\u00a3o', 'Cicatriza\u00c3\u00a7\u00c3\u00a3o']"}, {"text": "As habilidades incluem Escolhido pelo Outro Lado", "passed": true, "evidence": "habilidades: escolhido pelo outro lado"}, {"text": "Os itens respeitam a patente recruta (no m\u00c3\u00a1ximo 2 de categoria I e nenhum acima)", "passed": true, "evidence": "itens por categoria {'I': 2, 'II': 0, 'III': 0, 'IV': 0}"}, {"text": "A resposta explica as escolhas de atributos, per\u00c3\u00adcias e rituais", "passed": true, "evidence": "resposta.md tem a se\u00c3\u00a7\u00c3\u00a3o 'Por que essas escolhas' cobrindo atributos (PRE/INT 3, FOR mantida em 1 pela carga), per\u00c3\u00adcias (troca de Vontade repetida pela p. 22) e cada ritual"}], "notes": []}, {"eval_id": "dnd-halfling-ladino", "eval_name": "dnd-halfling-ladino", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 74.4, "tokens": 86923, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "A ficha \u00c3\u00a9 de D&D: halfling p\u00c3\u00a9s-leves, Ladino n\u00c3\u00advel 1, antecedente Criminoso", "passed": true, "evidence": "Halfling P\u00c3\u00a9s-Leves / Ladino 1 / Criminoso (Arrombador)"}, {"text": "Tirando DES +2 e CAR +1, os atributos s\u00c3\u00a3o uma compra de 27 pontos v\u00c3\u00a1lida (8 a 15)", "passed": true, "evidence": "base {'forca': 8, 'destreza': 15, 'constituicao': 14, 'inteligencia': 10, 'sabedoria': 12, 'carisma': 13}, custo 27"}, {"text": "PV m\u00c3\u00a1ximo \u00c3\u00a9 8 + modificador de CON, dado de vida d8 e deslocamento 7,5m", "passed": true, "evidence": "PV 10, dado d8, deslocamento 7,5m"}, {"text": "Os testes de resist\u00c3\u00aancia proficientes s\u00c3\u00a3o s\u00c3\u00b3 Destreza e Intelig\u00c3\u00aancia", "passed": true, "evidence": "resist\u00c3\u00aancias {'destreza', 'inteligencia'}"}, {"text": "H\u00c3\u00a1 pelo menos 6 per\u00c3\u00adcias proficientes, incluindo Engana\u00c3\u00a7\u00c3\u00a3o e Furtividade, e exatamente 2 com Especializa\u00c3\u00a7\u00c3\u00a3o", "passed": true, "evidence": "6 proficientes ['acrobacia', 'blefar', 'furtividade', 'percepcao', 'persuasao', 'prestidigitacao']; especialista ['furtividade', 'percepcao']"}, {"text": "As caracter\u00c3\u00adsticas incluem Ataque Furtivo, G\u00c3\u00adria de Ladr\u00c3\u00a3o e o tra\u00c3\u00a7o Sortudo", "passed": true, "evidence": "caracter\u00c3\u00adsticas: ataque furtivo (1d6) | especializacao | giria de ladrao | sortudo (halfling) | bravura (halfling) | agilidade halfling | furtividade natural (pes-leves) | contato criminal (antecedente) uma vez por turno, +1d6 de dano em um ataque com arma de acuidade ou a distancia se tiver vantagem, ou se um inimi"}, {"text": "A CA bate com a armadura anotada (couro: 11 + DES)", "passed": true, "evidence": "CA 14, DES +3, invent\u00c3\u00a1rio: armadura de couro (ca 11 + des) rapieira arco curto e aljava com 20 flechas 2 adagas ferramentas de ladrao pacote de assaltante pe de cabra roupas comuns escuras com capuz dados de jogo algibeira com "}], "notes": []}, {"eval_id": "ordem-combatente-nex20", "eval_name": "ordem-combatente-nex20", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.8, "passed": 4, "failed": 1, "total": 5, "time_seconds": 220.2, "tokens": 132682, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "A ficha \u00c3\u00a9 de Ordem Paranormal: Rafael Costa, Combatente, origem Militar, NEX 20%, trilha Opera\u00c3\u00a7\u00c3\u00b5es Especiais", "passed": true, "evidence": "Rafael Costa, Combatente, Militar, NEX 20, trilha 'operacoes'"}, {"text": "Os atributos somam 10 (9 + um aumento em NEX 20%), nenhum passa de 4 e no m\u00c3\u00a1ximo um est\u00c3\u00a1 em 0", "passed": true, "evidence": "atributos {'agi': 4, 'for': 1, 'int': 2, 'pre': 1, 'vig': 2}"}, {"text": "O n\u00c3\u00bamero de per\u00c3\u00adcias treinadas \u00c3\u00a9 2 + 3 + INT, com Luta ou Pontaria e Fortitude ou Reflexos, nenhuma acima de treinado", "passed": true, "evidence": "7 treinadas (esperado 7): ['furtividade', 'iniciativa', 'luta', 'percepcao', 'pontaria', 'reflexos', 'tatica']"}, {"text": "As habilidades incluem Ataque Especial, Iniciativa Aprimorada e um poder de combatente", "passed": false, "evidence": "habilidades: ataque especial | tiro certeiro (poder de combatente, nex 15%)"}, {"text": "A ficha tem pelo menos um ataque e os itens respeitam a patente recruta", "passed": true, "evidence": "2 ataques; itens {'I': 2, 'II': 0, 'III': 0, 'IV': 0}"}], "notes": []}, {"eval_id": "ordem-ocultista-religiosa", "eval_name": "ordem-ocultista-religiosa", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 253.4, "tokens": 112150, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "A ficha \u00c3\u00a9 de Ordem Paranormal: classe Ocultista, origem Religioso(a), NEX 5%", "passed": true, "evidence": "classe Ocultista, origem Religioso, NEX 5"}, {"text": "Os atributos somam 9, nenhum passa de 3 e no m\u00c3\u00a1ximo um est\u00c3\u00a1 em 0", "passed": true, "evidence": "atributos {'agi': 1, 'for': 1, 'int': 3, 'pre': 3, 'vig': 1}"}, {"text": "O n\u00c3\u00bamero de per\u00c3\u00adcias treinadas \u00c3\u00a9 2 + 5 + INT, incluindo Religi\u00c3\u00a3o, Vontade e Ocultismo, todas em treinado", "passed": true, "evidence": "10 treinadas (esperado 10): ['diplomacia', 'iniciativa', 'intuicao', 'investigacao', 'medicina', 'ocultismo', 'percepcao', 'reflexos', 'religiao', 'vontade']"}, {"text": "A ficha tem 3 rituais de 1\u00c2\u00ba c\u00c3\u00adrculo, todos com nome que existe no livro", "passed": true, "evidence": "rituais [('Perturba\u00c3\u00a7\u00c3\u00a3o', 1), ('Cicatriza\u00c3\u00a7\u00c3\u00a3o', 1), ('Decad\u00c3\u00aancia', 1)]; achados no livro: ['Perturba\u00c3\u00a7\u00c3\u00a3o', 'Cicatriza\u00c3\u00a7\u00c3\u00a3o', 'Decad\u00c3\u00aancia']"}, {"text": "As habilidades incluem Escolhido pelo Outro Lado", "passed": true, "evidence": "habilidades: acalentar (origem) | escolhido pelo outro lado"}, {"text": "Os itens respeitam a patente recruta (no m\u00c3\u00a1ximo 2 de categoria I e nenhum acima)", "passed": true, "evidence": "itens por categoria {'I': 2, 'II': 0, 'III': 0, 'IV': 0}"}, {"text": "A resposta explica as escolhas de atributos, per\u00c3\u00adcias e rituais", "passed": true, "evidence": "resposta.md explica atributos, cada per\u00c3\u00adcia escolhida e o elemento Morte dos rituais"}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0}, "time_seconds": {"mean": 101.0667, "stddev": 17.3362, "min": 88.8, "max": 120.9}, "tokens": {"mean": 95399.3333, "stddev": 2738.5018, "min": 92241, "max": 97113}}, "without_skill": {"pass_rate": {"mean": 0.9333, "stddev": 0.1155, "min": 0.8, "max": 1.0}, "time_seconds": {"mean": 182.6667, "stddev": 95.2198, "min": 74.4, "max": 253.4}, "tokens": {"mean": 110585.0, "stddev": 22919.6082, "min": 86923, "max": 132682}}, "delta": {"pass_rate": "+0.07", "time_seconds": "-81.6", "tokens": "-15186"}}, "notes": ["Quase todas as verifica\u00c3\u00a7\u00c3\u00b5es passam com e sem a skill: o pr\u00c3\u00b3prio reposit\u00c3\u00b3rio (src/ordem.py, src/dnd.py) j\u00c3\u00a1 ensina muito das regras, ent\u00c3\u00a3o as verifica\u00c3\u00a7\u00c3\u00b5es de regra n\u00c3\u00a3o separam bem as duas vers\u00c3\u00b5es.", "A diferen\u00c3\u00a7a real est\u00c3\u00a1 no tempo e no custo: com a skill, ~101 s e ~95 mil tokens; sem, ~183 s e ~111 mil, porque o baseline precisou descobrir o formato e ler o c\u00c3\u00b3digo e o livro do zero.", "\u00c3\u0161nica falha: o combatente sem a skill n\u00c3\u00a3o anotou Iniciativa Aprimorada (achou que o app mostra sozinho).", "O ocultista sem a skill disse que o livro n\u00c3\u00a3o fala de per\u00c3\u00adcia repetida; com a skill citou a regra da p. 22. Mesmo resultado, justificativa diferente.", "Os testes n\u00c3\u00a3o exercitam a parte guiada (perguntas passo a passo), porque n\u00c3\u00a3o h\u00c3\u00a1 usu\u00c3\u00a1rio para responder; isso s\u00c3\u00b3 aparece em uso real."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>
