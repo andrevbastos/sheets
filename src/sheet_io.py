@@ -2,6 +2,7 @@
 import json
 import os
 import tempfile
+import time
 
 from src import dnd, ordem, tormenta
 
@@ -16,10 +17,27 @@ SYSTEMS = {
 }
 
 
+BUSY_RETRIES, BUSY_WAIT = 40, 0.025  # até ~1 s esperando o arquivo ser liberado
+
+
+def _retry_if_busy(action):
+    """No Windows, abrir uma ficha no instante em que ela é trocada (os.replace) dá PermissionError, e
+    trocar uma ficha aberta por outra thread/programa também. É passageiro: tenta de novo por um instante."""
+    for attempt in range(BUSY_RETRIES):
+        try:
+            return action()
+        except PermissionError:
+            if attempt == BUSY_RETRIES - 1:
+                raise
+            time.sleep(BUSY_WAIT)
+
+
 def load_sheet(filepath: str) -> dict:
     """Carrega uma ficha JSON e devolve já normalizada."""
-    with open(filepath, "r", encoding="utf-8") as file:
-        return normalize_sheet(json.load(file))
+    def read():
+        with open(filepath, "r", encoding="utf-8") as file:
+            return json.load(file)
+    return normalize_sheet(_retry_if_busy(read))
 
 
 def save_sheet(sheet_data: dict, filepath: str) -> None:
@@ -30,7 +48,7 @@ def save_sheet(sheet_data: dict, filepath: str) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as file:
             json.dump(sheet_data, file, indent=2, ensure_ascii=False)
-        os.replace(tmp_path, filepath)
+        _retry_if_busy(lambda: os.replace(tmp_path, filepath))
     except BaseException:
         if os.path.exists(tmp_path):
             os.remove(tmp_path)
@@ -61,12 +79,15 @@ def create_new_sheet(character_name: str, template_path: str, output_path: str) 
     return sheet
 
 
-THREAT_TYPES = {ordem.SYSTEM: ordem.TIPO_AMEACA, dnd.SYSTEM: dnd.TIPO_MONSTRO}  # ficha só do mestre
+THREAT_TYPES = {ordem.SYSTEM: ordem.TIPO_AMEACA, dnd.SYSTEM: dnd.TIPO_MONSTRO,  # ficha só do mestre
+                tormenta.SYSTEM: tormenta.TIPO_AMEACA}
 
 
 def create_new_threat(name: str, output_path: str, system: str = ordem.SYSTEM) -> dict:
-    """Cria em branco a ficha só do mestre do sistema: ameaça (Ordem Paranormal) ou monstro (D&D 5e)."""
+    """Cria a ficha só do mestre do sistema: ameaça (Ordem Paranormal, Tormenta 20) ou monstro (D&D 5e)."""
     sheet = normalize_sheet({"sistema": system, "tipo": THREAT_TYPES[system], "nome": name})
+    if system == tormenta.SYSTEM:  # ameaça nova já nasce com os números do ND (Tabela 7-2)
+        sheet = tormenta.apply_rules(sheet) if tormenta.aplicar_tabela(sheet) else sheet
     save_sheet(sheet, output_path)
     return sheet
 

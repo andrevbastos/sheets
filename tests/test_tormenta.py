@@ -108,3 +108,53 @@ def test_template_e_exemplo(tmp_path):
     assert load_sheet(str(tmp_path / "z.json")) == sheet
     exemplo = load_sheet(SYSTEMS[tormenta.SYSTEM][1].replace("template", "example"))
     assert exemplo["pv"]["max"] == 24 and exemplo["defesa"]["total"] == 16
+
+
+# ------------------------------------------------------------------ ameaças
+def test_ameaca_nova_nasce_com_a_tabela_do_nd(tmp_path):
+    from src.sheet_io import create_new_threat
+    s = create_new_threat("Orc", str(tmp_path / "orc.json"), tormenta.SYSTEM)
+    assert tormenta.is_ameaca(s) and s["nd"] == "1" and s["patamar"] == "Iniciante"
+    assert (s["defesa"], s["pv"]["max"], s["pv"]["atual"], s["cd"]) == (16, 20, 20, 15)
+    assert s["ataques"][0]["ataque"] == "+9" and s["ataques"][0]["dano"] == "1d8+6"
+    assert load_sheet(str(tmp_path / "orc.json")) == s
+
+
+@pytest.mark.parametrize("nd, patamar", [("1/4", "Iniciante"), ("4", "Iniciante"), ("5", "Veterano"),
+                                         ("10", "Veterano"), ("11", "Campeão"), ("17", "Lenda")])
+def test_patamar_por_nd(nd, patamar):
+    assert tormenta.patamar(nd) == patamar
+
+
+def test_aplicar_tabela_nao_troca_ataques_existentes():
+    s = normalize_sheet({"sistema": "tormenta20", "tipo": "ameaca", "nome": "X", "nd": "7", "defesa": 1,
+                         "ataques": [{"nome": "Garra", "ataque": "+20", "dano": "2d6"}]})
+    assert s["defesa"] == 1  # ficha existente não é recalculada ao abrir
+    assert tormenta.aplicar_tabela(s)
+    assert (s["defesa"], s["pv"]["max"], s["cd"], s["resistencias"]["vontade"]) == (34, 230, 24, 7)
+    assert [a["nome"] for a in s["ataques"]] == ["Garra"]
+    s["nd"] = "1/4"
+    assert not tormenta.aplicar_tabela(s)
+
+
+def test_rolagens_da_ameaca():
+    s = normalize_sheet({"sistema": "tormenta20", "tipo": "ameaca", "nome": "X", "iniciativa": 6,
+                         "pericias": "Furtividade +8, Enganação −1, Atletismo",
+                         "ataques": [{"nome": "Mordida", "ataque": "+7", "dano": "1d4+3"}, {"nome": "Rugido"}]})
+    assert tormenta.iniciativa_request(s)["bonus"] == 6
+    assert tormenta.pericias_ameaca(s) == [("Furtividade", 8), ("Enganação", -1)]
+    assert tormenta.ataque_ameaca_request(s, 0)["bonus"] == 7
+    assert tormenta.ataque_ameaca_request(s, 1) is None
+
+
+def test_ameacas_de_ordem_e_tormenta_nao_se_confundem():
+    from src import ordem
+    from src.ui import systems
+    t20 = normalize_sheet({"sistema": "tormenta20", "tipo": "ameaca", "nome": "X", "pv": {"max": 20}})
+    op = normalize_sheet({"sistema": "ordem", "tipo": "ameaca", "nome": "Y"})
+    assert tormenta.is_ameaca(t20) and not ordem.is_ameaca(t20)
+    assert ordem.is_ameaca(op) and not tormenta.is_ameaca(op)
+    assert systems.is_dm_only(t20) and systems.is_dm_only(op)
+    assert systems.resources(t20) == [("PV", 20, 20, "#c0392b")]
+    t20["pv"]["atual"] = 0
+    assert systems.states(t20) == [("DERROTADO", True)]

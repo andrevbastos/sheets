@@ -407,7 +407,7 @@ def custo_ritual(ritual) -> int:
 
 # ------------------------------------------------------------------ ameaças
 def is_ameaca(sheet) -> bool:
-    return isinstance(sheet, dict) and sheet.get("tipo") == TIPO_AMEACA
+    return isinstance(sheet, dict) and sheet.get("tipo") == TIPO_AMEACA and sheet.get("sistema") == SYSTEM
 
 
 def machucado(sheet) -> int:

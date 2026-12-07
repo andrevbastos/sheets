@@ -296,7 +296,8 @@ def atributo_request(sheet, key) -> dict:
 
 
 def iniciativa_request(sheet, label=None) -> dict:
-    return teste_request(bonus_pericia(sheet, "iniciativa"), label or f"{sheet.get('nome', '')} · Iniciativa")
+    bonus = sheet["iniciativa"] if is_ameaca(sheet) else bonus_pericia(sheet, "iniciativa")
+    return teste_request(bonus, label or f"{sheet.get('nome', '')} · Iniciativa")
 
 
 def sangrando_request(sheet) -> dict:
@@ -340,6 +341,8 @@ def dano_request(sheet, text, label="Dano"):
 # ------------------------------------------------------------------ aplicar regras
 def apply_rules(sheet: dict) -> dict:
     """Grava na ficha (no lugar) tudo o que as regras definem. Devolve a própria ficha."""
+    if is_ameaca(sheet):
+        return apply_rules_ameaca(sheet)
     sheet["nivel"] = max(1, min(sheet.get("nivel", 1), NIVEL_MAX))
     for key in ("pv", "pm"):
         maximo = (pv_max_classe if key == "pv" else pm_max_classe)(sheet)
@@ -376,6 +379,8 @@ def _recurso(value, to_int) -> dict:
 
 
 def normalize(sheet: dict, to_int, to_bool, clean_list) -> dict:
+    if is_ameaca(sheet):
+        return normalize_ameaca(sheet, to_int, clean_list)
     s = copy.deepcopy(sheet) if isinstance(sheet, dict) else {}
     s["sistema"] = SYSTEM
     s["nome"] = _texto(s.get("nome")) or "Sem Nome"
@@ -440,3 +445,144 @@ def normalize(sheet: dict, to_int, to_bool, clean_list) -> dict:
     for k in cheios:
         s[k]["atual"] = s[k]["max"]
     return s
+
+
+# ------------------------------------------------------------------ ameaças (só do mestre)
+# Fichas de ameaça só guardam os valores finais (p. 322): ND, Defesa, PV, resistências, perícias e
+# ataques já com o bônus total. A Tabela 7-2 (p. 323) sugere os números de cada ND; o mestre ajusta.
+TIPO_AMEACA = "ameaca"
+NDS = ["1/4", "1/2"] + [str(n) for n in range(1, 21)]
+TIPOS_ATAQUE = ["Corpo a corpo", "À distância"]
+
+# ND: (ataque, ataques por rodada, dano, Defesa, PV, perícias focadas, outras perícias, CD) — Tabela 7-2
+TABELA_NPC = {
+    "1/2": (7, 1, "1d6+3", 15, 10, 4, 0, 14),
+    "1": (9, 1, "1d8+6", 16, 20, 6, 1, 15),
+    "2": (11, 1, "1d10+10", 18, 40, 8, 2, 16),
+    "3": (13, 1, "1d12+12", 21, 70, 10, 3, 17),
+    "4": (15, 1, "2d6+14", 24, 110, 12, 4, 18),
+    "5": (18, 2, "1d12+11", 28, 150, 14, 5, 20),
+    "6": (20, 2, "2d6+15", 31, 190, 16, 6, 22),
+    "7": (22, 2, "2d8+19", 34, 230, 18, 7, 24),
+    "8": (24, 2, "2d10+20", 37, 270, 20, 8, 26),
+    "9": (26, 2, "2d12+21", 40, 310, 22, 9, 28),
+    "10": (29, 2, "3d6+26", 43, 350, 24, 10, 30),
+    "11": (32, 3, "3d8+24", 46, 400, 25, 11, 32),
+    "12": (35, 3, "3d10+26", 48, 450, 26, 12, 34),
+    "13": (37, 3, "3d12+28", 50, 550, 27, 13, 36),
+    "14": (40, 3, "4d6+38", 52, 600, 28, 14, 38),
+    "15": (42, 3, "4d8+40", 54, 650, 29, 15, 40),
+    "16": (45, 3, "4d10+42", 56, 700, 30, 16, 42),
+    "17": (47, 4, "4d12+35", 59, 750, 32, 17, 44),
+    "18": (50, 4, "4d12+40", 61, 800, 33, 18, 46),
+    "19": (52, 4, "4d12+45", 63, 850, 34, 19, 48),
+    "20": (55, 4, "4d12+50", 65, 900, 35, 20, 50),
+}
+# "Pacote" de atributos por patamar (p. 322), para distribuir entre os seis
+PACOTES = {"Iniciante": "3, 2, 1, 1, 0, –1", "Veterano": "4, 3, 2, 1, 0, 0", "Campeão": "5, 4, 3, 2, 1, 0",
+           "Lenda": "7, 5, 4, 2, 2, 1"}
+RESISTENCIAS = [("fortitude", "Fort"), ("reflexos", "Ref"), ("vontade", "Von")]
+
+
+def is_ameaca(sheet) -> bool:
+    return isinstance(sheet, dict) and sheet.get("tipo") == TIPO_AMEACA and sheet.get("sistema") == SYSTEM
+
+
+def patamar(nd) -> str:
+    """Iniciante até ND 4, Veterano até 10, Campeão até 16, Lenda depois (Tabela 7-2)."""
+    a, _, b = str(nd).partition("/")
+    valor = int(a) / int(b) if b else int(a)
+    return "Iniciante" if valor <= 4 else "Veterano" if valor <= 10 else "Campeão" if valor <= 16 else "Lenda"
+
+
+def tabela_nd(nd):
+    """Linha da Tabela 7-2 como dicionário, ou None (ND 1/4 não está na tabela)."""
+    linha = TABELA_NPC.get(nd)
+    if linha is None:
+        return None
+    keys = ("ataque", "ataques", "dano", "defesa", "pv", "pericias_foco", "pericias_outras", "cd")
+    return dict(zip(keys, linha))
+
+
+def aplicar_tabela(sheet) -> bool:
+    """Põe na ficha a Defesa, os PV (cheios), a CD e as resistências e perícias de combate (valor das
+    "outras perícias") do ND. Sem nenhum ataque, cria um com o ataque e o dano da tabela."""
+    t = tabela_nd(sheet["nd"])
+    if t is None:
+        return False
+    sheet["defesa"], sheet["cd"] = t["defesa"], t["cd"]
+    sheet["pv"]["max"] = sheet["pv"]["atual"] = t["pv"]
+    for key, _ in RESISTENCIAS:
+        sheet["resistencias"][key] = t["pericias_outras"]
+    sheet["iniciativa"] = sheet["percepcao"] = t["pericias_outras"]
+    if not sheet["ataques"]:
+        sheet["ataques"].append({"tipo": TIPOS_ATAQUE[0], "nome": "Ataque", "ataque": f"+{t['ataque']}",
+                                 "vezes": t["ataques"], "dano": t["dano"], "critico": "", "descricao": ""})
+    return True
+
+
+def pericias_ameaca(sheet):
+    """Perícias escritas na ficha ('Furtividade +8, Enganação +8') -> [(nome, bônus)]."""
+    out = []
+    for parte in re.split(r"[,;\n]", sheet.get("pericias", "")):
+        numero = _NUM_RE.search(parte)
+        nome = _NUM_RE.sub("", parte).strip(" .:")
+        if nome and numero:
+            out.append((nome, int(numero.group(2)) * (-1 if numero.group(1) in ("-", "−") else 1)))
+    return out
+
+
+def ataque_ameaca_request(sheet, idx):
+    a = sheet["ataques"][idx]
+    texto = str(a.get("ataque") or "")
+    if not _NUM_RE.search(texto):
+        return None
+    return teste_request(_numeros(texto), a.get("nome") or "Ataque")
+
+
+def estados_ameaca(sheet):
+    pv = sheet["pv"]
+    return [("DERROTADO", True)] if pv["max"] and pv["atual"] <= 0 else []
+
+
+def apply_rules_ameaca(sheet: dict) -> dict:
+    sheet["patamar"] = patamar(sheet["nd"])
+    for key in ("pv", "pm"):
+        r = sheet[key]
+        r["max"], r["temp"] = max(0, r["max"]), max(0, r["temp"])
+        r["atual"] = max(0, min(r["atual"], r["max"]))
+    return sheet
+
+
+def normalize_ameaca(sheet: dict, to_int, clean_list) -> dict:
+    s = copy.deepcopy(sheet)
+    s["sistema"], s["tipo"] = SYSTEM, TIPO_AMEACA
+    s["nome"] = _texto(s.get("nome")) or "Sem Nome"
+    cor = _texto(s.get("cor")).strip()
+    s["cor"] = cor if cor.startswith("#") and len(cor) in (4, 7) else "#8e2c2c"
+    nd = _texto(s.get("nd")).replace(" ", "")
+    s["nd"] = nd if nd in NDS else "1"
+    s["tamanho"] = s.get("tamanho") if s.get("tamanho") in TAMANHOS else "Médio"
+    for key in ("criatura", "sentidos", "imunidades", "deslocamento", "pericias", "equipamento", "tesouro",
+                "descricao"):
+        s[key] = _texto(s.get(key))
+    s["deslocamento"] = s["deslocamento"] or "9m"
+    for key in ("defesa", "cd", "iniciativa", "percepcao"):
+        s[key] = to_int(s.get(key), 0)
+    res = s.get("resistencias") if isinstance(s.get("resistencias"), dict) else {}
+    s["resistencias"] = {key: to_int(res.get(key), 0) for key, _ in RESISTENCIAS}
+    attrs = s.get("atributos") if isinstance(s.get("atributos"), dict) else {}
+    s["atributos"] = {}
+    for a, *_ in ATRIBUTOS:
+        v = attrs.get(a)
+        v = v.get("valor") if isinstance(v, dict) else v
+        s["atributos"][a] = {"valor": max(ATRIBUTO_MIN, min(to_int(v, 0), ATRIBUTO_MAX))}
+    s["pv"], s["pm"] = _recurso(s.get("pv"), to_int), _recurso(s.get("pm"), to_int)
+    s["ataques"] = [{"tipo": a.get("tipo") if a.get("tipo") in TIPOS_ATAQUE else TIPOS_ATAQUE[0],
+                     "nome": _texto(a.get("nome")), "ataque": _texto(a.get("ataque")),
+                     "vezes": max(1, to_int(a.get("vezes"), 1)), "dano": _texto(a.get("dano")),
+                     "critico": _texto(a.get("critico")), "descricao": _texto(a.get("descricao"))}
+                    for a in clean_list(s.get("ataques")) if isinstance(a, dict)]
+    s["habilidades"] = [{"nome": _texto(h.get("nome")), "descricao": _texto(h.get("descricao"))}
+                        for h in clean_list(s.get("habilidades")) if isinstance(h, dict)]
+    return apply_rules_ameaca(s)

@@ -5,7 +5,7 @@ SheetView(master, sheet, on_change) que tenha set_sheet(sheet), registrar aqui,
 e adicionar o template em src/sheet_io.SYSTEMS.
 """
 from src import dnd, ordem, tormenta
-from src.ui import ameaca_sheet, dnd5e_sheet, monstro_sheet, ordem_sheet, tormenta_sheet
+from src.ui import ameaca_sheet, dnd5e_sheet, monstro_sheet, ordem_sheet, tormenta_ameaca_sheet, tormenta_sheet
 
 SYSTEMS = {
     dnd5e_sheet.SYSTEM: dnd5e_sheet.SheetView,
@@ -21,6 +21,8 @@ def make_sheet_view(master, sheet: dict, on_change=None, on_roll=None):
         return ameaca_sheet.SheetView(master, sheet, on_change=on_change, on_roll=on_roll)
     if dnd.is_monstro(sheet):
         return monstro_sheet.SheetView(master, sheet, on_change=on_change, on_roll=on_roll)
+    if tormenta.is_ameaca(sheet):
+        return tormenta_ameaca_sheet.SheetView(master, sheet, on_change=on_change, on_roll=on_roll)
     view_class = SYSTEMS.get(system)
     if view_class is None:
         raise ValueError(f"Sistema de ficha desconhecido: {system!r}")
@@ -28,8 +30,8 @@ def make_sheet_view(master, sheet: dict, on_change=None, on_roll=None):
 
 
 def is_dm_only(sheet) -> bool:
-    """Ficha só do mestre (ameaça de Ordem, monstro de D&D): não vai para jogadores."""
-    return ordem.is_ameaca(sheet) or dnd.is_monstro(sheet)
+    """Ficha só do mestre (ameaça de Ordem ou Tormenta, monstro de D&D): não vai para jogadores."""
+    return ordem.is_ameaca(sheet) or dnd.is_monstro(sheet) or tormenta.is_ameaca(sheet)
 
 
 def states(sheet: dict):
@@ -40,7 +42,7 @@ def states(sheet: dict):
         condicoes = ordem.condicoes_texto(sheet)
         return ordem.estados_texto(sheet) + ([(condicoes, False)] if condicoes else [])
     if sheet.get("sistema") == tormenta.SYSTEM:
-        return tormenta.estados_texto(sheet)
+        return tormenta.estados_ameaca(sheet) if tormenta.is_ameaca(sheet) else tormenta.estados_texto(sheet)
     c = sheet.get("combate", {})
     if not c.get("hp_max"):
         return []
@@ -78,7 +80,10 @@ def resources(sheet: dict):
                  ordem_sheet.RESOURCE_COLORS[key])
                 for key, sigla in keys]
     if sheet.get("sistema") == tormenta.SYSTEM:
+        keys = [("pv", "PV"), ("pm", "PM")]
+        if tormenta.is_ameaca(sheet) and not sheet.get("pm", {}).get("max"):
+            keys = keys[:1]  # ameaça sem PM (o livro recomenda evitar, p. 322)
         return [(sigla, sheet.get(key, {}).get("atual", 0), sheet.get(key, {}).get("max", 0),
-                 tormenta_sheet.RESOURCE_COLORS[key]) for key, sigla in (("pv", "PV"), ("pm", "PM"))]
+                 tormenta_sheet.RESOURCE_COLORS[key]) for key, sigla in keys]
     combate = sheet.get("combate", {})
     return [("HP", combate.get("hp_atual", 0), combate.get("hp_max", 0), None)]

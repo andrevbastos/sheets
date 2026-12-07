@@ -161,7 +161,7 @@ class DMApp:
         buttons = ctk.CTkFrame(sidebar, fg_color="transparent")
         buttons.pack(fill=tk.X, padx=10)
         sheet_buttons = [("Abrir ficha", self.open_local_sheet), ("Nova ficha", self.create_sheet)]
-        if self.system in THREAT_TYPES:  # Tormenta ainda não tem ficha de ameaça
+        if self.system in THREAT_TYPES:  # sistema com ficha só do mestre (ameaça ou monstro)
             sheet_buttons.append((self.threat_word.capitalize(), self.create_threat))
         for text, command in sheet_buttons:
             ctk.CTkButton(buttons, text=text, fg_color=BUTTON, hover_color=BUTTON_HOVER, height=28, width=10,

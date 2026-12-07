@@ -45,3 +45,34 @@ def test_save_sheet_grava_utf8_e_nao_deixa_temporario(tmp_path):
     save_sheet({"nome": "Ação"}, str(path))
     assert json.loads(path.read_text(encoding="utf-8")) == {"nome": "Ação"}
     assert [p.name for p in path.parent.iterdir()] == ["f.json"]
+
+
+def test_salvar_e_ler_ao_mesmo_tempo_nao_perde_nada(tmp_path):
+    """No Windows, os.replace numa ficha aberta (e abrir no meio da troca) dá PermissionError passageiro.
+    O servidor salva a ficha do jogador enquanto o mestre (ou o teste) a lê: nada pode se perder."""
+    import threading
+
+    from src.sheet_io import load_sheet, save_sheet
+    path = str(tmp_path / "ficha.json")
+    sheet = load_sheet("sheets/dnd-example.json")
+    save_sheet(sheet, path)
+    stop, errors = threading.Event(), []
+
+    def reader():
+        while not stop.is_set():
+            try:
+                load_sheet(path)
+            except OSError as exc:
+                errors.append(exc)
+
+    thread = threading.Thread(target=reader)
+    thread.start()
+    try:
+        for xp in range(150):
+            sheet["experiencia"] = xp
+            save_sheet(sheet, path)
+    finally:
+        stop.set()
+        thread.join()
+    assert errors == []
+    assert load_sheet(path)["experiencia"] == 149
