@@ -3,7 +3,7 @@ import json
 import os
 import tempfile
 
-from src import dnd, ordem
+from src import dnd, ordem, tormenta
 
 SHEET_SYSTEM_DND5E = dnd.SYSTEM
 SHEETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sheets")
@@ -12,6 +12,7 @@ SHEETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file
 SYSTEMS = {
     SHEET_SYSTEM_DND5E: ("D&D 5e", os.path.join(SHEETS_DIR, "dnd-template.json")),
     ordem.SYSTEM: ("Ordem Paranormal", os.path.join(SHEETS_DIR, "ordem-template.json")),
+    tormenta.SYSTEM: ("Tormenta 20", os.path.join(SHEETS_DIR, "tormenta-template.json")),
 }
 
 
@@ -121,4 +122,6 @@ def normalize_sheet(sheet: dict) -> dict:
     """Devolve uma cópia da ficha com os tipos certos e as regras do sistema já aplicadas."""
     if isinstance(sheet, dict) and sheet.get("sistema") == ordem.SYSTEM:
         return ordem.normalize(sheet, to_int, _clean_list)
+    if isinstance(sheet, dict) and sheet.get("sistema") == tormenta.SYSTEM:
+        return tormenta.normalize(sheet, to_int, to_bool, _clean_list)
     return dnd.normalize(sheet, to_int, to_bool, _clean_list)  # sem "sistema": fichas antigas eram de D&D

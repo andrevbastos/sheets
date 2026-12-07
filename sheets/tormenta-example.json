@@ -1,0 +1,36 @@
+{
+  "sistema": "tormenta20",
+  "nome": "Helior",
+  "jogador": "Exemplo",
+  "cor": "#2e8b57",
+  "raca": "Elfo",
+  "origem": "Batedor",
+  "classe": "Caçador",
+  "divindade": "Allihanna",
+  "nivel": 3,
+  "atributos": {"forca": 1, "destreza": 4, "constituicao": 0, "inteligencia": 2, "sabedoria": 2, "carisma": -1},
+  "pericias": {
+    "pontaria": {"treinado": true}, "sobrevivencia": {"treinado": true}, "furtividade": {"treinado": true},
+    "percepcao": {"treinado": true}, "iniciativa": {"treinado": true}, "reflexos": {"treinado": true},
+    "adestramento": {"treinado": true}, "atletismo": {"treinado": true}, "misticismo": {"treinado": true},
+    "oficio": {"treinado": true, "nome": "Armeiro"}
+  },
+  "pv": {"atual": 14},
+  "pm": {"atual": 12},
+  "defesa": {"armadura": 2, "descricao": "Couro batido (+2 Defesa, penalidade 0)"},
+  "ataques": [
+    {"nome": "Arco longo", "ataque": "Pontaria", "dano": "1d8+FOR", "critico": "x3", "descricao": "Alcance médio, perfuração"},
+    {"nome": "Espada curta", "ataque": "Luta", "dano": "1d6+FOR", "critico": "19", "descricao": "Leve, perfuração"}
+  ],
+  "poderes": [
+    {"nome": "Marca da Presa", "origem": "Classe", "detalhes": "Ação de movimento, 1 PM: +1d4 no dano contra a criatura marcada."},
+    {"nome": "Rastreador", "origem": "Classe", "detalhes": "Pode rastrear sem penalidade de deslocamento."},
+    {"nome": "Sentidos Élficos", "origem": "Raça", "detalhes": "Visão na penumbra e +2 em Misticismo e Percepção."}
+  ],
+  "inventario": {"dinheiro": 45, "itens": [
+    {"nome": "Arco longo", "espacos": 1, "descricao": ""},
+    {"nome": "Flechas (20)", "espacos": 1, "descricao": ""},
+    {"nome": "Couro batido", "espacos": 2, "descricao": ""},
+    {"nome": "Saco de dormir", "espacos": 1, "descricao": ""}
+  ]}
+}

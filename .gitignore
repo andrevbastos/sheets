@@ -23,5 +23,9 @@ sheets/*.json
 !sheets/dnd-example.json
 !sheets/ordem-template.json
 !sheets/ordem-example.json
+!sheets/tormenta-template.json
+!sheets/tormenta-example.json
 
 .agents
+# Dependências para rodar sem o .venv (run.ps1)
+.deps/
