@@ -434,6 +434,7 @@ class SheetView(BaseSheetView):
                         height=22).grid(row=r, column=4, pady=1)
             self._bonus_button(scroll, lambda k=key: dnd.pericia_request(self.sheet, k),
                                lambda k=key: fmt_bonus(dnd.bonus_pericia(self.sheet, k))).grid(row=r, column=5, pady=1)
+        self._stripe_rows(scroll)
         ctk.CTkLabel(view, text="Bônus = atributo + proficiência (dobrada se especialista) + outros.   "
                                 "Clique no bônus para rolar: Shift = vantagem, Ctrl = desvantagem.",
                      font=ctk.CTkFont(size=9, slant="italic"), text_color=TEXT_FAINT).pack(anchor=tk.W, pady=(4, 0))

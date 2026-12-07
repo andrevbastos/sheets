@@ -9,6 +9,7 @@ import customtkinter as ctk
 BG = "#121212"
 PANEL = "#1e1e1e"
 PANEL_DARK = "#151515"
+ROW_STRIPE = "#222222"  # linhas alternadas das tabelas (perícias), sobre PANEL_DARK
 INPUT = "#121212"
 BORDER = "#333333"
 BUTTON = "#2b2b2b"

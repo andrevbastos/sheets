@@ -13,8 +13,8 @@ import tkinter.font  # noqa: F401  (tk.font, usado para medir a altura das linha
 import customtkinter as ctk
 
 from src.sheet_io import to_int
-from src.ui.common import (BORDER, BUTTON, BUTTON_HOVER, INPUT, PANEL, PANEL_DARK, TEXT, TEXT_DIM, TEXT_FAINT,
-                           TEXT_MUTED, TITLE_FONT, dice_icon, small_button, update)
+from src.ui.common import (BORDER, BUTTON, BUTTON_HOVER, INPUT, PANEL, PANEL_DARK, ROW_STRIPE, TEXT, TEXT_DIM,
+                           TEXT_FAINT, TEXT_MUTED, TITLE_FONT, dice_icon, small_button, update)
 
 
 class BaseSheetView(ctk.CTkFrame):
@@ -357,6 +357,36 @@ class BaseSheetView(ctk.CTkFrame):
     @staticmethod
     def _caption(parent, text):
         return ctk.CTkLabel(parent, text=text, font=ctk.CTkFont(size=9, weight="bold"), text_color=TEXT_MUTED)
+
+    @staticmethod
+    def _stripe_rows(table, color=ROW_STRIPE):
+        """Fundo alternado nas linhas de uma tabela em grid, para o olho seguir a linha até o botão certo.
+
+        Cada linha ímpar ganha uma faixa atrás das células (mesmo pai, empurrada para baixo na pilha), e os
+        widgets da linha passam a usar a cor da faixa como fundo: os transparentes (rótulos, células) pintam
+        com ela e os cantos arredondados dos botões e campos não ficam com a cor antiga.
+        """
+        _cols, rows = table.grid_size()
+
+        def paint(widget):
+            if isinstance(widget, ctk.CTkBaseClass):
+                try:
+                    widget.configure(bg_color=color)
+                except (ValueError, tk.TclError):
+                    pass
+            for child in widget.winfo_children():
+                paint(child)
+
+        for r in range(1, rows, 2):
+            cells = table.grid_slaves(row=r)
+            if not cells:
+                continue
+            # tamanho mínimo: o CTkFrame nasce com 200x200 e esticaria a linha; o grid estica a faixa
+            band = ctk.CTkFrame(table, fg_color=color, corner_radius=4, width=1, height=1)
+            band.grid(row=r, column=0, columnspan=_cols, sticky="nsew")
+            band.lower()
+            for cell in cells:
+                paint(cell)
 
     def _value_label(self, parent, fn, size=15, **kwargs):
         """Rótulo com valor calculado, atualizado a cada mudança."""

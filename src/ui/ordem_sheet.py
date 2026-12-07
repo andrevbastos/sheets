@@ -504,6 +504,7 @@ class SheetView(BaseSheetView):
                 lambda k=key: fmt_bonus(ordem.bonus_pericia(self.sheet, k)),
                 lambda k=key: ERROR if k in ordem.PERICIAS_CARGA and ordem.sobrecarregado(self.sheet) else TEXT,
             ).grid(row=r, column=6, pady=1)
+        self._stripe_rows(scroll)
 
         ctk.CTkLabel(view, text="+ Penalidade de carga.   * Somente treinada.   2d20↓ = 0 dados: rola 2d20 e fica com o "
                                 "pior.   Dados em amarelo: condições tirando d20.",
