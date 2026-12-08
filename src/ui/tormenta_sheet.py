@@ -385,8 +385,7 @@ class SheetView(BaseSheetView):
             self._bonus_button(
                 scroll, lambda k=key: tormenta.pericia_request(self.sheet, k),
                 lambda k=key: fmt_bonus(tormenta.bonus_pericia(self.sheet, k)),
-                lambda k=key: ERROR if k in tormenta.PERICIAS_ARMADURA and tormenta.penalidade_armadura(self.sheet)
-                else TEXT,
+                lambda k=key: self._skill_color(k),
             ).grid(row=r, column=4, pady=1)
         self._stripe_rows(scroll)
 
@@ -394,8 +393,15 @@ class SheetView(BaseSheetView):
         hint.pack(anchor=tk.W, pady=(4, 0))
         self._computed(lambda: update(hint, text=(
             f"Bônus = metade do nível ({tormenta.metade_nivel(self.sheet)}) + atributo + treino "
-            f"(+{tormenta.bonus_treino(self.sheet['nivel'])}) + outros.   * Somente treinada.   "
-            "+ Penalidade de armadura.")))
+            f"(+{tormenta.bonus_treino(self.sheet['nivel'])}) + outros.   * Somente treinada (sem treino, "
+            "não rola).   + Penalidade de armadura.   Furtividade inclui o tamanho.")))
+
+    def _skill_color(self, key):
+        if not tormenta.pode_usar_pericia(self.sheet, key):
+            return TEXT_FAINT
+        if key in tormenta.PERICIAS_ARMADURA and tormenta.penalidade_armadura(self.sheet):
+            return ERROR
+        return TEXT
 
     # Ataques (p. 230)
     ATTACK_COLS = [(130, True), (90, False), (90, False), (50, False), (120, True)]

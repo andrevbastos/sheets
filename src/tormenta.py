@@ -20,13 +20,13 @@ NOMES = {attr: nome for attr, _, nome in ATRIBUTOS}
 SIGLAS = {attr: sigla for attr, sigla, _ in ATRIBUTOS}
 ATRIBUTO_MIN, ATRIBUTO_MAX = -5, 20
 
-# (chave, nome, atributo, somente treinada, penalidade de armadura) — capítulo 2 e ficha oficial.
+# (chave, nome, atributo, somente treinada, penalidade de armadura) — Tabela 2-1 (p. 115) e ficha do livro.
 # Ofício aparece duas vezes, como na ficha do livro (cada um com o nome do ofício).
 PERICIAS = [
     ("acrobacia", "Acrobacia", "destreza", False, True),
     ("adestramento", "Adestramento", "carisma", True, False),
     ("atletismo", "Atletismo", "forca", False, False),
-    ("atuacao", "Atuação", "carisma", False, False),
+    ("atuacao", "Atuação", "carisma", True, False),
     ("cavalgar", "Cavalgar", "destreza", False, False),
     ("conhecimento", "Conhecimento", "inteligencia", True, False),
     ("cura", "Cura", "sabedoria", False, False),
@@ -84,6 +84,8 @@ CLASSES = {
 RACAS = ["Humano", "Anão", "Dahllan", "Elfo", "Goblin", "Lefou", "Minotauro", "Qareen", "Golem", "Hynne", "Kliren",
          "Medusa", "Osteon", "Sereia/Tritão", "Sílfide", "Suraggel (aggelus)", "Suraggel (sulfure)", "Trog"]
 TAMANHOS = ["Minúsculo", "Pequeno", "Médio", "Grande", "Enorme", "Colossal"]  # p. 106
+# Modificador de Furtividade por tamanho (Tabela 1-21, p. 107); o de manobras é o oposto
+FURTIVIDADE_TAMANHO = {"Minúsculo": 5, "Pequeno": 2, "Médio": 0, "Grande": -2, "Enorme": -5, "Colossal": -10}
 
 # Custo em PM de cada círculo (Tabela 4-1, p. 170)
 CUSTO_CIRCULO = {1: 1, 2: 3, 3: 6, 4: 10, 5: 15}
@@ -151,7 +153,14 @@ def bonus_pericia(sheet, key) -> int:
         bonus += bonus_treino(sheet["nivel"])
     if key in PERICIAS_ARMADURA:
         bonus += penalidade_armadura(sheet)
+    if key == "furtividade":  # menor se esconde melhor (Tabela 1-21, p. 107)
+        bonus += FURTIVIDADE_TAMANHO.get(sheet.get("tamanho"), 0)
     return bonus
+
+
+def pode_usar_pericia(sheet, key) -> bool:
+    """Perícia "somente treinada" só pode ser usada por quem é treinado nela (p. 114)."""
+    return key not in PERICIAS_TREINADAS or sheet["pericias"][key]["treinado"]
 
 
 def defesa(sheet) -> int:
@@ -176,9 +185,17 @@ def pv_max_classe(sheet):
 
 
 def pm_max_classe(sheet):
-    """PM por nível × nível (capítulo 1). None sem classe."""
+    """PM por nível × nível (capítulo 1). None sem classe.
+
+    Arcanista, bardo, clérigo e druida também somam o atributo-chave das magias ao total de PM
+    (p. 37, 44, 57 e 61); o do arcanista depende do caminho (bruxo e mago Int, feiticeiro Car)."""
     key = class_key(sheet)
-    return None if key is None else CLASSES[key][3] * sheet["nivel"]
+    if key is None:
+        return None
+    pm = CLASSES[key][3] * sheet["nivel"]
+    if CLASSES[key][4] is not None:
+        pm += attr(sheet, atributo_magia(sheet))
+    return pm
 
 
 def limite_morte(sheet) -> int:
@@ -206,9 +223,10 @@ def custo_magia(circulo) -> int:
 
 
 def recuperacao(sheet, condicao) -> int:
-    """PV e PM recuperados numa noite de descanso (p. 106): ½, 1, 2 ou 3 × nível (mínimo 1)."""
+    """PV e PM recuperados numa noite de descanso (p. 106): ½, 1, 2 ou 3 × nível.
+    Divisões arredondam para baixo, sem mínimo (p. 221): descanso ruim no 1º nível recupera 0."""
     mult = next(m for key, _, m in DESCANSOS if key == condicao)
-    return max(1, int(sheet["nivel"] * mult))
+    return int(sheet["nivel"] * mult)
 
 
 def descansar(sheet, condicao):
@@ -287,7 +305,10 @@ def nome_pericia(sheet, key) -> str:
     return PERICIA_NOME[key]
 
 
-def pericia_request(sheet, key) -> dict:
+def pericia_request(sheet, key):
+    """None quando a perícia é "somente treinada" e o personagem não é treinado (p. 114)."""
+    if not pode_usar_pericia(sheet, key):
+        return None
     return teste_request(bonus_pericia(sheet, key), nome_pericia(sheet, key))
 
 

@@ -158,3 +158,53 @@ def test_ameacas_de_ordem_e_tormenta_nao_se_confundem():
     assert systems.resources(t20) == [("PV", 20, 20, "#c0392b")]
     t20["pv"]["atual"] = 0
     assert systems.states(t20) == [("DERROTADO", True)]
+
+
+# ------------------------------------------------------------------ revisão contra o Jogo do Ano
+def test_somente_treinadas_pela_tabela_2_1():
+    # Tabela 2-1 (p. 115): Atuação também é somente treinada
+    assert tormenta.PERICIAS_TREINADAS == {"adestramento", "atuacao", "conhecimento", "guerra", "jogatina",
+                                           "ladinagem", "misticismo", "nobreza", "oficio", "oficio2", "pilotagem",
+                                           "religiao"}
+    assert tormenta.PERICIAS_ARMADURA == {"acrobacia", "furtividade", "ladinagem"}
+
+
+def test_pericia_somente_treinada_sem_treino_nao_rola():
+    s = ficha(pericias={"misticismo": {"treinado": True}})
+    assert tormenta.pericia_request(s, "atuacao") is None
+    assert tormenta.pericia_request(s, "misticismo")["label"] == "Misticismo"
+    assert tormenta.pericia_request(s, "diplomacia") is not None
+
+
+@pytest.mark.parametrize("classe, attrs, magia, pm", [
+    ("Arcanista", {"inteligencia": 4}, "", 6 * 3 + 4),          # bruxo/mago: Int (p. 37)
+    ("Arcanista", {"inteligencia": 4, "carisma": 2}, "carisma", 6 * 3 + 2),  # feiticeiro: Car
+    ("Bardo", {"carisma": 3}, "", 4 * 3 + 3),                     # p. 44
+    ("Clérigo", {"sabedoria": 2}, "", 5 * 3 + 2),                 # p. 57
+    ("Druida", {"sabedoria": 1}, "", 4 * 3 + 1),                  # p. 61
+    ("Guerreiro", {"sabedoria": 5}, "sabedoria", 3 * 3),          # não conjurador: não soma
+])
+def test_conjuradores_somam_o_atributo_chave_no_pm(classe, attrs, magia, pm):
+    s = ficha(classe=classe, nivel=3, atributos=attrs, magias={"atributo": magia})
+    assert s["pm"]["max"] == pm
+
+
+@pytest.mark.parametrize("tamanho, mod", [("Minúsculo", 5), ("Pequeno", 2), ("Médio", 0), ("Grande", -2),
+                                          ("Enorme", -5), ("Colossal", -10)])
+def test_tamanho_muda_furtividade(tamanho, mod):
+    s = ficha(tamanho=tamanho, atributos={"destreza": 2})
+    assert s["pericias"]["furtividade"]["bonus"] == 2 + mod
+    assert s["pericias"]["acrobacia"]["bonus"] == 2
+
+
+def test_descanso_arredonda_para_baixo_sem_minimo():
+    # p. 106 e 221: Helior (7º nível) recupera 3 ao relento; no 1º nível, 0
+    assert tormenta.recuperacao(ficha(nivel=7), "ruim") == 3
+    assert tormenta.recuperacao(ficha(nivel=1), "ruim") == 0
+    assert tormenta.recuperacao(ficha(nivel=7), "normal") == 7
+
+
+def test_cd_exemplo_do_livro():
+    # p. 173: feiticeira de 8º nível com Carisma 5 -> CD 19
+    s = ficha(classe="Arcanista", nivel=8, atributos={"carisma": 5}, magias={"atributo": "carisma"})
+    assert s["magias"]["cd"] == 19
