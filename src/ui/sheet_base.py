@@ -407,7 +407,7 @@ class BaseSheetView(ctk.CTkFrame):
             for c, ((width, expand), key) in enumerate(zip(columns, keys)):
                 if key == wrap_key:
                     continue
-                kind = "int" if key == "espacos" else "str"
+                kind = "int" if key in ("espacos", "quantidade") else "str"
                 before, after = affixes.get(key, (None, None))
                 if rolls and key in rolls:  # [d20 Teste] Luta: o rótulo é o próprio botão de rolar
                     self._roll_button(line, lambda f=rolls[key], i=idx: f(i), text=before or "",

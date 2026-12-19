@@ -1,6 +1,6 @@
 """Cria uma ficha nova (em branco) a partir do template.
 
-Uso: uv run main.py "Nome do Personagem" [caminho/saida.json] [--sistema dnd5e|ordem]
+Uso: uv run main.py "Nome do Personagem" [caminho/saida.json] [--sistema dnd5e|ordem|tormenta20]
 """
 import argparse
 import os

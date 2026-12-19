@@ -24,6 +24,19 @@ Sistemas suportados:
   - Itens, ataques e habilidades têm uma área de descrição com quebra de linha embaixo de cada um.
   - Rituais numa aba própria: elemento, círculo (o custo em PE sai da tabela da p. 119), execução, alcance, alvo, duração, resistência e dano. A DT de rituais fica no topo da aba.
   - **Rolar pela ficha:** o bônus de cada perícia é um botão, e cada ataque tem **Teste** e **Dano**. Shift+clique rola com +1d20 e Ctrl+clique com −1d20. O clique abre a janela de Dados (se estiver fechada) e rola, com o nome da perícia ou do ataque no histórico. No teste de ataque vale escrever `Luta`, `Luta +2`, `+5` ou o dado inteiro (`3d20+10`; na ficha do livro aparece como 3O+10).
+- **Tormenta20 (edição Jogo do Ano)**: segue a ficha oficial da Jambô, com as regras do livro básico calculadas sozinhas (páginas citadas em `src/tormenta.py`):
+  - Atributos são o próprio modificador (FOR 0, DES 4...), cada um com botão de rolar.
+  - Perícias = ½ nível + atributo + treino (+2 até o 6º nível, +4 do 7º ao 14º, +6 do 15º) + outros. A bolinha marca a perícia como treinada; o atributo de cada perícia pode ser trocado (poderes que usam outro atributo). As de **somente treinado** (★) mostram "—" e não rolam sem treino. Acrobacia, Furtividade e Ladinagem (✠) sofrem a penalidade de armadura e escudo. Dois Ofícios com nome.
+  - O tamanho dá bônus ou penalidade em Furtividade (Pequeno +2, Grande −2...; Tabela 1-21).
+  - PV e PM pela classe (as 14 do livro e o Frade, de Deuses de Arton): PV iniciais + CON no 1º nível e PV por nível + CON depois; PM por nível × nível. Arcanista, Bardo, Clérigo, Druida e Frade somam o atributo-chave de magia nos PM (o Arcanista usa INT; escreva "Arcanista (feiticeiro)" ou escolha CAR na aba Magias). Cada um tem PV/PM temporários e um campo de bônus. Com classe fora do livro, os máximos são digitados.
+  - Defesa = 10 + DES (dá para trocar o atributo ou tirar, para armadura pesada) + armadura + escudo + outros.
+  - Com 0 PV ou menos, a ficha mostra **SANGRANDO** e os PV podem ficar negativos; com −10 PV, ou com PV negativos iguais à metade dos PV totais se isso for mais baixo (30 PV: −15), **MORTO**. A barra lateral do mestre mostra os dois.
+  - **Descanso** recupera PV e PM iguais ao nível (ruim ½, normal, confortável ×2, luxuosa ×3; arredonda para baixo).
+  - Ataques com teste (`Luta +1`, `Pon +1`, `+7` ou `1d20+7`), dano (`1d6+DES` soma o atributo), crítico, tipo e alcance.
+  - Magias com círculo (o custo em PM sai sozinho: 1, 3, 6, 10, 15), escola, execução, alcance, área, duração e resistência. CD = 10 + ½ nível + atributo-chave (da classe ou escolhido).
+  - Inventário com quantidade e espaços, T$ e limite de carga (10 + 2 por ponto de FOR, ou −1 por ponto de FOR negativo, mais um bônus para poderes e itens). Acima do limite fica sobrecarregado (penalidade de armadura −5).
+  - Ainda não tem condições.
+- **Ameaças (Tormenta20, só do mestre):** ficha no formato dos blocos de criatura do livro (Jogo do Ano, p. 282-284, e Ameaças de Arton). Tem ND (1/4 a 20, S e S+) com a XP do desafio (ND × 1.000, p. 326), tipo, tamanho, papel (solo, lacaio, especial), Iniciativa, Percepção, sentidos, Defesa, Fortitude, Reflexos e Vontade, resistências, PV (com temporários) e PM, deslocamento, atributos (escreva `–` para um atributo nulo), perícias escritas (`Conhecimento +20, Intimidação +19`, cada uma vira um botão), equipamento e tesouro. As ações têm execução (padrão, movimento, completa, reação, livre ou passiva), custo em PM, ataque (`+17`), dano (`1d8+6`) e crítico, com botão de rolar. Os números podem ser digitados como no livro, com o travessão (`–5`). Como o livro não tem regra própria de morte para criaturas, vale a dos personagens: SANGRANDO com 0 PV e MORTO no limite.
 - **Ameaças (Ordem Paranormal, só do mestre):** ficha no formato do livro (p. 178-179). Tem VD, descritores, tamanho, Presença Perturbadora, PV com o limiar de machucado, Defesa, Percepção, Iniciativa, Fortitude, Reflexos e Vontade, resistências, vulnerabilidades, perícias, ações (padrão, movimento, completa, reação, livre) e habilidades. Os testes são escritos com o dado inteiro (`2d20+10`, `2d6+5 corte`; o 2O+10 do livro é convertido sozinho), e cada um tem botão de rolar. Ameaças não podem ser entregues a jogadores.
 - **Monstros (D&D 5e, só do mestre):** ficha no formato do bloco de estatísticas. O ND define o bônus de proficiência e o XP. Tem tamanho, tipo de criatura, tendência, CA com descrição, PV com fórmula (**Média** preenche os PV como nos livros), PV temporários, iniciativa, deslocamento, atributos com o teste de resistência embaixo de cada um (a bolinha soma a proficiência), perícias escritas (`Furtividade +6, Percepção`; sem número vale atributo + proficiência), sentidos, idiomas, vulnerabilidades, resistências, imunidades e Percepção passiva. As ações ficam em ordem de tipo (ação, ação bônus, reação, lendária), com ataque `+4` ou `DES` e dano `1d6+DES cortante`, e há um contador de ações lendárias. Monstros também não podem ser entregues a jogadores.
 
@@ -42,13 +55,13 @@ uv sync
 ```
 uv run dm.py
 ```
-Ao abrir, o mestre escolhe o sistema da sessão (D&D 5e ou Ordem Paranormal); todas as fichas da sessão seguem esse sistema, e fichas de outro sistema são recusadas. Para pular a pergunta: `uv run dm.py --sistema ordem`.
+Ao abrir, o mestre escolhe o sistema da sessão (D&D 5e, Ordem Paranormal ou Tormenta20); todas as fichas da sessão seguem esse sistema, e fichas de outro sistema são recusadas. Para pular a pergunta: `uv run dm.py --sistema ordem` (ou `dnd5e`, `tormenta20`).
 
 A barra lateral mostra o endereço que os jogadores devem digitar (ex.: `192.168.0.4:5000`). Na primeira vez, o Windows pergunta se o Python pode usar a rede: clique em **Permitir**, senão os outros PCs não conseguem conectar.
 
 - Quando um jogador conecta, ele aparece na lista. Clique nele para escolher o arquivo `.json` da ficha.
 - **Abrir ficha** abre um ou vários `.json` (Ctrl/Shift no explorador) para você ver e editar sem jogador.
-- **Nova ficha** cria uma ficha em branco do sistema da sessão. **Nova ameaça** (Ordem Paranormal) ou **Novo monstro** (D&D 5e) cria a ficha só do mestre (o explorador abre em `sheets/npcs`).
+- **Nova ficha** cria uma ficha em branco do sistema da sessão. **Nova ameaça** (Ordem Paranormal, Tormenta20) ou **Novo monstro** (D&D 5e) cria a ficha só do mestre (o explorador abre em `sheets/npcs`).
 - **Iniciativa** abre uma janela com todas as fichas abertas na barra lateral. **Rolar todos** rola a iniciativa de todo mundo e ordena (empate: maior bônus; depois agentes antes de ameaças). **Próximo turno** avança e conta as rodadas. Dá para digitar o valor à mão, rolar uma ficha só e adicionar nomes avulsos (ex.: "Filhote 2"). A iniciativa dos agentes aparece para a mesa; a das ameaças é privada (dá para desmarcar).
 - Tudo o que o mestre ou o jogador edita é salvo na hora no arquivo da ficha, no PC do mestre.
 

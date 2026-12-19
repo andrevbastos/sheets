@@ -16,7 +16,7 @@ from src.net.protocol import DEFAULT_PORT
 from src.net.server import DM_NAME, DNDServer
 from src.ui.dice_window import DiceWindow
 from src.ui.initiative_window import InitiativeWindow
-from src.sheet_io import SHEET_SYSTEM_DND5E, SYSTEMS, create_new_sheet, create_new_threat, load_sheet, save_sheet
+from src.sheet_io import SHEET_SYSTEM_DND5E, SYSTEMS, THREAT_TYPES, create_new_sheet, create_new_threat, load_sheet, save_sheet
 from src.ui.common import (BG, BORDER, BUTTON, BUTTON_HOVER, ERROR, OK, PANEL, PANEL_DARK, TEXT_DIM, TEXT_FAINT,
                            TEXT_MUTED, TITLE_FONT, WARN, UiDispatcher, allow_ctrl_c, bring_to_front,
                            install_click_defocus, update, update_bar)
@@ -160,7 +160,8 @@ class DMApp:
         buttons = ctk.CTkFrame(sidebar, fg_color="transparent")
         buttons.pack(fill=tk.X, padx=10)
         sheet_buttons = [("Abrir ficha", self.open_local_sheet), ("Nova ficha", self.create_sheet)]
-        sheet_buttons.append((self.threat_word.capitalize(), self.create_threat))
+        if self.system in THREAT_TYPES:
+            sheet_buttons.append((self.threat_word.capitalize(), self.create_threat))
         for text, command in sheet_buttons:
             ctk.CTkButton(buttons, text=text, fg_color=BUTTON, hover_color=BUTTON_HOVER, height=28, width=10,
                           command=command).pack(side=tk.LEFT, fill=tk.X, expand=True, padx=3)

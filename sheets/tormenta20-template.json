@@ -1,0 +1,249 @@
+{
+  "sistema": "tormenta20",
+  "nome": "{{nome_do_personagem}}",
+  "cor": "#c0392b",
+  "jogador": "",
+  "raca": "",
+  "origem": "",
+  "classe": "",
+  "divindade": "",
+  "deslocamento": "9m",
+  "proficiencias": "",
+  "tamanho": "Médio",
+  "nivel": 1,
+  "experiencia": 0,
+  "atributos": {
+    "for": 0,
+    "des": 0,
+    "con": 0,
+    "int": 0,
+    "sab": 0,
+    "car": 0
+  },
+  "pv": {
+    "max": 0,
+    "atual": 0,
+    "temp": 0,
+    "bonus": 0
+  },
+  "pm": {
+    "max": 0,
+    "atual": 0,
+    "temp": 0,
+    "bonus": 0
+  },
+  "defesa": {
+    "atributo": "des",
+    "armadura_nome": "",
+    "armadura": 0,
+    "armadura_penalidade": 0,
+    "escudo_nome": "",
+    "escudo": 0,
+    "escudo_penalidade": 0,
+    "outros": 0,
+    "total": 10,
+    "penalidade_total": 0
+  },
+  "pericias": {
+    "acrobacia": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "des",
+      "total": 0
+    },
+    "adestramento": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "car",
+      "total": 0
+    },
+    "atletismo": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "for",
+      "total": 0
+    },
+    "atuacao": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "car",
+      "total": 0
+    },
+    "cavalgar": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "des",
+      "total": 0
+    },
+    "conhecimento": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "int",
+      "total": 0
+    },
+    "cura": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "sab",
+      "total": 0
+    },
+    "diplomacia": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "car",
+      "total": 0
+    },
+    "enganacao": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "car",
+      "total": 0
+    },
+    "fortitude": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "con",
+      "total": 0
+    },
+    "furtividade": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "des",
+      "total": 0
+    },
+    "guerra": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "int",
+      "total": 0
+    },
+    "iniciativa": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "des",
+      "total": 0
+    },
+    "intimidacao": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "car",
+      "total": 0
+    },
+    "intuicao": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "sab",
+      "total": 0
+    },
+    "investigacao": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "int",
+      "total": 0
+    },
+    "jogatina": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "car",
+      "total": 0
+    },
+    "ladinagem": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "des",
+      "total": 0
+    },
+    "luta": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "for",
+      "total": 0
+    },
+    "misticismo": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "int",
+      "total": 0
+    },
+    "nobreza": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "int",
+      "total": 0
+    },
+    "oficio1": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "int",
+      "nome": "",
+      "total": 0
+    },
+    "oficio2": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "int",
+      "nome": "",
+      "total": 0
+    },
+    "percepcao": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "sab",
+      "total": 0
+    },
+    "pilotagem": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "des",
+      "total": 0
+    },
+    "pontaria": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "des",
+      "total": 0
+    },
+    "reflexos": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "des",
+      "total": 0
+    },
+    "religiao": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "sab",
+      "total": 0
+    },
+    "sobrevivencia": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "sab",
+      "total": 0
+    },
+    "vontade": {
+      "treinado": false,
+      "outros": 0,
+      "atributo": "sab",
+      "total": 0
+    }
+  },
+  "ataques": [],
+  "habilidades": [],
+  "magias": {
+    "atributo": "",
+    "lista": [],
+    "cd": null
+  },
+  "inventario": {
+    "itens": [],
+    "tibares": "",
+    "carga_outros": 0,
+    "espacos_usados": 0,
+    "limite_carga": 10
+  },
+  "descricao": {
+    "aparencia": "",
+    "anotacoes": ""
+  }
+}

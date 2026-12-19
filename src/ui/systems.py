@@ -4,12 +4,13 @@ Para adicionar um sistema novo: criar src/ui/<sistema>_sheet.py com uma classe
 SheetView(master, sheet, on_change) que tenha set_sheet(sheet), registrar aqui,
 e adicionar o template em src/sheet_io.SYSTEMS.
 """
-from src import dnd, ordem
-from src.ui import ameaca_sheet, dnd5e_sheet, monstro_sheet, ordem_sheet
+from src import dnd, ordem, tormenta
+from src.ui import ameaca_sheet, dnd5e_sheet, monstro_sheet, ordem_sheet, tormenta_ameaca_sheet, tormenta_sheet
 
 SYSTEMS = {
     dnd5e_sheet.SYSTEM: dnd5e_sheet.SheetView,
     ordem_sheet.SYSTEM: ordem_sheet.SheetView,
+    tormenta_sheet.SYSTEM: tormenta_sheet.SheetView,
 }
 
 
@@ -18,6 +19,8 @@ def make_sheet_view(master, sheet: dict, on_change=None, on_roll=None):
     system = sheet.get("sistema", dnd5e_sheet.SYSTEM)
     if ordem.is_ameaca(sheet):
         return ameaca_sheet.SheetView(master, sheet, on_change=on_change, on_roll=on_roll)
+    if tormenta.is_ameaca(sheet):
+        return tormenta_ameaca_sheet.SheetView(master, sheet, on_change=on_change, on_roll=on_roll)
     if dnd.is_monstro(sheet):
         return monstro_sheet.SheetView(master, sheet, on_change=on_change, on_roll=on_roll)
     view_class = SYSTEMS.get(system)
@@ -27,8 +30,8 @@ def make_sheet_view(master, sheet: dict, on_change=None, on_roll=None):
 
 
 def is_dm_only(sheet) -> bool:
-    """Ficha só do mestre (ameaça de Ordem, monstro de D&D): não vai para jogadores."""
-    return ordem.is_ameaca(sheet) or dnd.is_monstro(sheet)
+    """Ficha só do mestre (ameaça de Ordem ou de Tormenta20, monstro de D&D): não vai para jogadores."""
+    return ordem.is_ameaca(sheet) or dnd.is_monstro(sheet) or tormenta.is_ameaca(sheet)
 
 
 def states(sheet: dict):
@@ -38,6 +41,8 @@ def states(sheet: dict):
     if sheet.get("sistema") == ordem_sheet.SYSTEM:
         condicoes = ordem.condicoes_texto(sheet)
         return ordem.estados_texto(sheet) + ([(condicoes, False)] if condicoes else [])
+    if sheet.get("sistema") == tormenta.SYSTEM:
+        return tormenta.estados(sheet)
     c = sheet.get("combate", {})
     if not c.get("hp_max"):
         return []
@@ -59,6 +64,8 @@ def iniciativa_request(sheet: dict):
     """Pedido de rolagem de iniciativa da ficha (qualquer sistema)."""
     if sheet.get("sistema") == ordem_sheet.SYSTEM:
         return ordem.iniciativa_request(sheet)
+    if sheet.get("sistema") == tormenta.SYSTEM:
+        return tormenta.iniciativa_request(sheet)
     return dnd.iniciativa_request(sheet)
 
 
@@ -72,5 +79,8 @@ def resources(sheet: dict):
         return [(sigla, sheet.get(key, {}).get("atual", 0), sheet.get(key, {}).get("max", 0),
                  ordem_sheet.RESOURCE_COLORS[key])
                 for key, sigla in keys]
+    if sheet.get("sistema") == tormenta.SYSTEM:
+        return [(sigla, sheet[key]["atual"], sheet[key]["max"], tormenta_sheet.RESOURCE_COLORS[key])
+                for key, sigla in (("pv", "PV"), ("pm", "PM"))]
     combate = sheet.get("combate", {})
     return [("HP", combate.get("hp_atual", 0), combate.get("hp_max", 0), None)]

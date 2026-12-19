@@ -23,5 +23,6 @@ sheets/*.json
 !sheets/dnd-example.json
 !sheets/ordem-template.json
 !sheets/ordem-example.json
+!sheets/tormenta20-template.json
 
 .agents

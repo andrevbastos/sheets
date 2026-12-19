@@ -3,7 +3,7 @@ import json
 import os
 import tempfile
 
-from src import dnd, ordem
+from src import dnd, ordem, tormenta
 
 SHEET_SYSTEM_DND5E = dnd.SYSTEM
 SHEETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sheets")
@@ -12,6 +12,7 @@ SHEETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file
 SYSTEMS = {
     SHEET_SYSTEM_DND5E: ("D&D 5e", os.path.join(SHEETS_DIR, "dnd-template.json")),
     ordem.SYSTEM: ("Ordem Paranormal", os.path.join(SHEETS_DIR, "ordem-template.json")),
+    tormenta.SYSTEM: ("Tormenta20", os.path.join(SHEETS_DIR, "tormenta20-template.json")),
 }
 
 
@@ -50,7 +51,7 @@ def clean_placeholders(data, character_name: str):
 def create_new_sheet(character_name: str, template_path: str, output_path: str) -> dict:
     """Cria uma ficha limpa a partir do template, normaliza e salva em output_path.
 
-    `template_path` pode ser um caminho ou a chave de um sistema ("dnd5e", "ordem")."""
+    `template_path` pode ser um caminho ou a chave de um sistema ("dnd5e", "ordem", "tormenta20")."""
     if template_path in SYSTEMS:
         template_path = SYSTEMS[template_path][1]
     with open(template_path, "r", encoding="utf-8") as file:
@@ -60,11 +61,11 @@ def create_new_sheet(character_name: str, template_path: str, output_path: str) 
     return sheet
 
 
-THREAT_TYPES = {ordem.SYSTEM: ordem.TIPO_AMEACA, dnd.SYSTEM: dnd.TIPO_MONSTRO}  # ficha só do mestre
+THREAT_TYPES = {ordem.SYSTEM: ordem.TIPO_AMEACA, dnd.SYSTEM: dnd.TIPO_MONSTRO, tormenta.SYSTEM: tormenta.TIPO_AMEACA}  # ficha só do mestre
 
 
 def create_new_threat(name: str, output_path: str, system: str = ordem.SYSTEM) -> dict:
-    """Cria em branco a ficha só do mestre do sistema: ameaça (Ordem Paranormal) ou monstro (D&D 5e)."""
+    """Cria em branco a ficha só do mestre do sistema: ameaça (Ordem Paranormal, Tormenta20) ou monstro (D&D 5e)."""
     sheet = normalize_sheet({"sistema": system, "tipo": THREAT_TYPES[system], "nome": name})
     save_sheet(sheet, output_path)
     return sheet
@@ -81,7 +82,7 @@ def to_int(value, default: int = 0) -> int:
     if isinstance(value, float):
         return int(value)
     if isinstance(value, str):
-        text = value.strip().replace("+", "")
+        text = value.strip().replace("+", "").replace("–", "-").replace("−", "-")  # "–5" como nos livros
         try:
             return int(text)
         except ValueError:
@@ -121,4 +122,6 @@ def normalize_sheet(sheet: dict) -> dict:
     """Devolve uma cópia da ficha com os tipos certos e as regras do sistema já aplicadas."""
     if isinstance(sheet, dict) and sheet.get("sistema") == ordem.SYSTEM:
         return ordem.normalize(sheet, to_int, _clean_list)
+    if isinstance(sheet, dict) and sheet.get("sistema") == tormenta.SYSTEM:
+        return tormenta.normalize(sheet, to_int, to_bool, _clean_list)
     return dnd.normalize(sheet, to_int, to_bool, _clean_list)  # sem "sistema": fichas antigas eram de D&D
