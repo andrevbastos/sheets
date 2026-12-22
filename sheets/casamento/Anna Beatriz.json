@@ -157,6 +157,18 @@
       "dano": "1d3+2",
       "especial": "20, corpo a corpo, leve",
       "teste": "Luta"
+    },
+    {
+      "nome": "Canivete",
+      "teste": "Luta",
+      "dano": "1d6+1",
+      "especial": "20, corpo a corpo, leve"
+    },
+    {
+      "nome": "Martelo",
+      "teste": "Luta",
+      "dano": "1d6+2",
+      "especial": "20,corpo a corpo"
     }
   ],
   "habilidades": [
@@ -200,6 +212,24 @@
         "categoria": "I",
         "espacos": 1,
         "descricao": "Uma peça de vestuário que fornece +2 de Vontade."
+      },
+      {
+        "nome": "Martelo",
+        "categoria": "",
+        "espacos": 1,
+        "descricao": ""
+      },
+      {
+        "nome": "Cordas 2",
+        "categoria": "",
+        "espacos": 2,
+        "descricao": ""
+      },
+      {
+        "nome": "Canivete",
+        "categoria": "",
+        "espacos": 1,
+        "descricao": ""
       }
     ],
     "carga_max": 10,

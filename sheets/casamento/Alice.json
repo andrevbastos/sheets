@@ -18,17 +18,17 @@
   },
   "pv": {
     "max": 21,
-    "atual": 21,
+    "atual": 12,
     "bonus": 0
   },
   "pe": {
     "max": 10,
-    "atual": 10,
+    "atual": 8,
     "bonus": 0
   },
   "san": {
     "max": 20,
-    "atual": 20,
+    "atual": 15,
     "bonus": 0
   },
   "defesa": {
@@ -166,6 +166,12 @@
       "dano": "-",
       "especial": "Com uma ação de movimento, mira a luz da lanterna nos olhos de um ser em alcance curto. Ele fica ofuscado por 1 rodada, mas imune à lanterna pelo resto da cena.",
       "teste": "-"
+    },
+    {
+      "nome": "Pistola",
+      "dano": "1d12",
+      "especial": "18,curto",
+      "teste": "Pontaria"
     }
   ],
   "habilidades": [

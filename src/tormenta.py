@@ -11,6 +11,8 @@ import copy
 import re
 import unicodedata
 
+from src.numeros import arredondar, to_num
+
 SYSTEM = "tormenta20"
 
 # (chave, sigla, nome) — p. 17
@@ -132,8 +134,8 @@ def carga_max(sheet) -> int:
     return max(0, 10 + (2 * forca if forca >= 0 else forca))
 
 
-def espacos_usados(sheet) -> int:
-    return sum(item["espacos"] for item in sheet["inventario"]["itens"])
+def espacos_usados(sheet):
+    return arredondar(sum(item["espacos"] for item in sheet["inventario"]["itens"]))
 
 
 def sobrecarregado(sheet) -> bool:
@@ -457,8 +459,8 @@ def normalize(sheet: dict, to_int, to_bool, clean_list) -> dict:
 
     inv = s.get("inventario") if isinstance(s.get("inventario"), dict) else {}
     s["inventario"] = {
-        "dinheiro": max(0, to_int(inv.get("dinheiro"), 0)),
-        "itens": [{"nome": _texto(i.get("nome")), "espacos": max(0, to_int(i.get("espacos"), 1)),
+        "dinheiro": max(0, to_num(inv.get("dinheiro"), 0)),
+        "itens": [{"nome": _texto(i.get("nome")), "espacos": max(0, to_num(i.get("espacos"), 1)),
                    "descricao": _texto(i.get("descricao"))}
                   for i in clean_list(inv.get("itens")) if isinstance(i, dict)],
     }

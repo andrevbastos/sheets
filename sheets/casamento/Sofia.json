@@ -157,7 +157,7 @@
   "ataques": [
     {
       "nome": "Desarmado",
-      "dano": "1d3+1",
+      "dano": "1d3+3",
       "especial": "20, corpo-a-corpo, leve.",
       "teste": "Luta"
     },
@@ -208,6 +208,18 @@
         "categoria": "I",
         "espacos": 1,
         "descricao": "Este spray dispara um composto químico que causa dor e lacrimação. Você pode gastar uma ação padrão para atingir um ser adjacente. O ser fica cego por 1d4 rodadas (Fortitude DT 14 evita). A carga do spray dura dois usos."
+      },
+      {
+        "nome": "Bandoleira",
+        "categoria": "",
+        "espacos": 1,
+        "descricao": "Pegar outro equipamento sem gasto de ação bônus"
+      },
+      {
+        "nome": "Soco ingles",
+        "categoria": "",
+        "espacos": 1,
+        "descricao": ""
       }
     ],
     "carga_max": 5,

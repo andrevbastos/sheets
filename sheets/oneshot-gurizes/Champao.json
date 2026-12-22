@@ -1,0 +1,277 @@
+{
+  "sistema": "tormenta20",
+  "nome": "Raskol",
+  "nivel": 2,
+  "deslocamento": 9,
+  "tamanho": "Médio",
+  "cor": "#75d2ff",
+  "jogador": "champao",
+  "raca": "Humano",
+  "origem": "Artesão",
+  "classe": "Bucaneiro",
+  "divindade": "Arsenal",
+  "proficiencias": "Armas marciais, armas de fogo.",
+  "anotacoes": "",
+  "aparencia": "",
+  "experiencia": 0,
+  "atributos": {
+    "forca": {
+      "valor": 2
+    },
+    "destreza": {
+      "valor": 4
+    },
+    "constituicao": {
+      "valor": 0
+    },
+    "inteligencia": {
+      "valor": 1
+    },
+    "sabedoria": {
+      "valor": 0
+    },
+    "carisma": {
+      "valor": 4
+    }
+  },
+  "pericias": {
+    "acrobacia": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 7
+    },
+    "adestramento": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "atletismo": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 3
+    },
+    "atuacao": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 7
+    },
+    "cavalgar": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "conhecimento": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "cura": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 1
+    },
+    "diplomacia": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "enganacao": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 7
+    },
+    "fortitude": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 1
+    },
+    "furtividade": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "guerra": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "iniciativa": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 7
+    },
+    "intimidacao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "intuicao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 1
+    },
+    "investigacao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "jogatina": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 7
+    },
+    "ladinagem": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "luta": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 5
+    },
+    "misticismo": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "nobreza": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "oficio": {
+      "treinado": true,
+      "outros": 0,
+      "nome": "Armas",
+      "bonus": 4
+    },
+    "oficio2": {
+      "treinado": false,
+      "outros": 0,
+      "nome": "",
+      "bonus": 2
+    },
+    "percepcao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 1
+    },
+    "pilotagem": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "pontaria": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 7
+    },
+    "reflexos": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 7
+    },
+    "religiao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 1
+    },
+    "sobrevivencia": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 1
+    },
+    "vontade": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 1
+    }
+  },
+  "pv": {
+    "atual": 20,
+    "max": 20,
+    "bonus": 0,
+    "temp": 0
+  },
+  "pm": {
+    "atual": 6,
+    "max": 6,
+    "bonus": 0,
+    "temp": 0
+  },
+  "estabilizado": false,
+  "defesa": {
+    "armadura": 0,
+    "escudo": 0,
+    "outros": 2,
+    "penalidade": 0,
+    "descricao": "",
+    "total": 16
+  },
+  "ataques": [
+    {
+      "nome": "Desarmado",
+      "ataque": "Luta",
+      "dano": "1d3+FOR",
+      "critico": "20",
+      "descricao": "Corpo-a-corpo"
+    },
+    {
+      "nome": "Pistola",
+      "ataque": "Pontaria",
+      "dano": "2d6+6",
+      "critico": "19/3x",
+      "descricao": "Perfuração; curto; disparo (gasta 1 bala). Recarregar: ação padrão."
+    }
+  ],
+  "magias": {
+    "atributo": "",
+    "cd_outros": 0,
+    "lista": [],
+    "cd": null
+  },
+  "poderes": [
+    {
+      "nome": "Estilo de Disparo",
+      "origem": "Raça",
+      "detalhes": "Se estiver usando uma arma de disparo, você soma sua Destreza nas rolagens de dano."
+    },
+    {
+      "nome": "Audácia",
+      "origem": "Classe",
+      "detalhes": "Quando faz um teste de perícia, você pode gastar 2 PM para somar seu Carisma no teste. Você não pode usar esta habilidade em testes de ataque."
+    },
+    {
+      "nome": "Insolência",
+      "origem": "Classe",
+      "detalhes": "Você soma seu Carisma na Defesa, limitado pelo seu nível. Esta habilidade exige liberdade de movimentos; você não pode usá-la se estiver de armadura pesada ou na condição imóvel."
+    },
+    {
+      "nome": "Sortudo",
+      "origem": "Origem",
+      "detalhes": "Você pode gastar 3 PM para rolar novamente um teste recém realizado (apenas uma vez por teste)."
+    },
+    {
+      "nome": "Evasão",
+      "origem": "Classe",
+      "detalhes": "Quando sofre um efeito que permite um teste de Reflexos para reduzir o dano à metade, você não sofre dano algum se passar. Você ainda sofre dano normal se falhar no teste de Reflexos. Esta habilidade exige liberdade de movimentos; você não pode usá-la se estiver de armadura pesada ou na condição imóvel."
+    },
+    {
+      "nome": "Pistoleiro",
+      "origem": "Classe",
+      "detalhes": "Você recebe proficiência com armas de fogo e +2 nas rolagens de dano com essas armas."
+    },
+    {
+      "nome": "Sangue de Ferro",
+      "origem": "Divindade",
+      "detalhes": "Você pode pagar 3 PM para receber +2 em rolagens de dano e redução de dano 5 até o fim da cena."
+    }
+  ],
+  "inventario": {
+    "dinheiro": 0,
+    "itens": [],
+    "carga_max": 14,
+    "espacos_usados": 0
+  }
+}

@@ -83,6 +83,7 @@ class SheetView(BaseSheetView):
                     placeholder="Nome do personagem", height=36).pack(side=tk.LEFT, padx=14, pady=8)
         right = ctk.CTkFrame(header, fg_color="transparent")
         right.pack(side=tk.RIGHT, padx=14)
+        self._color_button(right).pack(side=tk.RIGHT, padx=(12, 0))
         self._caption(right, "JOGADOR").pack(side=tk.LEFT, padx=(0, 6))
         self._field(right, ("jogador",), width=160).pack(side=tk.LEFT)
         title = ctk.CTkLabel(right, text="", font=ctk.CTkFont(size=12), text_color=TEXT_DIM)

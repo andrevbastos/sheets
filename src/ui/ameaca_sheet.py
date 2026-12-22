@@ -42,6 +42,7 @@ class SheetView(ordem_sheet.SheetView):
                     placeholder="Nome da ameaça", height=36).pack(side=tk.LEFT, padx=14, pady=8)
         right = ctk.CTkFrame(header, fg_color="transparent")
         right.pack(side=tk.RIGHT, padx=14)
+        self._color_button(right).pack(side=tk.RIGHT, padx=(12, 0))
         self._caption(right, "DESCRITORES").pack(side=tk.LEFT, padx=(0, 6))
         self._field(right, ("descritores",), width=170, placeholder="Sangue, Criatura").pack(side=tk.LEFT)
         self._option(right, ("tamanho",), ordem.TAMANHOS, width=100).pack(side=tk.LEFT, padx=(8, 0))

@@ -22,7 +22,7 @@
   "defesa": 18,
   "pv": {
     "max": 50,
-    "atual": 50
+    "atual": 5
   },
   "resistencias": "Fase 1: corte, impacto e perfuração 5, Morte 10. Fase 2: balístico, impacto e perfuração 5, Sangue 10",
   "vulnerabilidades": "Fase 1: vulnerável a Energia; \nFase 2: vulnerável a Morte",
@@ -105,5 +105,8 @@
     "personalidade": "Protetora da ninhada e paciente até a eclosão; depois, faminta e frenética.",
     "historico": "VD 60 com filhotes e fase 2. Antiga Viúva. Base: Aracnasita (p. 208–209), reduzida para 5 agentes NEX 10%. A casca de Lodo da Morte guarda uma ninhada de Sangue.",
     "objetivo": "Proteger a ninhada até eclodir; depois, alimentar-se e alimentá-la."
-  }
+  },
+  "condicoes": [
+    "cego"
+  ]
 }

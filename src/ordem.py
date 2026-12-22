@@ -7,6 +7,8 @@ import copy
 import re
 import unicodedata
 
+from src.numeros import arredondar, to_num
+
 SYSTEM = "ordem"
 
 ATRIBUTOS = [("agi", "AGI", "Agilidade"), ("for", "FOR", "Força"), ("int", "INT", "Intelecto"),
@@ -235,8 +237,8 @@ def carga_absoluta(sheet) -> int:
     return 2 * sheet.get("inventario", {}).get("carga_max", carga_maxima(sheet))
 
 
-def espacos_usados(sheet) -> int:
-    return sum(item.get("espacos", 0) for item in sheet.get("inventario", {}).get("itens", []))
+def espacos_usados(sheet):
+    return arredondar(sum(item.get("espacos", 0) for item in sheet.get("inventario", {}).get("itens", [])))
 
 
 def sobrecarregado(sheet) -> bool:
@@ -595,7 +597,7 @@ def normalize(sheet: dict, to_int, clean_list) -> dict:
         "pontos_prestigio": max(0, to_int(inv.get("pontos_prestigio"), 0)),
         "itens": [
             {"nome": str(i.get("nome") or ""), "categoria": str(i.get("categoria") or ""),
-             "espacos": max(0, to_int(i.get("espacos"), 0)), "descricao": str(i.get("descricao") or "")}
+             "espacos": max(0, to_num(i.get("espacos"), 0)), "descricao": str(i.get("descricao") or "")}
             for i in clean_list(inv.get("itens")) if isinstance(i, dict)
         ],
     }

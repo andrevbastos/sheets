@@ -103,7 +103,7 @@ def to_int(value, default: int = 0) -> int:
     if isinstance(value, float):
         return int(value)
     if isinstance(value, str):
-        text = value.strip().replace("+", "")
+        text = value.strip().replace("+", "").replace("–", "-").replace("−", "-")  # "–5" como nos livros
         try:
             return int(text)
         except ValueError:

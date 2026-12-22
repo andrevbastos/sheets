@@ -49,6 +49,7 @@ class SheetView(BaseSheetView):
                     placeholder="Nome da ameaça", height=36).pack(side=tk.LEFT)
         right = ctk.CTkFrame(top, fg_color="transparent")
         right.pack(side=tk.RIGHT)
+        self._color_button(right).pack(side=tk.RIGHT, padx=(12, 0))
         self._caption(right, "ND").pack(side=tk.LEFT, padx=(0, 4))
         self._option(right, ("nd",), tormenta.NDS, width=62).pack(side=tk.LEFT)
         tier = ctk.CTkLabel(right, text="", font=ctk.CTkFont(size=12, weight="bold"), text_color=TEXT_DIM)

@@ -1,0 +1,83 @@
+{
+  "sistema": "tormenta20",
+  "tipo": "ameaca",
+  "nome": "Cocatriz",
+  "cor": "#a83a2e",
+  "nd": "3",
+  "tamanho": "Pequeno",
+  "criatura": "Monstro",
+  "iniciativa": 10,
+  "percepcao": 4,
+  "sentidos": "visão no escuro",
+  "defesa": 22,
+  "resistencias": {
+    "fortitude": 9,
+    "reflexos": 13,
+    "vontade": 5
+  },
+  "imunidades": "Evasão",
+  "pv": {
+    "atual": 60,
+    "max": 60,
+    "bonus": 0,
+    "temp": 0
+  },
+  "pm": {
+    "atual": 0,
+    "max": 0,
+    "bonus": 0,
+    "temp": 0
+  },
+  "deslocamento": "6m, voo 12m",
+  "cd": 19,
+  "atributos": {
+    "forca": {
+      "valor": 0
+    },
+    "destreza": {
+      "valor": 5
+    },
+    "constituicao": {
+      "valor": 1
+    },
+    "inteligencia": {
+      "valor": -5
+    },
+    "sabedoria": {
+      "valor": 1
+    },
+    "carisma": {
+      "valor": -2
+    }
+  },
+  "pericias": "",
+  "ataques": [
+    {
+      "tipo": "Corpo a corpo",
+      "nome": "Bicada",
+      "ataque": "+14",
+      "vezes": 1,
+      "dano": "2d4+8",
+      "critico": "",
+      "descricao": "Perfuração. Se causar dano: Bicada Petrificante (Fort CD 19)."
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "Bicada Petrificante",
+      "descricao": "Uma criatura que sofra dano da bicada fica lenta (Fort CD 19 evita). Se já estiver lenta, fica petrificada permanentemente. Efeitos que removem paralisia revertem a petrificação."
+    },
+    {
+      "nome": "Evasão",
+      "descricao": "Quando sofre um efeito que permite teste de Reflexos para reduzir o dano à metade, não sofre dano algum se passar."
+    },
+    {
+      "nome": "Voo de Galinha",
+      "descricao": "Só percorre curtas distâncias voando; sempre termina o movimento sobre o chão ou outra superfície firme."
+    }
+  ],
+  "equipamento": "",
+  "tesouro": "1d4–1 ovos de cocatriz",
+  "descricao": "Clareira central.\n\nParece um galo grande e muito feio, com duas ou três caudas escamadas de serpente e olhos vermelhos.\n\nTática: bica quem chegar mais perto e usa voos curtos para passar por cima da linha de frente.\n\nBase: Ameaças de Arton, p. 199, sem mudanças.",
+  "patamar": "Iniciante"
+}

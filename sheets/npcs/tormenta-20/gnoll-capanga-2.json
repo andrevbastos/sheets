@@ -1,0 +1,84 @@
+{
+  "sistema": "tormenta20",
+  "tipo": "ameaca",
+  "nome": "Gnoll Capanga 2",
+  "cor": "#8a6a3a",
+  "nd": "1/2",
+  "tamanho": "Médio",
+  "criatura": "Humanoide (gnoll)",
+  "iniciativa": 3,
+  "percepcao": 3,
+  "sentidos": "faro",
+  "defesa": 14,
+  "resistencias": {
+    "fortitude": 5,
+    "reflexos": 3,
+    "vontade": 0
+  },
+  "imunidades": "",
+  "pv": {
+    "atual": 8,
+    "max": 8,
+    "bonus": 0,
+    "temp": 0
+  },
+  "pm": {
+    "atual": 0,
+    "max": 0,
+    "bonus": 0,
+    "temp": 0
+  },
+  "deslocamento": "9m (6q)",
+  "cd": 14,
+  "atributos": {
+    "forca": {
+      "valor": 3
+    },
+    "destreza": {
+      "valor": 1
+    },
+    "constituicao": {
+      "valor": 3
+    },
+    "inteligencia": {
+      "valor": -1
+    },
+    "sabedoria": {
+      "valor": 1
+    },
+    "carisma": {
+      "valor": -1
+    }
+  },
+  "pericias": "Sobrevivência +5",
+  "ataques": [
+    {
+      "tipo": "Corpo a corpo",
+      "nome": "Espada curta",
+      "ataque": "+9",
+      "vezes": 1,
+      "dano": "1d6+3",
+      "critico": "19",
+      "descricao": "Perfuração. Ataca com a espada e com a mordida."
+    },
+    {
+      "tipo": "Corpo a corpo",
+      "nome": "Mordida",
+      "ataque": "+9",
+      "vezes": 1,
+      "dano": "1d6+3",
+      "critico": "",
+      "descricao": "Perfuração. Junto com a espada curta."
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "Bote (Completa)",
+      "descricao": "Faz uma investida e ataca com a espada curta e a mordida. Os dois ataques recebem o +2 da investida, mas devem ser feitos contra a mesma criatura."
+    }
+  ],
+  "equipamento": "Armadura de couro, escudo leve, espada curta",
+  "tesouro": "Metade",
+  "descricao": "Sala cima direita: 4 Capangas + 1 Saqueador (encontro de ND 3).\n\nTática: abre com o Bote e flanqueia (+2 no ataque) enquanto o Saqueador atira do alto. Gnolls se rendem quando a luta vira e sempre aceitam a rendição do inimigo.\n\nBase: Ameaças de Arton, p. 115-116, sem mudanças.",
+  "patamar": "Iniciante"
+}

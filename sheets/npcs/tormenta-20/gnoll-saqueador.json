@@ -1,0 +1,97 @@
+{
+  "sistema": "tormenta20",
+  "tipo": "ameaca",
+  "nome": "Gnoll Saqueador",
+  "cor": "#b07a2a",
+  "nd": "1",
+  "tamanho": "Médio",
+  "criatura": "Humanoide (gnoll)",
+  "iniciativa": 5,
+  "percepcao": 4,
+  "sentidos": "faro",
+  "defesa": 15,
+  "resistencias": {
+    "fortitude": 7,
+    "reflexos": 7,
+    "vontade": 1
+  },
+  "imunidades": "",
+  "pv": {
+    "atual": 15,
+    "max": 15,
+    "bonus": 0,
+    "temp": 0
+  },
+  "pm": {
+    "atual": 0,
+    "max": 0,
+    "bonus": 0,
+    "temp": 0
+  },
+  "deslocamento": "9m (6q)",
+  "cd": 15,
+  "atributos": {
+    "forca": {
+      "valor": 3
+    },
+    "destreza": {
+      "valor": 2
+    },
+    "constituicao": {
+      "valor": 3
+    },
+    "inteligencia": {
+      "valor": -2
+    },
+    "sabedoria": {
+      "valor": 1
+    },
+    "carisma": {
+      "valor": -1
+    }
+  },
+  "pericias": "",
+  "ataques": [
+    {
+      "tipo": "Corpo a corpo",
+      "nome": "Lança",
+      "ataque": "+10",
+      "vezes": 1,
+      "dano": "1d6+4",
+      "critico": "",
+      "descricao": "Perfuração. Ataca com a lança e com a mordida."
+    },
+    {
+      "tipo": "Corpo a corpo",
+      "nome": "Mordida",
+      "ataque": "+10",
+      "vezes": 1,
+      "dano": "1d6+4",
+      "critico": "",
+      "descricao": "Perfuração. Junto com a lança."
+    },
+    {
+      "tipo": "À distância",
+      "nome": "Besta leve",
+      "ataque": "+9",
+      "vezes": 1,
+      "dano": "1d8+3",
+      "critico": "19",
+      "descricao": "Perfuração, alcance médio. Recarregar gasta uma ação de movimento."
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "Posição elevada",
+      "descricao": "No canto alto da sala recebe +2 nos testes de ataque (não incluído no +9)."
+    },
+    {
+      "nome": "Atirar no meio da briga",
+      "descricao": "Contra um alvo em combate corpo a corpo sofre –5 no teste de ataque, a menos que o mestre dispense (não incluído no +9)."
+    }
+  ],
+  "equipamento": "Besta leve, virotes x20, lança",
+  "tesouro": "Metade",
+  "descricao": "Sala cima direita: 4 Capangas + 1 Saqueador (encontro de ND 3).\n\nTática: fica no canto alto, atirando por cima dos Capangas. Cada turno: ação padrão para atirar, movimento para recarregar, por isso quase não sai do lugar. Só usa a lança e a mordida se alguém subir até ele.\n\nBase: Ameaças de Arton, p. 116. Mudança: besta leve (1d8, 19) no lugar do arco curto (1d6, x3).",
+  "patamar": "Iniciante"
+}

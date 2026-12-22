@@ -1,0 +1,319 @@
+{
+  "sistema": "tormenta20",
+  "nome": "Enzo",
+  "nivel": 2,
+  "deslocamento": 9,
+  "tamanho": "Médio",
+  "cor": "#8080c0",
+  "jogador": "quarelo",
+  "raca": "Dahllan",
+  "origem": "Eremita",
+  "classe": "Paladino",
+  "divindade": "Tenebra",
+  "proficiencias": "Armas marciais, armaduras pesadas e escudos.",
+  "anotacoes": "",
+  "aparencia": "",
+  "experiencia": 0,
+  "atributos": {
+    "forca": {
+      "valor": 1
+    },
+    "destreza": {
+      "valor": 1
+    },
+    "constituicao": {
+      "valor": 2
+    },
+    "inteligencia": {
+      "valor": -1
+    },
+    "sabedoria": {
+      "valor": 2
+    },
+    "carisma": {
+      "valor": 4
+    }
+  },
+  "pericias": {
+    "acrobacia": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "adestramento": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "atletismo": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "atuacao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "cavalgar": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "conhecimento": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 0
+    },
+    "cura": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 5
+    },
+    "diplomacia": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 7
+    },
+    "enganacao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "fortitude": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 3
+    },
+    "furtividade": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "guerra": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 0
+    },
+    "iniciativa": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "intimidacao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "intuicao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 3
+    },
+    "investigacao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 0
+    },
+    "jogatina": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 5
+    },
+    "ladinagem": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "luta": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 4
+    },
+    "misticismo": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 0
+    },
+    "nobreza": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 0
+    },
+    "oficio": {
+      "treinado": false,
+      "outros": 0,
+      "nome": "",
+      "bonus": 0
+    },
+    "oficio2": {
+      "treinado": false,
+      "outros": 0,
+      "nome": "",
+      "bonus": 0
+    },
+    "percepcao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 3
+    },
+    "pilotagem": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "pontaria": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "reflexos": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "religiao": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 5
+    },
+    "sobrevivencia": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 3
+    },
+    "vontade": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 5
+    }
+  },
+  "pv": {
+    "atual": 29,
+    "max": 29,
+    "bonus": 0,
+    "temp": 0
+  },
+  "pm": {
+    "atual": 10,
+    "max": 10,
+    "bonus": 4,
+    "temp": 0
+  },
+  "estabilizado": false,
+  "defesa": {
+    "armadura": 0,
+    "escudo": 0,
+    "outros": 0,
+    "penalidade": 0,
+    "descricao": "",
+    "total": 11
+  },
+  "ataques": [
+    {
+      "nome": "Desarmado",
+      "ataque": "Luta",
+      "dano": "1d3+FOR",
+      "critico": "20",
+      "descricao": "Corpo-a-corpo"
+    },
+    {
+      "nome": "Golpe Divino",
+      "ataque": "Luta +4",
+      "dano": "1d8",
+      "critico": "20",
+      "descricao": "2 PM; junto de um ataque corpo a corpo (+CAR no ataque). Role o 1d8 e some ao dano do ataque normal."
+    },
+    {
+      "nome": "Carícia Sombria",
+      "ataque": "-",
+      "dano": "2d6",
+      "critico": "-",
+      "descricao": "1 PM, ação padrão; toque; trevas; Fortitude CD 13 reduz à metade. Enzo recupera metade do dano causado. Cura mortos-vivos."
+    },
+    {
+      "nome": "Cura pelas Mãos",
+      "ataque": "-",
+      "dano": "1d8+1",
+      "critico": "-",
+      "descricao": "Cura. Ação de movimento; toque; 1 PM (0 PM em aliado). Fere mortos-vivos."
+    }
+  ],
+  "magias": {
+    "atributo": "sabedoria",
+    "cd_outros": 0,
+    "lista": [
+      {
+        "nome": "Controlar Plantas",
+        "circulo": 1,
+        "escola": "",
+        "descricao": "Padrão; curto; quadrado com 9m de lado; cena; Reflexos anula.\n\nEsta magia só pode ser lançada em uma área com vegetação. As plantas se enroscam nas criaturas da área. Aquelas que falharem na resistência ficam enredadas. Uma vítima pode se libertar com uma ação padrão e um teste de Acrobacia ou Atletismo. Além disso, a área é considerada terreno difícil. No início de seus turnos, a vegetação tenta enredar novamente qualquer criatura na área, exigindo um novo teste de Reflexos.\n\nTruque: \nMuda a área para alvo de 1 planta e a resistência para nenhuma. Em vez do normal, você pode fazer a\nplanta se mover como se fosse animada. Ela não pode causar dano ou atrapalhar a concentração de um conjurador.\n\n+1 PM: \nMuda a duração para instantânea. Em vez do normal, as plantas na área diminuem, como se tivessem sido podadas. Terreno difícil muda para terreno normal e não fornece camuflagem. Esse efeito dissipa o uso normal de Controlar Plantas. Além do normal, criaturas que falhem na resistência também ficam\nimóveis.\n\n+2 PM:\nMuda o alcance para pessoal, a área para você e a resistência para nenhuma. Em vez do normal, você consegue se comunicar com plantas, que começam com atitude prestativa em relação a você. Além disso, você pode fazer testes de Diplomacia com plantas. Em geral, plantas têm uma percepção limitada de seus arredores e normalmente fornecem respostas simplórias.",
+        "custo": 1
+      }
+    ],
+    "cd": 13
+  },
+  "poderes": [
+    {
+      "nome": "Amigo das Plantas",
+      "origem": "Raça",
+      "detalhes": "Você pode lançar a magia Controlar Plantas (atributo-chave Sabedoria). Caso aprenda novamente essa magia, seu custo diminui em um 1 PM."
+    },
+    {
+      "nome": "Armadura de Allihanna",
+      "origem": "Raça",
+      "detalhes": "Você pode gastar uma ação de movimento e 1 PM para transformar sua pele em casca de árvore, recebendo +2 na Defesa até o fim da cena."
+    },
+    {
+      "nome": "Empatia Selvagem",
+      "origem": "Raça",
+      "detalhes": "Você pode se comunicar com animais por meio de linguagem corporal e vocalizações. Você pode usar Adestramento para mudar atitude e persuasão com animais. Caso receba esta habilidade novamente,\nrecebe +2 em Adestramento."
+    },
+    {
+      "nome": "Abençoado",
+      "origem": "Classe",
+      "detalhes": "Você soma seu Carisma no seu total de pontos de mana no 1o nível. Além disso, torna-se devoto de um deus disponível para paladinos. Ao contrário de devotos normais, você recebe dois poderes concedidos por se tornar devoto, em vez de apenas um."
+    },
+    {
+      "nome": "Código do Herói",
+      "origem": "Classe",
+      "detalhes": "Herói. Você deve sempre manter sua palavra e nunca pode recusar um pedido de ajuda de alguém inocente. Além disso, nunca pode mentir, trapacear ou roubar. Se violar o código, você perde todos os seus PM e só pode recuperá-los a partir do próximo dia."
+    },
+    {
+      "nome": "Golpe Divino",
+      "origem": "Classe",
+      "detalhes": "Quando faz um ataque corpo a corpo, você pode gastar 2 PM para desferir um golpe destruidor. Você soma seu Carisma no teste de ataque e +1d8 na rolagem de dano."
+    },
+    {
+      "nome": "Cura pelas Mãos",
+      "origem": "Classe",
+      "detalhes": "Você pode gastar uma ação de movimento e 1 PM para curar 1d8+1 pontos de vida de um alvo em alcance corpo a corpo (incluindo você). Esta habilidade pode causar dano de luz a mortos-vivos, exigindo um ataque desarmado."
+    },
+    {
+      "nome": "Virtude Paladinesca: Caridade",
+      "origem": "Classe",
+      "detalhes": "O custo de suas habilidades de paladino que tenham um aliado como alvo é reduzido em –1 PM."
+    },
+    {
+      "nome": "Carícia Sombria",
+      "origem": "Divindade",
+      "detalhes": "Você pode gastar 1 PM e uma ação padrão para cobrir sua mão com energia negativa e tocar uma\ncriatura em alcance corpo a corpo. A criatura sofre 2d6 pontos de dano de trevas (Fortitude CD Sab\nreduz à metade) e você recupera PV iguais à metade do dano causado."
+    },
+    {
+      "nome": "Visão nas Trevas",
+      "origem": "Divindade",
+      "detalhes": "Você enxerga perfeitamente no escuro, incluindo em magias de escuridão."
+    },
+    {
+      "nome": "Busca Interior",
+      "origem": "Origem",
+      "detalhes": "Quando você e seus companheiros estão diante de um mistério, incapazes de prosseguir, você pode\ngastar 1 PM para meditar sozinho durante algum tempo e receber uma dica do mestre."
+    }
+  ],
+  "inventario": {
+    "dinheiro": 0,
+    "itens": [],
+    "carga_max": 12,
+    "espacos_usados": 0
+  }
+}

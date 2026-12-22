@@ -1,0 +1,110 @@
+{
+  "sistema": "tormenta20",
+  "tipo": "ameaca",
+  "nome": "T'peel 1",
+  "cor": "#4f8fa8",
+  "nd": "1",
+  "tamanho": "Minúsculo",
+  "criatura": "Espírito (elemental)",
+  "iniciativa": 5,
+  "percepcao": 1,
+  "sentidos": "visão no escuro",
+  "defesa": 10,
+  "resistencias": {
+    "fortitude": 5,
+    "reflexos": 10,
+    "vontade": 1
+  },
+  "imunidades": "Imunidade a acertos críticos, atordoado, caído, cansaço, efeitos de metabolismo, eletricidade e paralisia. Redução de dano 5/mágico (ignora 5 de dano de armas não mágicas). Vulnerabilidade a ácido.",
+  "pv": {
+    "atual": 12,
+    "max": 12,
+    "bonus": 0,
+    "temp": 0
+  },
+  "pm": {
+    "atual": 0,
+    "max": 0,
+    "bonus": 0,
+    "temp": 0
+  },
+  "deslocamento": "voo 9m (6q)",
+  "cd": 15,
+  "atributos": {
+    "forca": {
+      "valor": 0
+    },
+    "destreza": {
+      "valor": 4
+    },
+    "constituicao": {
+      "valor": 2
+    },
+    "inteligencia": {
+      "valor": -2
+    },
+    "sabedoria": {
+      "valor": 0
+    },
+    "carisma": {
+      "valor": -1
+    }
+  },
+  "pericias": "Ladinagem +7",
+  "ataques": [
+    {
+      "tipo": "Corpo a corpo",
+      "nome": "Brisa agressiva",
+      "ataque": "+11",
+      "vezes": 1,
+      "dano": "2d4+9",
+      "critico": "",
+      "descricao": "Corte. Se acertar, usa …E o Vento Levou (desarmar)."
+    },
+    {
+      "tipo": "À distância",
+      "nome": "Prato arremessado",
+      "ataque": "+11",
+      "vezes": 1,
+      "dano": "2d4+9",
+      "critico": "",
+      "descricao": "Corte, alcance curto."
+    },
+    {
+      "tipo": "À distância",
+      "nome": "Tijolo arremessado",
+      "ataque": "+11",
+      "vezes": 1,
+      "dano": "2d4+9",
+      "critico": "",
+      "descricao": "Impacto, alcance curto."
+    },
+    {
+      "tipo": "À distância",
+      "nome": "Incensário arremessado",
+      "ataque": "+11",
+      "vezes": 1,
+      "dano": "2d4+9",
+      "critico": "",
+      "descricao": "Impacto, alcance curto."
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "Um ataque por rodada",
+      "descricao": "Brisa agressiva ou um objeto arremessado, à escolha. Os três objetos têm os números da Lufada Cortante do livro; só mudam a aparência e o tipo de dano."
+    },
+    {
+      "nome": "Corpo Eólico",
+      "descricao": "Atravessa qualquer fresta por onde o ar passaria. Armas não mágicas o atingem, mas ele ignora 5 pontos do dano delas."
+    },
+    {
+      "nome": "…E o Vento Levou (Livre)",
+      "descricao": "Quando acerta um ataque de brisa agressiva, usa a manobra desarmar (teste +11, oposto). Se desarmar a vítima, prende a arma em seu redemoinho. Recuperar a arma exige vencer um teste de desarmar contra o t'peel."
+    }
+  ],
+  "equipamento": "Pratos, tijolos e incensários girando no redemoinho",
+  "tesouro": "Metade (role novamente itens de mais de 2 espaços) e 1 dose de éter elemental (eletricidade) (CD 16 para extrair).",
+  "descricao": "Sala baixo direita: 2 T'peel (encontro de ND 3).\n\nRedemoinho invisível; o que se vê é a coleção que ele carrega: pratos, tijolos e incensários.\n\nTática: um fica à distância arremessando objetos, o outro chega perto para desarmar com a brisa agressiva. Anote aqui as armas presas:\n\nBase: Ameaças de Arton, p. 92. Mudanças: a Lufada Cortante virou objetos arremessados; RD 5/mágico no lugar da imunidade a armas não mágicas.",
+  "patamar": "Iniciante"
+}

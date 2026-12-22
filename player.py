@@ -4,6 +4,7 @@ Uso: uv run player.py
 """
 import json
 import os
+import sys
 import tkinter as tk
 from tkinter import messagebox
 
@@ -18,7 +19,9 @@ from src.ui.common import (BG, BORDER, BUTTON, BUTTON_HOVER, ERROR, OK, PANEL, T
 from src.ui.dice_window import DiceWindow
 from src.ui.systems import make_sheet_view
 
-PREFS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".player-prefs.json")
+# No executável (PyInstaller) __file__ fica numa pasta temporária: salva ao lado do .exe.
+_APP_DIR = os.path.dirname(sys.executable if getattr(sys, "frozen", False) else os.path.abspath(__file__))
+PREFS_PATH = os.path.join(_APP_DIR, ".player-prefs.json")
 
 
 def load_prefs() -> dict:

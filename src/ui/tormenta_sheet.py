@@ -9,6 +9,7 @@ import tkinter as tk
 import customtkinter as ctk
 
 from src import tormenta
+from src.numeros import fmt_num, to_num
 from src.sheet_io import to_int
 from src.ui.common import (BUTTON, ERROR, PANEL, PANEL_DARK, TEXT, TEXT_DIM, TEXT_FAINT, TEXT_MUTED, WARN, TabBar,
                            fmt_bonus, small_button, update, update_bar)
@@ -70,6 +71,7 @@ class SheetView(BaseSheetView):
                     placeholder="Nome do personagem", height=36).pack(side=tk.LEFT, padx=14, pady=8)
         right = ctk.CTkFrame(header, fg_color="transparent")
         right.pack(side=tk.RIGHT, padx=14)
+        self._color_button(right).pack(side=tk.RIGHT, padx=(12, 0))
         self._caption(right, "JOGADOR").pack(side=tk.LEFT, padx=(0, 6))
         self._field(right, ("jogador",), width=160).pack(side=tk.LEFT)
         title = ctk.CTkLabel(right, text="", font=ctk.CTkFont(size=12), text_color=TEXT_DIM)
@@ -539,13 +541,13 @@ class SheetView(BaseSheetView):
         line = ctk.CTkFrame(top, fg_color="transparent")
         line.pack(fill=tk.X, padx=8, pady=8)
         self._caption(line, "TIBARES (T$)").pack(side=tk.LEFT)
-        self._field(line, ("inventario", "dinheiro"), kind="int", width=70, justify="center",
+        self._field(line, ("inventario", "dinheiro"), kind="num", width=70, justify="center",
                     clamp=lambda v: max(0, v)).pack(side=tk.LEFT, padx=(6, 16))
         self._caption(line, "CARGA").pack(side=tk.LEFT, padx=(0, 4))
         load = ctk.CTkLabel(line, text="", font=ctk.CTkFont(size=12, weight="bold"))
         load.pack(side=tk.LEFT)
         self._computed(lambda: update(
-            load, text=f"{tormenta.espacos_usados(self.sheet)} / {tormenta.carga_max(self.sheet)} espaços"
+            load, text=f"{fmt_num(tormenta.espacos_usados(self.sheet))} / {tormenta.carga_max(self.sheet)} espaços"
                        f"  (máx. {2 * tormenta.carga_max(self.sheet)})"
                        + ("  SOBRECARREGADO: −5 de penalidade de armadura e −3m" if tormenta.sobrecarregado(self.sheet)
                           else ""),
@@ -561,7 +563,7 @@ class SheetView(BaseSheetView):
         keys, path = ("nome", "espacos", "descricao"), ("inventario", "itens")
 
         def add(es):
-            item = {"nome": es[0].get().strip(), "espacos": max(0, to_int(es[1].get(), 1)),
+            item = {"nome": es[0].get().strip(), "espacos": max(0, to_num(es[1].get(), 1)),
                     "descricao": es[2].get().strip()}
             self._append(path, item, es, self._populate_items)
 

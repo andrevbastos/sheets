@@ -12,6 +12,7 @@ import tkinter.font  # noqa: F401  (tk.font, usado para medir a altura das linha
 
 import customtkinter as ctk
 
+from src.numeros import fmt_num, to_num
 from src.sheet_io import to_int
 from src.ui.common import (BORDER, BUTTON, BUTTON_HOVER, INPUT, PANEL, PANEL_DARK, ROW_STRIPE, TEXT, TEXT_DIM,
                            TEXT_FAINT, TEXT_MUTED, TITLE_FONT, dice_icon, small_button, update)
@@ -50,6 +51,8 @@ class BaseSheetView(ctk.CTkFrame):
         """Texto mostrado no campo. Subclasses tratam os tipos próprios e chamam esta para o resto."""
         if kind == "circulo":
             return f"{value}º"
+        if kind == "num" and value is not None:
+            return fmt_num(value)
         return "" if value is None else str(value)
 
     @staticmethod
@@ -97,8 +100,11 @@ class BaseSheetView(ctk.CTkFrame):
             except tk.TclError:
                 return
             current = self._get(path)
-            if kind == "int":
-                value = to_int(raw, current if isinstance(current, int) else 0)
+            if kind in ("int", "num"):  # "num" aceita decimais ("11,50")
+                if kind == "int":
+                    value = to_int(raw, current if isinstance(current, int) else 0)
+                else:
+                    value = to_num(raw, current if isinstance(current, (int, float)) else 0)
                 if clamp:
                     value = clamp(value)
             else:
@@ -257,7 +263,11 @@ class BaseSheetView(ctk.CTkFrame):
             def fit(_event=None):
                 try:
                     inner = box._textbox
-                    content = inner.count("1.0", "end", "ypixels")  # altura real do texto, já com as quebras
+                    # altura real do texto, já com as quebras. "update" obriga o Tk a medir as linhas antes:
+                    # sem ele, numa área recém-criada (a lista é refeita ao pôr ou tirar um item) o Tk ainda
+                    # não mediu o texto quebrado e devolve a altura de uma linha só; o texto ficava cortado
+                    # até alguém digitar nele.
+                    content = inner.count("1.0", "end", "update", "ypixels")
                     content = content[0] if isinstance(content, tuple) else (content or 0)
                     content = max(content, tk.font.Font(font=inner.cget("font")).metrics("linespace"))
                     # + margens internas do CTkTextbox (pady do texto e 6 px do grid) e uma folga
@@ -354,6 +364,22 @@ class BaseSheetView(ctk.CTkFrame):
                          text_color=TEXT).pack(pady=(8, 4))
         return card
 
+    def _color_button(self, parent):
+        """Quadradinho com a cor da ficha (bordas, nome); clicar abre o seletor de cor do sistema."""
+        def pick():
+            from tkinter import colorchooser
+            _rgb, chosen = colorchooser.askcolor(color=self.color, parent=self.winfo_toplevel(),
+                                                 title="Cor da ficha")
+            if chosen and chosen.lower() != str(self.color).lower():
+                self.sheet["cor"] = chosen
+                self.apply_rules(self.sheet)
+                self.after_idle(self._rebuild)  # a cor está em bordas e rótulos da tela toda
+                if self.on_change:
+                    self.on_change(self.sheet)
+
+        return ctk.CTkButton(parent, text="", width=22, height=22, corner_radius=6, fg_color=self.color,
+                             hover_color=self.color, border_width=2, border_color=BORDER, command=pick)
+
     @staticmethod
     def _caption(parent, text):
         return ctk.CTkLabel(parent, text=text, font=ctk.CTkFont(size=9, weight="bold"), text_color=TEXT_MUTED)
@@ -437,7 +463,7 @@ class BaseSheetView(ctk.CTkFrame):
             for c, ((width, expand), key) in enumerate(zip(columns, keys)):
                 if key == wrap_key:
                     continue
-                kind = "int" if key == "espacos" else "str"
+                kind = "num" if key == "espacos" else "int" if key == "quantidade" else "str"
                 before, after = affixes.get(key, (None, None))
                 if rolls and key in rolls:  # [d20 Teste] Luta: o rótulo é o próprio botão de rolar
                     self._roll_button(line, lambda f=rolls[key], i=idx: f(i), text=before or "",
@@ -452,7 +478,7 @@ class BaseSheetView(ctk.CTkFrame):
                                     text_color=self.color if first_bold and c == 0 else TEXT,
                                     # colado no rótulo: "2 PE" alinha à direita, "Pág. 24" à esquerda
                                     justify="right" if after else "left" if before else
-                                    "center" if kind == "int" else "left")
+                                    "center" if kind in ("int", "num") else "left")
                 entry.pack(side=tk.LEFT, padx=3, pady=3, fill=tk.X if expand else None, expand=expand)
                 if after:
                     ctk.CTkLabel(line, text=after, font=ctk.CTkFont(size=10), text_color=TEXT_MUTED).pack(

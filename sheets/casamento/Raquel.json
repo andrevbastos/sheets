@@ -18,12 +18,12 @@
   },
   "pv": {
     "max": 23,
-    "atual": 23,
+    "atual": 15,
     "bonus": 0
   },
   "pe": {
     "max": 12,
-    "atual": 12,
+    "atual": 10,
     "bonus": 0
   },
   "san": {
@@ -166,6 +166,12 @@
       "dano": "1d6 eletrico",
       "especial": "-, corpo-a-corpo, atordoa 1 rodada (Fortitude DT 14 evita). 2/2 usos.",
       "teste": "Reflexo"
+    },
+    {
+      "nome": "Arco",
+      "dano": "1d6",
+      "especial": "18, medio, 3x crit",
+      "teste": "Pontaria"
     }
   ],
   "habilidades": [
@@ -206,8 +212,14 @@
       {
         "nome": "Pingente com foto da Diva (vestimenta de +2 de Vontade)",
         "categoria": "I",
-        "espacos": 1,
+        "espacos": 0,
         "descricao": "Uma peça de vestuário que fornece +2 de Vontade."
+      },
+      {
+        "nome": "Arco",
+        "categoria": "0",
+        "espacos": 1,
+        "descricao": "10 flechas"
       }
     ],
     "carga_max": 2,
@@ -221,10 +233,10 @@
     }
   },
   "descricao": {
-    "aparencia": "",
-    "personalidade": "",
-    "historico": "",
-    "objetivo": ""
+    "aparencia": "linda",
+    "personalidade": "forte",
+    "historico": "heroico",
+    "objetivo": "ser ryca"
   },
   "pe_rodada": 2,
   "dt_rituais": 15,
@@ -237,7 +249,9 @@
     "turnos_morrendo": 0,
     "turnos_enlouquecendo": 0
   },
-  "condicoes": [],
+  "condicoes": [
+    "envenenado"
+  ],
   "trilha": "negociador",
   "afinidade": ""
 }

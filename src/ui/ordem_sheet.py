@@ -8,6 +8,7 @@ import tkinter as tk
 import customtkinter as ctk
 
 from src import ordem
+from src.numeros import arredondar, fmt_num, to_num
 from src.sheet_io import to_int
 from src.ui.common import (BUTTON, BUTTON_HOVER, ERROR, INPUT, PANEL, PANEL_DARK, TEXT, TEXT_DIM, TEXT_FAINT,
                            TEXT_MUTED, WARN, TabBar, fmt_bonus, small_button, update, update_bar)
@@ -88,6 +89,7 @@ class SheetView(BaseSheetView):
                     placeholder="Nome do personagem", height=36).pack(side=tk.LEFT, padx=14, pady=8)
         right = ctk.CTkFrame(header, fg_color="transparent")
         right.pack(side=tk.RIGHT, padx=14)
+        self._color_button(right).pack(side=tk.RIGHT, padx=(12, 0))
         self._caption(right, "JOGADOR").pack(side=tk.LEFT, padx=(0, 6))
         self._field(right, ("jogador",), width=160).pack(side=tk.LEFT)
         self.lbl_title = ctk.CTkLabel(right, text="", font=ctk.CTkFont(size=12), text_color=TEXT_DIM)
@@ -674,7 +676,7 @@ class SheetView(BaseSheetView):
         load = ctk.CTkLabel(line2, text="", font=ctk.CTkFont(size=12, weight="bold"))
         load.pack(side=tk.LEFT)
         self._computed(lambda: update(load, 
-            text=f"{ordem.espacos_usados(self.sheet)} / {self.sheet['inventario']['carga_max']}"
+            text=f"{fmt_num(ordem.espacos_usados(self.sheet))} / {self.sheet['inventario']['carga_max']}"
                  f"  (máx. {ordem.carga_absoluta(self.sheet)})",
             text_color=ERROR if ordem.sobrecarregado(self.sheet) else TEXT))
         self.inv_msg = ctk.CTkLabel(top, text="", font=ctk.CTkFont(size=10, weight="bold"), text_color=ERROR, height=0)
@@ -698,11 +700,11 @@ class SheetView(BaseSheetView):
 
         def add(es):
             item = {"nome": es[0].get().strip(), "categoria": es[1].get().strip().upper(),
-                    "espacos": max(0, to_int(es[2].get(), 1)), "descricao": es[3].get().strip()}
-            livre = ordem.carga_absoluta(self.sheet) - ordem.espacos_usados(self.sheet)
+                    "espacos": max(0, to_num(es[2].get(), 1)), "descricao": es[3].get().strip()}
+            livre = arredondar(ordem.carga_absoluta(self.sheet) - ordem.espacos_usados(self.sheet))
             if item["nome"] and item["espacos"] > livre:
-                self._inventory_warning(f"{item['nome']} não cabe: ocupa {item['espacos']} e só restam {max(0, livre)} "
-                                        f"espaços até o dobro da carga ({ordem.carga_absoluta(self.sheet)}).")
+                self._inventory_warning(f"{item['nome']} não cabe: ocupa {fmt_num(item['espacos'])} e só restam "
+                                        f"{fmt_num(max(0, livre))} espaços até o dobro da carga ({ordem.carga_absoluta(self.sheet)}).")
                 return
             self._inventory_warning("")
             self._append(path, item, es, self._populate_items)
@@ -711,9 +713,9 @@ class SheetView(BaseSheetView):
             """Aumentar os espaços de um item não pode passar do dobro da carga."""
             itens = self.sheet["inventario"]["itens"]
             outros = ordem.espacos_usados(self.sheet) - itens[idx]["espacos"]
-            limite = max(0, ordem.carga_absoluta(self.sheet) - outros)
+            limite = max(0, arredondar(ordem.carga_absoluta(self.sheet) - outros))
             if value > limite:
-                self._inventory_warning(f"Máximo de {limite} espaços para este item (dobro da carga: "
+                self._inventory_warning(f"Máximo de {fmt_num(limite)} espaços para este item (dobro da carga: "
                                         f"{ordem.carga_absoluta(self.sheet)}).")
                 return min(value, max(itens[idx]["espacos"], limite))  # pode manter ou reduzir, não aumentar
             self._inventory_warning("")

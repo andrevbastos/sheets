@@ -1,0 +1,105 @@
+{
+  "sistema": "tormenta20",
+  "tipo": "ameaca",
+  "nome": "Rarvnaak",
+  "cor": "#6a7fb0",
+  "nd": "3",
+  "tamanho": "Médio",
+  "criatura": "Espírito (elemental)",
+  "iniciativa": 10,
+  "percepcao": 3,
+  "sentidos": "visão no escuro",
+  "defesa": 18,
+  "resistencias": {
+    "fortitude": 8,
+    "reflexos": 12,
+    "vontade": 3
+  },
+  "imunidades": "Imunidade a acertos críticos, atordoado, caído, cansaço, efeitos de metabolismo, eletricidade e paralisia. Redução de dano 5/mágico (ignora 5 de dano de armas não mágicas). Vulnerabilidade a ácido.",
+  "pv": {
+    "atual": 100,
+    "max": 100,
+    "bonus": 0,
+    "temp": 0
+  },
+  "pm": {
+    "atual": 0,
+    "max": 0,
+    "bonus": 0,
+    "temp": 0
+  },
+  "deslocamento": "voo 12m (8q)",
+  "cd": 17,
+  "atributos": {
+    "forca": {
+      "valor": 1
+    },
+    "destreza": {
+      "valor": 4
+    },
+    "constituicao": {
+      "valor": 3
+    },
+    "inteligencia": {
+      "valor": 0
+    },
+    "sabedoria": {
+      "valor": -1
+    },
+    "carisma": {
+      "valor": -2
+    }
+  },
+  "pericias": "Furtividade +10",
+  "ataques": [
+    {
+      "tipo": "Corpo a corpo",
+      "nome": "Pancada de vento",
+      "ataque": "+11",
+      "vezes": 2,
+      "dano": "1d8+6",
+      "critico": "",
+      "descricao": "Impacto. Duas pancadas por rodada."
+    },
+    {
+      "tipo": "Corpo a corpo",
+      "nome": "Ataque furtivo (dano extra)",
+      "ataque": "",
+      "vezes": 1,
+      "dano": "2d6",
+      "critico": "",
+      "descricao": "Sem teste próprio: some ao dano de uma pancada que acertou, uma vez por rodada, só com alvo flanqueado ou imobilizado."
+    },
+    {
+      "tipo": "À distância",
+      "nome": "Rajada de Vento",
+      "ataque": "",
+      "vezes": 1,
+      "dano": "4d6",
+      "critico": "",
+      "descricao": "Sem teste de ataque: todos a até 6m, Ref CD 17 reduz à metade. Uma vez por cena, com 50 PV ou menos."
+    }
+  ],
+  "habilidades": [
+    {
+      "nome": "Ataque Furtivo +2d6",
+      "descricao": "Uma vez por rodada, +2d6 de dano quando acerta um alvo cercado (o rarvnaak e um aliado o estão flanqueando) ou imobilizado (agarrado, imóvel ou paralisado). Contra qualquer outro alvo não se aplica."
+    },
+    {
+      "nome": "Corpo Eólico",
+      "descricao": "Atravessa qualquer fresta por onde o ar passaria. Armas não mágicas o atingem, mas ele ignora 5 pontos do dano delas."
+    },
+    {
+      "nome": "Rajada de Vento (Reação, uma vez por cena)",
+      "descricao": "Quando fica com 50 PV ou menos, explode em vento: criaturas a até 6m sofrem 4d6 pontos de dano de impacto e são empurradas 3m (Ref CD 17 reduz à metade e evita o empurrão)."
+    },
+    {
+      "nome": "Sem Fôlego",
+      "descricao": "Depois da Rajada, passa todo o seu próximo turno parado, se recompondo: não age nem reage e fica desprevenido (Defesa 13, Reflexos +7) até o fim desse turno. É a janela de ataque do grupo."
+    }
+  ],
+  "equipamento": "",
+  "tesouro": "1 dose de éter elemental (eletricidade) (CD 18 para extrair).",
+  "descricao": "Visível o tempo todo: um vulto humanoide de vapor e poeira, com o contorno sempre girando. Golpeia com jatos de vento fortes como clavas.\n\nTática: 1) até metade dos PV, bate em quem estiver mais isolado; 2) com 50 PV, Rajada; 3) uma rodada parado; 4) volta a atacar até o fim.\n\nBase: Ameaças de Arton, p. 92-93 (ND 7), refeito para ND 3 com a Tabela 7-2 (Jogo do Ano, p. 323). PV e dano ficam perto do ND 4; Defesa e ataque descem para os do ND 2 para compensar. Sem Invisibilidade Natural e sem Caçada Implacável.\n\nPara endurecer: Defesa 21 e ataque +13 (ND 3 cheio) ou até 120 PV (a Rajada passa a ser com 60).",
+  "patamar": "Iniciante"
+}

@@ -1,0 +1,299 @@
+{
+  "sistema": "tormenta20",
+  "nome": "Thomas",
+  "nivel": 2,
+  "deslocamento": 9,
+  "tamanho": "Médio",
+  "cor": "#ffffdf",
+  "jogador": "zaptas",
+  "raca": "Osteon",
+  "origem": "Charlatão",
+  "classe": "Nobre",
+  "divindade": "",
+  "proficiencias": "Armas marciais, armaduras pesadas e escudos.",
+  "anotacoes": "",
+  "aparencia": "",
+  "experiencia": 0,
+  "atributos": {
+    "forca": {
+      "valor": 0
+    },
+    "destreza": {
+      "valor": 1
+    },
+    "constituicao": {
+      "valor": -1
+    },
+    "inteligencia": {
+      "valor": 2
+    },
+    "sabedoria": {
+      "valor": 2
+    },
+    "carisma": {
+      "valor": 5
+    }
+  },
+  "pericias": {
+    "acrobacia": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "adestramento": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 6
+    },
+    "atletismo": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 1
+    },
+    "atuacao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 6
+    },
+    "cavalgar": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "conhecimento": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 3
+    },
+    "cura": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 3
+    },
+    "diplomacia": {
+      "treinado": true,
+      "outros": 2,
+      "bonus": 10
+    },
+    "enganacao": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 8
+    },
+    "fortitude": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 0
+    },
+    "furtividade": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "guerra": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 5
+    },
+    "iniciativa": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "intimidacao": {
+      "treinado": true,
+      "outros": 2,
+      "bonus": 10
+    },
+    "intuicao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 3
+    },
+    "investigacao": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 5
+    },
+    "jogatina": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 6
+    },
+    "ladinagem": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "luta": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 1
+    },
+    "misticismo": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 5
+    },
+    "nobreza": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 5
+    },
+    "oficio": {
+      "treinado": false,
+      "outros": 0,
+      "nome": "",
+      "bonus": 3
+    },
+    "oficio2": {
+      "treinado": false,
+      "outros": 0,
+      "nome": "",
+      "bonus": 3
+    },
+    "percepcao": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 3
+    },
+    "pilotagem": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "pontaria": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "reflexos": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 2
+    },
+    "religiao": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 5
+    },
+    "sobrevivencia": {
+      "treinado": false,
+      "outros": 0,
+      "bonus": 3
+    },
+    "vontade": {
+      "treinado": true,
+      "outros": 0,
+      "bonus": 5
+    }
+  },
+  "pv": {
+    "atual": 18,
+    "max": 18,
+    "bonus": 0,
+    "temp": 0
+  },
+  "pm": {
+    "atual": 8,
+    "max": 8,
+    "bonus": 0,
+    "temp": 0
+  },
+  "estabilizado": false,
+  "defesa": {
+    "armadura": 0,
+    "escudo": 0,
+    "outros": 4,
+    "penalidade": 0,
+    "descricao": "",
+    "total": 15
+  },
+  "ataques": [
+    {
+      "nome": "Desarmado",
+      "ataque": "Luta",
+      "dano": "1d3+FOR",
+      "critico": "20",
+      "descricao": "Corpo-a-corpo."
+    },
+    {
+      "nome": "Palavras Afiadas",
+      "ataque": "Intimidação",
+      "dano": "2d6",
+      "critico": "-",
+      "descricao": "1 PM, ação padrão; alcance médio; criatura inteligente (Int –3 ou maior). Teste oposto à Vontade do alvo: se vencer, 2d6 de dano psíquico não letal; se perder, metade. Se o alvo cair a 0 PV ou menos, fica apavorado e foge de você em vez de desmaiar."
+    },
+    {
+      "nome": "Palavras Afiadas",
+      "ataque": "Diplomacia",
+      "dano": "2d6",
+      "critico": "-",
+      "descricao": "1 PM, ação padrão; alcance médio; criatura inteligente (Int –3 ou maior). Teste oposto à Vontade do alvo: se vencer, 2d6 de dano psíquico não letal; se perder, metade. Se o alvo cair a 0 PV ou menos, ele se rende em vez de desmaiar."
+    }
+  ],
+  "magias": {
+    "atributo": "",
+    "cd_outros": 0,
+    "lista": [],
+    "cd": null
+  },
+  "poderes": [
+    {
+      "nome": "Armadura Óssea",
+      "origem": "Raça",
+      "detalhes": "Você recebe redução de corte, frio e perfuração 5."
+    },
+    {
+      "nome": "Presença Aterradora",
+      "origem": "Raça",
+      "detalhes": "Você pode gastar uma ação padrão e 1 PM para assustar todas as criaturas a sua escolha em alcance curto. Veja a perícia Intimidação para as regras de assustar."
+    },
+    {
+      "nome": "Natureza Esquelética",
+      "origem": "Raça",
+      "detalhes": "Você é uma criatura do tipo morto-vivo. Recebe visão no escuro e imunidade a efeitos de cansaço, metabólicos, de trevas e de veneno. Além disso, não precisa respirar, alimentar-se ou dormir. Por fim, efeitos mágicos de cura de luz causam dano a você e você não se beneficia de itens da categoria alimentação, mas dano de trevas recupera seus PV."
+    },
+    {
+      "nome": "Preço da Não Vida",
+      "origem": "Raça",
+      "detalhes": "Você precisa passar oito horas por dia sob a luz de estrelas ou no subterrâneo. Se fizer isso, recupera PV e PM por descanso em condições normais (osteon não são afetados por condições boas ou ruins de descanso). Caso contrário, sofre os efeitos de fome."
+    },
+    {
+      "nome": "Autoconfiança",
+      "origem": "Classe",
+      "detalhes": "Você pode usar seu Carisma em vez de Destreza na Defesa (mas continua não podendo somar um atributo na Defesa quando usa armadura pesada)."
+    },
+    {
+      "nome": "Orgulho",
+      "origem": "Classe",
+      "detalhes": "Quando faz um teste de perícia, você pode gastar uma quantidade de PM a sua escolha (limitado pelo seu Carisma). Para cada PM que gastar, recebe +2 no teste."
+    },
+    {
+      "nome": "Palavras Afiadas",
+      "origem": "Classe",
+      "detalhes": "Você pode gastar uma ação padrão e 1 PM para fazer um teste de Diplomacia ou Intimidação oposto ao teste de Vontade de uma criatura inteligente (Int –3 ou maior) em alcance médio. Se vencer, você causa 2d6 pontos de dano psíquico não letal à criatura. Se perder, causa metade deste dano. Se a criatura for reduzida a 0 ou menos PV, em vez de cair inconsciente, ela se rende (se você usou Diplomacia) ou fica apavorada e foge de você da maneira mais eficiente possível (se usou Intimidação)."
+    },
+    {
+      "nome": "Voz Poderosa",
+      "origem": "Classe",
+      "detalhes": "Você recebe +2 em Diplomacia e Intimidação. Suas habilidades de nobre com alcance curto passam para alcance médio."
+    },
+    {
+      "nome": "Sortudo",
+      "origem": "Origem",
+      "detalhes": "Você pode gastar 3 PM para rolar novamente um teste recém realizado (apenas uma vez por teste)."
+    },
+    {
+      "nome": "Aparência Inofensiva",
+      "origem": "Classe",
+      "detalhes": "No lugar do Espólio (combinado com o mestre). A primeira criatura inteligente (Int –3 ou maior) que atacar você em uma cena deve fazer um teste de Vontade (CD Car; CD 16). Se falhar, perderá sua ação. Este poder só funciona uma vez por cena; independentemente de a criatura falhar ou não no teste, poderá atacá-lo nas rodadas seguintes."
+    }
+  ],
+  "inventario": {
+    "dinheiro": 0,
+    "itens": [],
+    "carga_max": 10,
+    "espacos_usados": 0
+  }
+}

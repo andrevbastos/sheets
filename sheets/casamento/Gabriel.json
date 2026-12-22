@@ -18,7 +18,7 @@
   },
   "pv": {
     "max": 28,
-    "atual": 28,
+    "atual": 24,
     "bonus": 0
   },
   "pe": {
@@ -28,7 +28,7 @@
   },
   "san": {
     "max": 15,
-    "atual": 15,
+    "atual": 10,
     "bonus": 0
   },
   "defesa": {
@@ -160,6 +160,24 @@
       "dano": "1d3+3",
       "especial": "20, corpo-a-corpo, leve.",
       "teste": "Luta"
+    },
+    {
+      "nome": "Arco",
+      "dano": "1d6",
+      "especial": "20 (3x), medio",
+      "teste": "Pontaria"
+    },
+    {
+      "nome": "Faca",
+      "dano": "1d4+3",
+      "especial": "19,corpo a corpo, leve",
+      "teste": "Luta"
+    },
+    {
+      "nome": "Acha",
+      "dano": "1d12+3",
+      "especial": "18, corpo a corpo",
+      "teste": "Luta"
     }
   ],
   "habilidades": [
@@ -202,6 +220,24 @@
         "categoria": "0",
         "espacos": 2,
         "descricao": "Uma mochila com mudas de roupa, comida, carregador e outros itens úteis para sobreviver fora de casa. Fornece +5 em testes de Sobrevivência para acampar e permite que você faça esses testes sem treinamento."
+      },
+      {
+        "nome": "Arco",
+        "categoria": "0",
+        "espacos": 2,
+        "descricao": "+ 10 flechas"
+      },
+      {
+        "nome": "Mantimento",
+        "categoria": "0",
+        "espacos": 3,
+        "descricao": "3x"
+      },
+      {
+        "nome": "Acha Perigos",
+        "categoria": "0",
+        "espacos": 2,
+        "descricao": "-2 margem de critico"
       }
     ],
     "carga_max": 15,
